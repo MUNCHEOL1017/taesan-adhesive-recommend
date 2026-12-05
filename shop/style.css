@@ -170,3 +170,5 @@ footer strong { color: #fff; font-size: 15px; }
 .card { cursor: pointer; }
 .tags i.cert { background: #e6f4ec; color: #0b6b3a; font-weight: 700; }
 [data-design="dark"] .tags i.cert { background: #143524; color: #7fe0a8; }
+.tags i.sea { background: #fdebd8; color: #a14a00; font-weight: 700; }
+[data-design="dark"] .tags i.sea { background: #3d2a12; color: #ffc078; }

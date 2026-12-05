@@ -37,7 +37,7 @@
   }
 
   const featOf = (p) => (window.FEATURES || {})[p.id] || { cert: [], key: p.tags };
-  const featHtml = (p) => `<div class="tags">${featOf(p).cert.map((t) => `<i class="cert">${esc(t)}</i>`).join("")}${featOf(p).key.map((t) => `<i>${esc(t)}</i>`).join("")}</div>`;
+  const featHtml = (p) => `<div class="tags">${p.overseas ? '<i class="sea">해외배송</i>' : ""}${featOf(p).cert.map((t) => `<i class="cert">${esc(t)}</i>`).join("")}${featOf(p).key.map((t) => `<i>${esc(t)}</i>`).join("")}</div>`;
 
   function priceHtml(size) {
     return size.price ? `<span class="price">${won(size.price)}<small>VAT 별도</small></span>` : `<span class="price ask">가격 문의</span>`;
@@ -155,7 +155,7 @@
     $("cartList").innerHTML = cart.length ? cart.map((l, i) => {
       const p = byId[l.id], pr = sizeOf(l).price;
       return `<div class="line">
-        <div><strong>${esc(p.brand)} ${esc(p.model)}</strong><div class="meta">${esc(l.size)} · ${pr ? won(pr * l.qty) : "가격 문의"}</div></div>
+        <div><strong>${esc(p.brand)} ${esc(p.model)}</strong><div class="meta">${p.overseas ? "해외배송 · " : ""}${esc(l.size)} · ${pr ? won(pr * l.qty) : "가격 문의"}</div></div>
         <div class="qty"><button type="button" data-line="${i}" data-d="-1" aria-label="줄이기">−</button><input type="number" min="1" value="${l.qty}" data-qty="${i}" aria-label="수량"><button type="button" data-line="${i}" data-d="1" aria-label="늘리기">+</button></div>
         <span></span><button type="button" class="del" data-del="${i}">삭제</button>
       </div>`;
@@ -167,7 +167,7 @@
   function orderText(f) {
     const lines = cart.map((l, i) => {
       const p = byId[l.id], pr = sizeOf(l).price;
-      return `${i + 1}. ${p.brand} ${p.model} (${l.size}) x ${l.qty}${pr ? ` @ ${won(pr)}` : " - 가격 문의"}`;
+      return `${i + 1}. ${p.brand} ${p.model} (${l.size})${p.overseas ? " [해외배송]" : ""} x ${l.qty}${pr ? ` @ ${won(pr)}` : " - 가격 문의"}`;
     });
     const t = totals();
     return [

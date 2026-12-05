@@ -25,7 +25,7 @@
       const box = (B[p.id] || {})[s.label];
       return `<li>${esc(s.label)} : ${s.price ? s.price.toLocaleString("ko-KR") + "원" : "가격 문의"}${box ? ` (1박스 ${box}개)` : ""}</li>`;
     }).join("");
-    return `<div class="tsb-card"><b>${esc(p.brand)} ${esc(p.model)}</b><span>${esc(p.title)}</span>
+    return `<div class="tsb-card"><b>${esc(p.brand)} ${esc(p.model)}</b><span>${esc(p.title)}</span>${p.overseas ? "<span><b>해외배송 상품</b></span>" : ""}
       <span>${[...f.cert, ...f.key].map(esc).join(" · ")}</span><ul>${sizes}</ul>
       <span class="tsb-small">VAT 별도. 재고·납기는 확인 후 안내드립니다.</span>${openBtn(p)}</div>`;
   }
