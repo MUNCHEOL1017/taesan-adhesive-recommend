@@ -55,7 +55,8 @@
         <div class="card-body">
           <span class="brand">${esc(p.brand)}</span>
           <h3>${esc(p.model)}</h3>
-          <p class="title">${esc(p.title)} · ${p.sizes.map((s) => esc(s.label)).join(" / ")}</p>
+          <p class="title">${esc(p.title)}</p>
+          <p class="packs"><b>용량·포장</b> ${(((window.DETAILS || {})[p.id] || {}).packs || p.sizes.map((s) => [s.label, ""])).map((k) => esc(k.join(" ").trim())).join(" · ")}</p>
           <div class="tags">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
           <div class="card-foot">${priceHtml(p.sizes[0])}<button type="button" class="add" data-open="${p.id}">선택하기</button></div>
         </div>
