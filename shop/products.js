@@ -31,7 +31,7 @@ window.SHOP = {
     { id: "402", img: "images/402.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "402", title: "내열 속경화 순간접착제", tags: ["135℃", "속경화"], sizes: [{ label: "20g" }, { label: "500g" }] },
     { id: "403", img: "images/403.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "403", title: "저냄새·저백화 순간접착제", tags: ["외관 부품"], best: true, sizes: [{ label: "20g", price: 13700 }, { label: "454g" }] },
     { id: "406", img: "images/406.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "406", title: "플라스틱·고무용 순간접착제", tags: ["플라스틱", "고무"], sizes: [{ label: "20g", price: 16000 }, { label: "500g" }] },
-    { id: "435", img: "images/435.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "435", title: "강인화 순간접착제", tags: ["충격 대응"], sizes: [{ label: "20g" }, { label: "500g" }] },
+    { id: "435", img: "images/435.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "435", title: "강인화 순간접착제", tags: ["충격 대응"], sizes: [{ label: "20g", price: 18400 }, { label: "500g" }] },
     { id: "460", img: "images/460.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "460", title: "저냄새·저백화 순간접착제", tags: ["외관 부품"], sizes: [{ label: "20g", price: 14000 }, { label: "50g" }, { label: "500g" }] },
     { id: "480", img: "images/480.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "480", title: "강인화 순간접착제(흑색)", tags: ["금속", "고무"], sizes: [{ label: "20g", price: 18000 }, { label: "500g" }] },
     { id: "495", img: "images/495.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "495", title: "범용 순간접착제", tags: ["시아노아크릴레이트"], sizes: [{ label: "20g", price: 2800 }, { label: "50g" }, { label: "500g" }] },
@@ -40,19 +40,19 @@ window.SHOP = {
     { id: "263", img: "images/263.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "263", title: "고강도 나사고정제", tags: ["영구 고정"], sizes: [{ label: "10ml", price: 5100 }, { label: "50ml", price: 14700 }, { label: "250ml", price: 56300 }] },
     { id: "272", img: "images/272.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "272", title: "고강도·내열 나사고정제", tags: ["고온"], sizes: [{ label: "50ml", price: 22500 }, { label: "250ml", price: 70000 }] },
     { id: "277", img: "images/277.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "277", title: "대구경용 고강도 나사고정제", tags: ["대형 볼트"], sizes: [{ label: "50ml", price: 17500 }, { label: "250ml", price: 65000 }] },
-    { id: "609", img: "images/609.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "609", title: "원통 끼워맞춤 고정제", tags: ["베어링", "부싱"], sizes: [{ label: "50ml" }, { label: "250ml", price: 62000 }] },
-    { id: "620", img: "images/620.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "620", title: "내열 원통 고정제", tags: ["고온"], sizes: [{ label: "50ml" }, { label: "250ml" }] },
+    { id: "609", img: "images/609.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "609", title: "원통 끼워맞춤 고정제", tags: ["베어링", "부싱"], sizes: [{ label: "50ml", price: 16600 }, { label: "250ml", price: 62000 }] },
+    { id: "620", img: "images/620.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "620", title: "내열 원통 고정제", tags: ["고온"], sizes: [{ label: "50ml" }, { label: "250ml", price: 101600 }] },
     { id: "648", img: "images/648.jpg", cat: "thread", shape: "bottle", brand: "LOCTITE", model: "648", title: "고강도 원통 고정제", tags: ["샤프트"], sizes: [{ label: "50ml" }, { label: "250ml", price: 74600 }] },
 
-    { id: "565", img: "images/565.jpg", cat: "seal", shape: "tube", brand: "LOCTITE", model: "565", title: "배관 나사 실런트", tags: ["금속 배관"], sizes: [{ label: "50ml" }, { label: "250ml", price: 63000 }] },
+    { id: "565", img: "images/565.jpg", cat: "seal", shape: "tube", brand: "LOCTITE", model: "565", title: "배관 나사 실런트", tags: ["금속 배관"], sizes: [{ label: "50ml", price: 18100 }, { label: "250ml", price: 63000 }] },
     { id: "577", img: "images/577.jpg", cat: "seal", shape: "tube", brand: "LOCTITE", model: "577", title: "배관 나사 실런트", tags: ["금속 배관"], sizes: [{ label: "50ml", price: 18900 }, { label: "250ml", price: 69300 }] },
 
     { id: "e60hp", img: "images/e60hp.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-60HP", title: "강인화 2액형 에폭시", tags: ["긴 작업시간", "고박리"], best: true, sizes: [{ label: "50ml", price: 30000 }, { label: "400ml" }] },
-    { id: "e30cl", img: "images/e30cl.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-30CL", title: "투명 2액형 에폭시", tags: ["유리", "투명"], sizes: [{ label: "50ml" }, { label: "200ml" }] },
+    { id: "e30cl", img: "images/e30cl.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-30CL", title: "투명 2액형 에폭시", tags: ["유리", "투명"], sizes: [{ label: "50ml", price: 34900 }, { label: "200ml" }] },
     { id: "m121hp", img: "images/m121hp.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "M-121HP", title: "2액형 구조용 에폭시", tags: ["구조 접합"], sizes: [{ label: "50ml" }] },
     { id: "ea9412", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "9412", title: "2액형 에폭시", tags: ["구조 접합"], sizes: [{ label: "10lb 키트" }] },
 
-    { id: "3311", img: "images/3311.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE AA", model: "3311", title: "광경화 접착제", tags: ["의료기기 플라스틱"], sizes: [{ label: "25ml" }, { label: "250ml" }, { label: "1L" }] },
+    { id: "3311", img: "images/3311.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE AA", model: "3311", title: "광경화 접착제", tags: ["의료기기 플라스틱"], sizes: [{ label: "25ml" }, { label: "250ml" }, { label: "1L", price: 320000 }] },
     { id: "4310", img: "images/4310.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE", model: "4310", title: "광경화 순간접착제", tags: ["빠른 고정"], sizes: [{ label: "28g (1oz)" }, { label: "454g (1lb)" }] },
 
     { id: "pa657", img: "images/pa657.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 657", title: "폴리아미드 핫멜트(흑색)", tags: ["저압 몰딩", "커넥터"], best: true, sizes: [{ label: "20kg" }] },
@@ -65,7 +65,7 @@ window.SHOP = {
     { id: "sf7387", img: "images/sf7387.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7387", title: "아크릴 접착제용 활성제", tags: ["활성제"], sizes: [{ label: "13ml", price: 13800 }, { label: "128g" }] },
     { id: "sf7452", img: "images/sf7452.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7452", title: "순간접착제 경화 촉진제", tags: ["촉진제"], sizes: [{ label: "52ml", price: 12600 }] },
 
-    { id: "gun", img: "images/gun.jpg", cat: "tool", shape: "gun", brand: "도포 장비", model: "에폭시 건", title: "2액형 카트리지용 수동 건", tags: ["50ml 카트리지"], sizes: [{ label: "1개" }] },
-    { id: "nozzle", img: "images/nozzle.jpg", cat: "tool", shape: "nozzle", brand: "부자재", model: "믹싱 노즐", title: "2액형 혼합 노즐", tags: ["소모품"], sizes: [{ label: "E-60HP용" }, { label: "E-30CL용" }] },
+    { id: "gun", img: "images/gun.jpg", cat: "tool", shape: "gun", brand: "도포 장비", model: "에폭시 건", title: "2액형 카트리지용 수동 건", tags: ["50ml 카트리지"], sizes: [{ label: "1개", price: 60000 }] },
+    { id: "nozzle", img: "images/nozzle.jpg", cat: "tool", shape: "nozzle", brand: "부자재", model: "믹싱 노즐", title: "2액형 혼합 노즐", tags: ["소모품"], sizes: [{ label: "E-60HP용", price: 5900 }, { label: "E-30CL용" }] },
   ],
 };
