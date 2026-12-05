@@ -30,11 +30,14 @@
   function matches(p, q) {
     if (!q) return true;
     const cat = S.categories.find((c) => c.id === p.cat).name;
-    const hay = norm([p.brand, p.model, p.title, cat, p.tags.join(" ")].join(" "));
+    const hay = norm([p.brand, p.model, p.title, cat, p.tags.join(" "), featOf(p).cert.join(" "), featOf(p).key.join(" ")].join(" "));
     const alt = norm(p.brand.split(" ")[0] + " " + p.model);   // 'LOCTITE EA E-60HP'를 '록타이트 E60HP'로도 찾기
     const need = norm(q);
     return hay.includes(need) || alt.includes(need) || need.replace("loctite", "").length > 1 && hay.includes(need.replace("loctite", ""));
   }
+
+  const featOf = (p) => (window.FEATURES || {})[p.id] || { cert: [], key: p.tags };
+  const featHtml = (p) => `<div class="tags">${featOf(p).cert.map((t) => `<i class="cert">${esc(t)}</i>`).join("")}${featOf(p).key.map((t) => `<i>${esc(t)}</i>`).join("")}</div>`;
 
   function priceHtml(size) {
     return size.price ? `<span class="price">${won(size.price)}<small>VAT 별도</small></span>` : `<span class="price ask">가격 문의</span>`;
@@ -50,14 +53,14 @@
     if (state.sort === "name") list = [...list].sort((a, b) => a.model.localeCompare(b.model, "ko", { numeric: true }));
     else list = [...list].sort((a, b) => (b.best ? 1 : 0) - (a.best ? 1 : 0));
     $("grid").innerHTML = list.map((p) => `
-      <article class="card">
+      <article class="card" data-open="${p.id}">
         <button type="button" class="thumb" data-open="${p.id}" aria-label="${esc(p.model)} 자세히">${p.best ? '<span class="badge">주력 제품</span>' : ""}${art(p)}</button>
         <div class="card-body">
           <span class="brand">${esc(p.brand)}</span>
           <h3>${esc(p.model)}</h3>
           <p class="title">${esc(p.title)}</p>
+          ${featHtml(p)}
           <p class="packs"><b>용량·포장</b> ${(((window.DETAILS || {})[p.id] || {}).packs || p.sizes.map((s) => [s.label, ""])).map((k) => esc(k.join(" ").trim()) + (((window.BOX || {})[p.id] || {})[k[0]] ? ` (1박스 ${window.BOX[p.id][k[0]]}개)` : "")).join(" · ")}</p>
-          <div class="tags">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
           <div class="card-foot">${priceHtml(p.sizes[0])}<button type="button" class="add" data-open="${p.id}">선택하기</button></div>
         </div>
       </article>`).join("");
@@ -99,7 +102,7 @@
         <span class="brand">${esc(p.brand)}</span>
         <h3>${esc(p.model)}</h3>
         <p class="title">${esc(p.title)}</p>
-        <div class="tags">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
+        ${featHtml(p)}
         <div class="sizes">${p.sizes.map((s, i) => `<button type="button" class="${i ? "" : "on"}" data-size="${i}">${esc(s.label)}</button>`).join("")}</div>
         <div id="mPrice">${priceHtml(size)}</div>
         <div class="qty"><button type="button" data-step="-1" aria-label="줄이기">−</button><input id="mQty" type="number" min="1" value="1" aria-label="수량"><button type="button" data-step="1" aria-label="늘리기">+</button></div>

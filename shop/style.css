@@ -166,3 +166,7 @@ footer strong { color: #fff; font-size: 15px; }
   .compare td { border: 0; padding: 4px 14px; display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
   .compare td::before { content: attr(data-th); color: var(--sub); font-size: 12px; }
 }
+
+.card { cursor: pointer; }
+.tags i.cert { background: #e6f4ec; color: #0b6b3a; font-weight: 700; }
+[data-design="dark"] .tags i.cert { background: #143524; color: #7fe0a8; }
