@@ -55,8 +55,8 @@ window.SHOP = {
     { id: "3311", img: "images/3311.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE AA", model: "3311", title: "광경화 접착제", tags: ["의료기기 플라스틱"], sizes: [{ label: "25ml" }, { label: "250ml" }, { label: "1L", price: 320000 }] },
     { id: "4310", img: "images/4310.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE", model: "4310", title: "광경화 순간접착제", tags: ["빠른 고정"], sizes: [{ label: "28g (1oz)" }, { label: "454g (1lb)" }] },
 
-    { id: "pa657", img: "images/pa657.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 657", title: "폴리아미드 핫멜트(흑색)", tags: ["저압 몰딩", "커넥터"], best: true, sizes: [{ label: "20kg" }] },
-    { id: "pa678", img: "images/pa678.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 678", title: "폴리아미드 핫멜트(흑색)", tags: ["저압 몰딩"], best: true, sizes: [{ label: "20kg" }] },
+    { id: "pa657", img: "images/pa657.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 657", title: "폴리아미드 핫멜트(흑색)", tags: ["저압 몰딩", "커넥터"], best: true, sizes: [{ label: "20kg", price: 700000 }] },
+    { id: "pa678", img: "images/pa678.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 678", title: "폴리아미드 핫멜트(흑색)", tags: ["저압 몰딩"], best: true, sizes: [{ label: "20kg", price: 740000 }] },
     { id: "pa646", img: "images/pa646.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 646", title: "폴리아미드 핫멜트", tags: ["저압 몰딩"], sizes: [{ label: "20kg" }] },
     { id: "supra100", img: "images/supra100.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "SUPRA 100", title: "포장용 핫멜트", tags: ["박스 포장"], sizes: [{ label: "25kg" }] },
 
