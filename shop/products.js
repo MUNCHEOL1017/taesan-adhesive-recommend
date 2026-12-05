@@ -53,6 +53,7 @@ window.SHOP = {
     { id: "ea9412", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "9412", title: "2액형 에폭시", tags: ["구조 접합"], sizes: [{ label: "10lb 키트" }] },
 
     { id: "3311", img: "images/3311.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE AA", model: "3311", title: "광경화 접착제", tags: ["의료기기 플라스틱"], sizes: [{ label: "25ml" }, { label: "250ml" }, { label: "1L", price: 320000 }] },
+    { id: "3321", cat: "uv", shape: "bottle", brand: "LOCTITE AA", model: "3321", title: "의료기기용 광경화 접착제", tags: ["의료기기", "UV"], sizes: [{ label: "1L", price: 359900 }] },
     { id: "4310", img: "images/4310.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE", model: "4310", title: "광경화 순간접착제", tags: ["빠른 고정"], sizes: [{ label: "28g (1oz)" }, { label: "454g (1lb)" }] },
 
     { id: "pa657", img: "images/pa657.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 657", title: "폴리아미드 핫멜트(흑색)", tags: ["저압 몰딩", "커넥터"], best: true, sizes: [{ label: "20kg", price: 700000 }] },
