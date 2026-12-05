@@ -29,7 +29,7 @@ window.SHOP = {
   ],
   products: [
     { id: "401", img: "images/401.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "401", title: "범용 순간접착제", tags: ["금속", "플라스틱", "고무"], sizes: [{ label: "20g", price: 2200 }, { label: "500ml", price: 50000 }] },
-    { id: "402", img: "images/402.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "402", title: "내열 속경화 순간접착제", tags: ["135℃", "속경화"], sizes: [{ label: "20g" }, { label: "500g" }] },
+    { id: "402", img: "images/402.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "402", title: "내열 속경화 순간접착제", tags: ["135℃", "속경화"], sizes: [{ label: "20g", price: 38000 }, { label: "500g" }] },
     { id: "403", img: "images/403.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "403", title: "저냄새·저백화 순간접착제", tags: ["외관 부품"], best: true, sizes: [{ label: "20g", price: 13000 }, { label: "454g" }] },
     { id: "406", img: "images/406.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "406", title: "플라스틱·고무용 순간접착제", tags: ["플라스틱", "고무"], sizes: [{ label: "20g", price: 10800 }, { label: "500g" }] },
     { id: "435", img: "images/435.jpg", cat: "instant", shape: "bottle", brand: "LOCTITE", model: "435", title: "강인화 순간접착제", tags: ["충격 대응"], sizes: [{ label: "20g", price: 18400 }, { label: "500g" }] },
