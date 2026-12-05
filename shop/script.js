@@ -56,7 +56,7 @@
           <span class="brand">${esc(p.brand)}</span>
           <h3>${esc(p.model)}</h3>
           <p class="title">${esc(p.title)}</p>
-          <p class="packs"><b>용량·포장</b> ${(((window.DETAILS || {})[p.id] || {}).packs || p.sizes.map((s) => [s.label, ""])).map((k) => esc(k.join(" ").trim())).join(" · ")}</p>
+          <p class="packs"><b>용량·포장</b> ${(((window.DETAILS || {})[p.id] || {}).packs || p.sizes.map((s) => [s.label, ""])).map((k) => esc(k.join(" ").trim()) + (((window.BOX || {})[p.id] || {})[k[0]] ? ` (1박스 ${window.BOX[p.id][k[0]]}개)` : "")).join(" · ")}</p>
           <div class="tags">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
           <div class="card-foot">${priceHtml(p.sizes[0])}<button type="button" class="add" data-open="${p.id}">선택하기</button></div>
         </div>
@@ -71,6 +71,8 @@
   const mail = (subject, body) => `mailto:${C.email}?subject=${encodeURIComponent("[태산솔루션] " + subject)}&body=${encodeURIComponent(body)}`;
 
   // ---------- 상세 창 ----------
+  const boxQty = (id, size) => ((window.BOX || {})[id] || {})[size];
+
   function detailHtml(p) {
     const d = (window.DETAILS || {})[p.id];
     if (!d) return "";
@@ -79,7 +81,7 @@
     return `<div class="detail">
         <section><h4>제품 설명</h4><p>${esc(d.intro)}</p><ul>${list(d.features)}</ul></section>
         <section><h4>사용 예시</h4><ol class="uses">${list(d.uses)}</ol></section>
-        <section><h4>패키징 단위</h4><table><thead><tr><th>용량</th><th>포장 형태</th></tr></thead><tbody>${rows(d.packs)}</tbody></table><p class="note">국내 공급 단위와 납기는 견적 시 확인해 드립니다.</p></section>
+        <section><h4>패키징 단위</h4><table><thead><tr><th>용량</th><th>포장 형태</th><th>1박스 수량</th></tr></thead><tbody>${d.packs.map((k) => `<tr><th>${esc(k[0])}</th><td>${esc(k[1])}</td><td>${boxQty(p.id, k[0]) ? boxQty(p.id, k[0]) + "개" : "문의"}</td></tr>`).join("")}</tbody></table><p class="note">국내 공급 단위와 납기는 견적 시 확인해 드립니다.</p></section>
         <section><h4>기술 사양</h4><table><tbody>${rows(d.specs)}</tbody></table><p class="note">대표값이며 규격 보증값이 아닙니다. 적용 전 TDS 확인과 시험 접착을 권장합니다.</p></section>
         <section><h4>사용 방법</h4><ol>${list(d.how)}</ol></section>
       </div>`;

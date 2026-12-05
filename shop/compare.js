@@ -19,7 +19,7 @@
         ["주 용도", list(d.uses.slice(0, 2))],
         ["점도", esc(spec(d, "점도", "점도(210℃)"))],
         ["고정 시간", esc(spec(d, "고정 시간", "고정 시간(강재)"))],
-        ["용량·포장", list(d.packs.map((k) => k.join(" ")))],
+        ["용량·포장", list(d.packs.map((k) => k.join(" ") + (((window.BOX || {})[p.id] || {})[k[0]] ? ` (1박스 ${window.BOX[p.id][k[0]]}개)` : "")))],
       ];
       return "<tr>" + cells.map(([th, v]) => `<td data-th="${th}"><div>${v}</div></td>`).join("") + "</tr>";
     }).join("");
