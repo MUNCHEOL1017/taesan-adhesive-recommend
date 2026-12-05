@@ -1,0 +1,260 @@
+(function () {
+  "use strict";
+  const S = window.SHOP;
+  const C = S.company;
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const won = (n) => n.toLocaleString("ko-KR") + "원";
+  const byId = Object.fromEntries(S.products.map((p) => [p.id, p]));
+  const CART_KEY = "ts_shop_cart";
+  const state = { cat: "all", q: "", sort: "rec" };
+  let cart = loadCart();
+
+  function loadCart() {
+    try {
+      return (JSON.parse(localStorage.getItem(CART_KEY)) || []).filter((l) => byId[l.id] && byId[l.id].sizes.some((s) => s.label === l.size));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // ---------- 제품 사진 ----------
+  function art(p) {
+    return p.img
+      ? `<img src="${esc(p.img)}" alt="${esc(p.brand + " " + p.model)}" loading="lazy">`
+      : `<span class="noimg">사진 준비 중</span>`;
+  }
+
+  // ---------- 검색 ----------
+  const norm = (v) => v.toLowerCase().replace(/록타이트/g, "loctite").replace(/테크노멜트/g, "technomelt").replace(/헨켈|henkel/g, "").replace(/[\s\-_]/g, "");
+  function matches(p, q) {
+    if (!q) return true;
+    const cat = S.categories.find((c) => c.id === p.cat).name;
+    const hay = norm([p.brand, p.model, p.title, cat, p.tags.join(" ")].join(" "));
+    const alt = norm(p.brand.split(" ")[0] + " " + p.model);   // 'LOCTITE EA E-60HP'를 '록타이트 E60HP'로도 찾기
+    const need = norm(q);
+    return hay.includes(need) || alt.includes(need) || need.replace("loctite", "").length > 1 && hay.includes(need.replace("loctite", ""));
+  }
+
+  function priceHtml(size) {
+    return size.price ? `<span class="price">${won(size.price)}<small>VAT 별도</small></span>` : `<span class="price ask">가격 문의</span>`;
+  }
+
+  function renderChips() {
+    const all = [{ id: "all", name: "전체", desc: S.products.length + "종" }].concat(S.categories);
+    $("chips").innerHTML = all.map((c) => `<button type="button" class="chip${state.cat === c.id ? " on" : ""}" data-cat="${c.id}"><strong>${esc(c.name)}</strong><span>${esc(c.desc)}</span></button>`).join("");
+  }
+
+  function renderGrid() {
+    let list = S.products.filter((p) => (state.cat === "all" || p.cat === state.cat) && matches(p, state.q));
+    if (state.sort === "name") list = [...list].sort((a, b) => a.model.localeCompare(b.model, "ko", { numeric: true }));
+    else list = [...list].sort((a, b) => (b.best ? 1 : 0) - (a.best ? 1 : 0));
+    $("grid").innerHTML = list.map((p) => `
+      <article class="card">
+        <button type="button" class="thumb" data-open="${p.id}" aria-label="${esc(p.model)} 자세히">${p.best ? '<span class="badge">주력 제품</span>' : ""}${art(p)}</button>
+        <div class="card-body">
+          <span class="brand">${esc(p.brand)}</span>
+          <h3>${esc(p.model)}</h3>
+          <p class="title">${esc(p.title)} · ${p.sizes.map((s) => esc(s.label)).join(" / ")}</p>
+          <div class="tags">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
+          <div class="card-foot">${priceHtml(p.sizes[0])}<button type="button" class="add" data-open="${p.id}">선택하기</button></div>
+        </div>
+      </article>`).join("");
+    const cat = S.categories.find((c) => c.id === state.cat);
+    $("listTitle").textContent = state.q ? `'${state.q}' 검색 결과` : cat ? cat.name : "전체 제품";
+    $("listCount").textContent = list.length + "종";
+    $("empty").hidden = list.length > 0;
+    $("askMissing").href = mail("제품 문의: " + state.q, `찾는 제품: ${state.q}\n회사명:\n담당자:\n연락처:\n`);
+  }
+
+  const mail = (subject, body) => `mailto:${C.email}?subject=${encodeURIComponent("[태산솔루션] " + subject)}&body=${encodeURIComponent(body)}`;
+
+  // ---------- 상세 창 ----------
+  function detailHtml(p) {
+    const d = (window.DETAILS || {})[p.id];
+    if (!d) return "";
+    const list = (items) => items.map((t) => `<li>${esc(t)}</li>`).join("");
+    const rows = (items) => items.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("");
+    return `<div class="detail">
+        <section><h4>제품 설명</h4><p>${esc(d.intro)}</p><ul>${list(d.features)}</ul></section>
+        <section><h4>사용 예시</h4><ol class="uses">${list(d.uses)}</ol></section>
+        <section><h4>패키징 단위</h4><table><thead><tr><th>용량</th><th>포장 형태</th></tr></thead><tbody>${rows(d.packs)}</tbody></table><p class="note">국내 공급 단위와 납기는 견적 시 확인해 드립니다.</p></section>
+        <section><h4>기술 사양</h4><table><tbody>${rows(d.specs)}</tbody></table><p class="note">대표값이며 규격 보증값이 아닙니다. 적용 전 TDS 확인과 시험 접착을 권장합니다.</p></section>
+        <section><h4>사용 방법</h4><ol>${list(d.how)}</ol></section>
+      </div>`;
+  }
+
+  function openModal(id) {
+    const p = byId[id];
+    let size = p.sizes[0];
+    const q = encodeURIComponent(`${p.brand.split(" ")[0]} ${p.model}`);
+    const hasDocs = p.cat !== "tool";
+    $("modal").innerHTML = `
+      <div class="xbar"><button class="x" type="button" data-close aria-label="닫기">×</button></div>
+      <div class="thumb">${art(p)}</div>
+      <div class="modal-body">
+        <span class="brand">${esc(p.brand)}</span>
+        <h3>${esc(p.model)}</h3>
+        <p class="title">${esc(p.title)}</p>
+        <div class="tags">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</div>
+        <div class="sizes">${p.sizes.map((s, i) => `<button type="button" class="${i ? "" : "on"}" data-size="${i}">${esc(s.label)}</button>`).join("")}</div>
+        <div id="mPrice">${priceHtml(size)}</div>
+        <div class="qty"><button type="button" data-step="-1" aria-label="줄이기">−</button><input id="mQty" type="number" min="1" value="1" aria-label="수량"><button type="button" data-step="1" aria-label="늘리기">+</button></div>
+        <button class="btn primary" type="button" id="mAdd">견적함에 담기</button>
+        ${hasDocs ? `<div class="docs"><a href="https://tdx.henkel.com/com/en.html?searchTerm=${q}" target="_blank" rel="noopener">TDS 찾기</a><a href="https://mysds.henkel.com/index.html#/appSelection" target="_blank" rel="noopener">SDS(MSDS) 찾기</a></div>` : ""}
+      </div>
+      ${detailHtml(p)}`;
+    show("modal");
+    $("modal").scrollTop = 0;
+    $("modal").onclick = (e) => {
+      const s = e.target.closest("[data-size]");
+      if (s) {
+        size = p.sizes[+s.dataset.size];
+        $("modal").querySelectorAll("[data-size]").forEach((b) => b.classList.toggle("on", b === s));
+        $("mPrice").innerHTML = priceHtml(size);
+      }
+      const step = e.target.closest("[data-step]");
+      if (step) $("mQty").value = Math.max(1, (parseInt($("mQty").value, 10) || 1) + +step.dataset.step);
+      if (e.target.id === "mAdd") {
+        addToCart(p.id, size.label, Math.max(1, parseInt($("mQty").value, 10) || 1));
+        close();
+        toast(`${p.model} ${size.label} 담았습니다`);
+      }
+    };
+  }
+
+  // ---------- 견적함 ----------
+  function addToCart(id, size, qty) {
+    const line = cart.find((l) => l.id === id && l.size === size);
+    if (line) line.qty += qty;
+    else cart.push({ id, size, qty });
+    saveCart();
+  }
+
+  function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    renderCart();
+  }
+
+  const sizeOf = (l) => byId[l.id].sizes.find((s) => s.label === l.size);
+
+  function totals() {
+    let sum = 0, ask = 0;
+    cart.forEach((l) => { const pr = sizeOf(l).price; if (pr) sum += pr * l.qty; else ask += 1; });
+    return { sum, ask };
+  }
+
+  function renderCart() {
+    $("cartCount").textContent = cart.length;
+    $("cartList").innerHTML = cart.length ? cart.map((l, i) => {
+      const p = byId[l.id], pr = sizeOf(l).price;
+      return `<div class="line">
+        <div><strong>${esc(p.brand)} ${esc(p.model)}</strong><div class="meta">${esc(l.size)} · ${pr ? won(pr * l.qty) : "가격 문의"}</div></div>
+        <div class="qty"><button type="button" data-line="${i}" data-d="-1" aria-label="줄이기">−</button><input type="number" min="1" value="${l.qty}" data-qty="${i}" aria-label="수량"><button type="button" data-line="${i}" data-d="1" aria-label="늘리기">+</button></div>
+        <span></span><button type="button" class="del" data-del="${i}">삭제</button>
+      </div>`;
+    }).join("") : `<p class="sum">담은 제품이 없습니다. 제품 없이 문의만 보내셔도 됩니다.</p>`;
+    const t = totals();
+    $("cartSum").innerHTML = cart.length ? `${t.sum ? `표시가 합계 <b>${won(t.sum)}</b> (VAT 별도)<br>` : ""}${t.ask ? `가격 문의 ${t.ask}건은 견적서로 안내드립니다.<br>` : ""}${esc(S.shippingNote)}` : "";
+  }
+
+  function orderText(f) {
+    const lines = cart.map((l, i) => {
+      const p = byId[l.id], pr = sizeOf(l).price;
+      return `${i + 1}. ${p.brand} ${p.model} (${l.size}) x ${l.qty}${pr ? ` @ ${won(pr)}` : " - 가격 문의"}`;
+    });
+    const t = totals();
+    return [
+      "[견적 요청]",
+      `회사명: ${f.company.value.trim()}`,
+      `담당자: ${f.person.value.trim()}`,
+      `연락처: ${f.phone.value.trim()}`,
+      `이메일: ${f.email.value.trim()}`,
+      "",
+      "[요청 제품]",
+      lines.length ? lines.join("\n") : "(제품 상담 요청)",
+      t.sum ? `표시가 합계: ${won(t.sum)} (VAT 별도)` : "",
+      "",
+      "[요청사항]",
+      f.memo.value.trim() || "-",
+    ].join("\n");
+  }
+
+  function validate(f) {
+    let ok = true;
+    ["company", "person", "phone"].forEach((n) => {
+      const bad = !f[n].value.trim();
+      f[n].classList.toggle("invalid", bad);
+      if (bad) ok = false;
+    });
+    $("formMsg").textContent = ok ? "" : "회사명·담당자·연락처를 입력해 주세요.";
+    return ok;
+  }
+
+  // ---------- 창 열고 닫기 ----------
+  function show(id) {
+    $("scrim").hidden = false;
+    $(id).hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function close() {
+    $("scrim").hidden = $("modal").hidden = $("drawer").hidden = true;
+    document.body.style.overflow = "";
+  }
+  let toastTimer;
+  function toast(text) {
+    $("toast").textContent = text;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("toast").hidden = true; }, 1800);
+  }
+
+  document.addEventListener("click", (e) => {
+    const open = e.target.closest("[data-open]");
+    if (open) openModal(open.dataset.open);
+    const chip = e.target.closest("[data-cat]");
+    if (chip) { state.cat = chip.dataset.cat; renderChips(); renderGrid(); }
+    if (e.target.closest("[data-close]") || e.target.id === "scrim") close();
+    const d = e.target.closest("[data-line]");
+    if (d) { const l = cart[+d.dataset.line]; l.qty = Math.max(1, l.qty + +d.dataset.d); saveCart(); }
+    const del = e.target.closest("[data-del]");
+    if (del) { cart.splice(+del.dataset.del, 1); saveCart(); }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.dataset.qty !== undefined) {
+      cart[+e.target.dataset.qty].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+      saveCart();
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); if (state.q) { state.cat = "all"; renderChips(); } renderGrid(); });
+  $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") $("products").scrollIntoView(); });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
+  $("cartBtn").addEventListener("click", () => show("drawer"));
+  $("orderForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (!validate(f)) return;
+    location.href = mail("견적 요청 - " + f.company.value.trim(), orderText(f));
+    $("formMsg").textContent = "메일 프로그램이 열리면 '보내기'를 눌러 주세요. 열리지 않으면 '요청 내용 복사'를 이용해 주세요.";
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    const f = $("orderForm");
+    if (!validate(f)) return;
+    try {
+      await navigator.clipboard.writeText(orderText(f));
+      toast(`복사했습니다. ${C.email}로 보내 주세요`);
+    } catch (err) {
+      $("formMsg").textContent = "복사하지 못했습니다. '메일로 견적 요청'을 이용해 주세요.";
+    }
+  });
+
+  // ---------- 처음 화면 ----------
+  $("heroCall").href = "tel:" + C.phone.replace(/-/g, "");
+  $("heroCall").textContent = "전화 상담 " + C.phone;
+  $("askAdvice").href = mail("제품 추천 요청", "붙이는 재질:\n사용 온도:\n필요한 강도:\n회사명:\n담당자:\n연락처:\n");
+  $("bizInfo").innerHTML = `<strong>${esc(C.name)}</strong><br>대표 ${esc(C.ceo)} · 사업자등록번호 ${esc(C.bizNo)}${C.mailOrderNo ? " · 통신판매업 신고 " + esc(C.mailOrderNo) : ""}<br>${esc(C.address)}<br>전화 ${esc(C.phone)} · 이메일 ${esc(C.email)}`;
+  renderChips();
+  renderGrid();
+  renderCart();
+})();
