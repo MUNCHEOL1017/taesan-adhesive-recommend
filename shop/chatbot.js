@@ -93,9 +93,25 @@
   }
 
   // ---------- 화면 ----------
+  const robot = `<svg viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="5" x2="24" y2="12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5" r="3.5" fill="#fff"/><rect x="3" y="22" width="5" height="11" rx="2.5" fill="#fff"/><rect x="40" y="22" width="5" height="11" rx="2.5" fill="#fff"/><rect x="8" y="12" width="32" height="30" rx="10" fill="#fff"/><circle cx="18" cy="25" r="4" fill="#14213d"/><circle cx="30" cy="25" r="4" fill="#14213d"/><path d="M17 33q7 6 14 0" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/></svg>`;
+
   const css = document.createElement("style");
   css.textContent = `
-.tsb-open{position:fixed;right:16px;bottom:16px;z-index:25;border:0;border-radius:999px;background:#14213d;color:#fff;font:700 15px inherit;font-family:inherit;padding:14px 20px;box-shadow:0 10px 28px rgba(10,15,28,.3);cursor:pointer}
+.tsb-open{position:fixed;right:16px;bottom:16px;z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:8px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.tsb-open[hidden]{display:none}
+.tsb-bubble{background:#fff;color:#14213d;border:2px solid #ff7a1a;border-radius:16px 16px 4px 16px;padding:9px 14px;font-size:13px;font-weight:800;box-shadow:0 8px 22px rgba(10,15,28,.2);white-space:nowrap;transition:opacity .4s}
+.tsb-bubble.off{opacity:0;pointer-events:none}
+.tsb-face{position:relative;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#ff9a2e,#ff5a1f);border:3px solid #fff;box-shadow:0 12px 30px rgba(255,90,31,.5);display:grid;place-items:center;align-self:flex-end;animation:tsb-bob 2.4s ease-in-out infinite}
+.tsb-face::before{content:'';position:absolute;inset:-3px;border-radius:50%;border:3px solid #ff7a1a;animation:tsb-ring 2s ease-out infinite}
+.tsb-face svg{width:48px;height:48px}
+.tsb-tag{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.tsb-open:hover .tsb-face{filter:brightness(1.08)}
+.tsb header .tsb-who{display:flex;align-items:center;gap:10px}
+.tsb header .tsb-who svg{width:36px;height:36px;background:linear-gradient(135deg,#ff9a2e,#ff5a1f);border-radius:50%;padding:4px}
+@keyframes tsb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes tsb-ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+@media (max-width:600px){.tsb-face{width:64px;height:64px}.tsb-face svg{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.tsb-face,.tsb-face::before{animation:none}.tsb-face::before{display:none}}
 .tsb{position:fixed;right:16px;bottom:16px;z-index:26;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 90px));display:flex;flex-direction:column;background:#fff;color:#131a2a;border:1px solid #d7dbe4;border-radius:18px;box-shadow:0 18px 48px rgba(10,15,28,.3);overflow:hidden}
 .tsb[hidden]{display:none}
 .tsb header{display:flex;justify-content:space-between;align-items:center;background:#14213d;color:#fff;padding:12px 16px}
@@ -122,9 +138,9 @@
 
   const quick = [["제품 추천", "추천"], ["나사 풀림", "나사 풀림 방지"], ["배관 밀봉", "배관 밀봉"], ["의료 인증", "의료 인증"], ["견적 방법", "견적 방법"], ["상담 연결", "상담 연결"]];
   document.body.insertAdjacentHTML("beforeend", `
-    <button type="button" class="tsb-open" aria-label="상담 챗봇 열기">💬 상담</button>
+    <button type="button" class="tsb-open" aria-label="상담 챗봇 열기"><span class="tsb-bubble">궁금한 점, 바로 답해 드려요!</span><span class="tsb-face">${robot}<span class="tsb-tag">챗봇 상담</span></span></button>
     <section class="tsb" hidden aria-label="상담 챗봇">
-      <header><div><b>태산솔루션 상담</b><small>자동응답 · 개인정보는 입력하지 마세요</small></div><button type="button" aria-label="닫기">×</button></header>
+      <header><div class="tsb-who">${robot}<div><b>태산솔루션 챗봇</b><small>자동응답 · 개인정보는 입력하지 마세요</small></div></div><button type="button" aria-label="닫기">×</button></header>
       <div class="tsb-log" aria-live="polite"></div>
       <div class="tsb-quick">${quick.map(([label, q]) => `<button type="button" data-q="${q}">${label}</button>`).join("")}</div>
       <form><input type="text" maxlength="200" placeholder="예: 401 가격, 고무 접착" aria-label="질문 입력"><button type="submit">보내기</button></form>
@@ -157,5 +173,6 @@
   panel.querySelector("header button").addEventListener("click", () => toggle(false));
   panel.querySelector(".tsb-quick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q); });
   panel.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); input.value = ""; });
+  if (window.matchMedia && matchMedia("(max-width:600px)").matches) setTimeout(() => launcher.querySelector(".tsb-bubble").classList.add("off"), 6000);
   window.TSBot = { answer, findProducts };
 })();
