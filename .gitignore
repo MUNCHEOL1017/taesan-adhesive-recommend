@@ -2,3 +2,9 @@
 node_modules/
 scripts/data/
 __pycache__/
+
+# 매입가 등 내부 자료는 공개 저장소에 올리지 않는다
+shop/private.js
+shop/**/private.js
+*판매가_초안*
+*박스입수*
