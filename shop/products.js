@@ -76,7 +76,7 @@ window.SHOP = {
     { id: "supra100", img: "images/supra100.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "SUPRA 100", title: "포장용 핫멜트", tags: ["박스 포장"], sizes: [{ label: "25kg" }] },
 
     { id: "sf770", img: "images/sf770.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "770", title: "난접착 플라스틱용 프라이머", tags: ["PP", "PE"], sizes: [{ label: "52ml", price: 26000 }, { label: "473ml" }] },
-    { id: "sf7649", img: "images/sf7649.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7649", title: "혐기성 접착제용 프라이머", tags: ["경화 촉진"], sizes: [{ label: "128g", price: 19000 }, { label: "169ml" }, { label: "500ml" }] },
+    { id: "sf7649", img: "images/sf7649.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7649", title: "혐기성 접착제용 프라이머", tags: ["경화 촉진"], sizes: [{ label: "169ml", price: 20000 }, { label: "500ml" }] },
     { id: "sf7387", img: "images/sf7387.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7387", title: "아크릴 접착제용 활성제", tags: ["활성제"], sizes: [{ label: "13ml", price: 13800 }, { label: "128g" }] },
     { id: "sf7452", img: "images/sf7452.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7452", title: "순간접착제 경화 촉진제", tags: ["촉진제"], sizes: [{ label: "52ml", price: 10000 }] },
 
