@@ -174,3 +174,14 @@ footer strong { color: #fff; font-size: 15px; }
 [data-design="dark"] .tags i.cert { background: #143524; color: #7fe0a8; }
 .tags i.sea { background: #fdebd8; color: #a14a00; font-weight: 700; }
 [data-design="dark"] .tags i.sea { background: #3d2a12; color: #ffc078; }
+
+/* 접근성: 모바일에서 누르기 쉬운 크기(최소 40px) + 키보드 포커스 표시 */
+@media (max-width: 760px) {
+  .chip, .sizes button, .compare-tabs button, .cart-btn, .btn, .add, .x { min-height: 40px; }
+  .qty button { width: 40px; height: 40px; }
+  .docs a { display: inline-block; padding: 8px 4px; }
+}
+:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; }
+.alt-contact { margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: var(--sub); }
+.alt-contact a { color: var(--navy); font-weight: 600; text-decoration: underline; padding: 4px 2px; }
+.modal:focus, .drawer:focus { outline: none; }

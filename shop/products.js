@@ -16,6 +16,7 @@ window.SHOP = {
     email: "taesanrec333@naver.com",
     kakao: "https://pf.kakao.com/_ijxhxmX/chat",                     // 카카오톡 채널 주소(https://pf.kakao.com/...)를 넣으면 챗봇에 상담 버튼이 생깁니다
   },
+  priceDate: "2026년 12월 6일",
   shippingNote: "10개 미만 주문은 배송비 별도",
   categories: [
     { id: "instant", name: "순간접착제", desc: "빠른 조립" },

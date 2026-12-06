@@ -110,6 +110,7 @@
         ${hasDocs ? `<div class="docs"><a href="https://tdx.henkel.com/com/en.html?searchTerm=${q}" target="_blank" rel="noopener">TDS 찾기</a><a href="https://mysds.henkel.com/index.html#/appSelection" target="_blank" rel="noopener">SDS(MSDS) 찾기</a></div>` : ""}
       </div>
       ${detailHtml(p)}`;
+    $("modal").setAttribute("aria-label", `${p.brand} ${p.model} 상세`);
     show("modal");
     $("modal").scrollTop = 0;
     $("modal").onclick = (e) => {
@@ -198,15 +199,35 @@
   }
 
   // ---------- 창 열고 닫기 ----------
+  let lastFocus = null;
   function show(id) {
+    lastFocus = document.activeElement;
     $("scrim").hidden = false;
-    $(id).hidden = false;
+    const el = $(id);
+    el.hidden = false;
     document.body.style.overflow = "hidden";
+    if (id === "drawer") { el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); }
+    el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });          // 화면 읽기·키보드 사용자를 위해 창 안으로 포커스 이동
   }
   function close() {
+    const wasOpen = !$("modal").hidden || !$("drawer").hidden;
     $("scrim").hidden = $("modal").hidden = $("drawer").hidden = true;
     document.body.style.overflow = "";
+    if (wasOpen && lastFocus && document.contains(lastFocus)) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+    lastFocus = null;
   }
+  // Tab 키가 열린 창 밖으로 나가지 않게 한다
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const box = !$("modal").hidden ? $("modal") : !$("drawer").hidden ? $("drawer") : null;
+    if (!box) return;
+    const items = [...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter((n) => n.offsetParent !== null && !n.hidden);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   let toastTimer;
   function toast(text) {
     $("toast").textContent = text;
@@ -237,12 +258,35 @@
   $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") $("products").scrollIntoView(); });
   $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
   $("cartBtn").addEventListener("click", () => show("drawer"));
-  $("orderForm").addEventListener("submit", (e) => {
+  $("orderForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     if (!validate(f)) return;
-    location.href = mail("견적 요청 - " + f.company.value.trim(), orderText(f));
-    $("formMsg").textContent = "메일 프로그램이 열리면 '보내기'를 눌러 주세요. 열리지 않으면 '요청 내용 복사'를 이용해 주세요.";
+    const text = orderText(f);
+    const subject = "견적 요청 - " + f.company.value.trim();
+    let url = mail(subject, text);
+    let long = false;
+    if (url.length > 1900) {          // 메일 프로그램은 너무 긴 주소를 잘라 버리므로 본문은 붙여넣기로 안내한다
+      long = true;
+      url = mail(subject, "견적함 내용이 길어 복사해 두었습니다. 이 칸에 붙여넣기(Ctrl+V) 해 주세요." + "\n회사명: " + f.company.value.trim() + "\n담당자: " + f.person.value.trim() + "\n연락처: " + f.phone.value.trim() + "\n");
+    }
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { /* 복사 못 해도 메일은 연다 */ }
+    let left = false;
+    const mark = () => { left = true; };
+    window.addEventListener("blur", mark, { once: true });
+    document.addEventListener("visibilitychange", mark, { once: true });
+    location.href = url;
+    $("formMsg").textContent = long
+      ? "메일이 열리면 본문에 붙여넣기(Ctrl+V) 후 '보내기'를 눌러 주세요. 요청 내용은 복사해 두었습니다."
+      : "메일 프로그램이 열리면 '보내기'를 눌러 주세요.";
+    setTimeout(() => {
+      window.removeEventListener("blur", mark);
+      if (left) return;
+      $("formMsg").textContent = (copied ? "요청 내용을 복사해 두었습니다. " : "") + `메일 프로그램이 열리지 않았다면 아래 '다른 방법'으로 보내 주세요. 복사한 내용을 붙여넣으면 됩니다.`;
+      const alt = document.querySelector(".alt-contact");
+      if (alt) alt.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }, 2200);
   });
   $("copyBtn").addEventListener("click", async () => {
     const f = $("orderForm");
@@ -272,6 +316,15 @@
       if (!win) $("formMsg").textContent += " (채팅창이 열리지 않으면 하단 '카카오톡 상담' 버튼을 이용해 주세요.)";
     });
   }
+
+  // 메일 프로그램이 없는 고객을 위한 다른 방법
+  (() => {
+    const p = document.createElement("p");
+    p.className = "alt-contact";
+    p.innerHTML = `다른 방법: ${C.kakao ? `<a href="${esc(C.kakao)}" target="_blank" rel="noopener">카카오톡 상담</a> · ` : ""}<a href="tel:${C.phone.replace(/\D/g, "")}">전화 ${esc(C.phone)}</a> · 메일 ${esc(C.email)}`;
+    $("orderForm").appendChild(p);
+  })();
+  if (S.priceDate && $("priceDate")) $("priceDate").textContent = S.priceDate;
 
   // ---------- 처음 화면 ----------
   $("heroCall").href = "tel:" + C.phone.replace(/-/g, "");
