@@ -50,7 +50,7 @@
       </div>
       <ul class="steps">
         <li><b>1</b><div><strong>제품 담기</strong><span>번호로 검색하거나 용도별로 고르기</span></div></li>
-        <li><b>2</b><div><strong>견적 요청</strong><span>회사명·연락처를 적어 메일로 보내기</span></div></li>
+        <li><b>2</b><div><strong>견적 요청</strong><span>회사명·사업자번호·연락처를 적어 보내기</span></div></li>
         <li><b>3</b><div><strong>확인 후 납품</strong><span>단가·납기 확인 뒤 세금계산서 발행</span></div></li>
       </ul>
     </div>
@@ -155,6 +155,7 @@
   <footer>
     <div class="wrap">
       <div id="bizInfo"></div>
+      <p class="fine"><b>사업자 거래처 대상 공급 · 세금계산서 발행.</b> 개인 구매는 문의 후 가능 여부를 안내드립니다.</p>
       <p class="fine">산업용 화학제품은 용도에 따라 구매 제한이 있을 수 있으며, 사용 전 TDS·SDS(MSDS)를 확인해 주세요. 표시 가격은 VAT 별도이며 <span id="priceDate">2026년 12월 6일</span> 기준으로, 재고·시세에 따라 달라질 수 있습니다. 제품 사진: Henkel. 사진의 용량·포장은 실제 납품품과 다를 수 있습니다.<br>
       LOCTITE와 TECHNOMELT는 Henkel의 상표입니다.</p>
       <p class="fine"><a href="privacy.html" style="color:inherit;text-decoration:underline">개인정보처리방침</a></p>
@@ -169,10 +170,12 @@
     <div class="drawer-head"><h3>견적함</h3><button class="x" type="button" data-close aria-label="닫기">×</button></div>
     <div id="cartList"></div>
     <div id="cartSum" class="sum"></div>
+    <p class="biz-notice">사업자 거래처 대상으로 공급하며 세금계산서를 발행합니다. 개인 구매는 문의해 주시면 가능 여부를 안내드립니다.</p>
     <form id="orderForm" novalidate>
       <input name="company" placeholder="회사명 *" required>
       <input name="person" placeholder="담당자 *" required>
       <input name="phone" placeholder="연락처 *" required inputmode="tel">
+      <input name="bizno" placeholder="사업자등록번호 (세금계산서용, 선택)" inputmode="numeric" autocomplete="off">
       <input name="email" type="email" placeholder="이메일">
       <textarea name="memo" rows="3" placeholder="요청사항 (납품 주소, 희망 납기 등)"></textarea>
       <p class="msg" id="formMsg"></p>

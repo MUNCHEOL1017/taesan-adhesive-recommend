@@ -127,6 +127,7 @@ footer strong { color: #fff; font-size: 15px; }
 #orderForm input, #orderForm textarea { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; }
 #orderForm .invalid { border-color: var(--accent); }
 .msg { font-size: 12px; color: var(--accent-dark); }
+.biz-notice { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: #f3f6fb; color: var(--sub); font-size: 12px; line-height: 1.5; }
 .toast { position: fixed; z-index: 50; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; border-radius: 999px; padding: 10px 20px; font-size: 14px; white-space: nowrap; }
 
 @media (max-width: 760px) {
