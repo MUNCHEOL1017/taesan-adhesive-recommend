@@ -255,6 +255,23 @@
     }
   });
 
+  // 카카오톡 채널 채팅으로 견적 요청: 내용을 복사하고 채팅창을 연다(채팅 입력창에 붙여넣기)
+  if (C.kakao) {
+    $("kakaoBtn").hidden = false;
+    $("kakaoBtn").addEventListener("click", async () => {
+      const f = $("orderForm");
+      if (!validate(f)) return;
+      const win = window.open(C.kakao, "_blank", "noopener");
+      try {
+        await navigator.clipboard.writeText(orderText(f));
+        $("formMsg").textContent = "요청 내용을 복사했습니다. 열린 카카오톡 채팅창에 붙여넣기(길게 누르기 또는 Ctrl+V) 후 전송해 주세요.";
+      } catch (err) {
+        $("formMsg").textContent = "복사하지 못했습니다. '요청 내용 복사'를 누른 뒤 카카오톡 채팅창에 붙여넣어 주세요.";
+      }
+      if (!win) $("formMsg").textContent += " (채팅창이 열리지 않으면 하단 '카카오톡 상담' 버튼을 이용해 주세요.)";
+    });
+  }
+
   // ---------- 처음 화면 ----------
   $("heroCall").href = "tel:" + C.phone.replace(/-/g, "");
   $("heroCall").textContent = "전화 상담 " + C.phone;

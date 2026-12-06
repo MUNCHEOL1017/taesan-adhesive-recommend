@@ -37,6 +37,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px; border-radius: 10px; border: 1px solid transparent; font-weight: 700; cursor: pointer; }
 .btn.primary { background: var(--accent); color: #fff; }
 .btn.primary:hover { background: var(--accent-dark); }
+.btn.kakao { background: #fee500; color: #191919; }
+.btn.kakao[hidden] { display: none; }
 .btn.ghost { border-color: #c3c9d8; background: transparent; }
 .hero .btn.ghost { color: #fff; border-color: rgba(255,255,255,.4); }
 .steps { list-style: none; display: grid; gap: 12px; }
