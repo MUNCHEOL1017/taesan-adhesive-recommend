@@ -51,7 +51,7 @@ window.SHOP = {
     { id: "e60hp", img: "images/e60hp.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-60HP", title: "강인화 2액형 에폭시", tags: ["긴 작업시간", "고박리"], best: true, sizes: [{ label: "50ml", price: 30000 }, { label: "400ml" }] },
     { id: "e30cl", img: "images/e30cl.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-30CL", title: "투명 2액형 에폭시", tags: ["유리", "투명"], sizes: [{ label: "50ml", price: 34900 }, { label: "200ml" }] },
     { id: "m121hp", img: "images/m121hp.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "M-121HP", title: "2액형 구조용 에폭시", tags: ["구조 접합"], sizes: [{ label: "50ml", price: 51400 }] },
-    { id: "ea9412", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "9412", title: "2액형 에폭시", tags: ["구조 접합"], sizes: [{ label: "10lb 키트" }] },
+    { id: "ea9412", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "9412", title: "2액형 에폭시", tags: ["구조 접합"], sizes: [{ label: "10lb 키트", price: 876300 }] },
 
     { id: "3105", img: "images/3105.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE AA", model: "3105", title: "저점도 투명 광경화 접착제", tags: ["저점도", "유리·플라스틱"], sizes: [{ label: "1L", price: 211800 }, { label: "15L" }] },
     { id: "3106", img: "images/3106.jpg", cat: "uv", shape: "bottle", brand: "LOCTITE AA", model: "3106", title: "중점도 광경화 접착제", tags: ["틈 메움", "흐름 방지"], sizes: [{ label: "25ml" }, { label: "1L", price: 538000 }, { label: "15L" }] },
@@ -75,7 +75,7 @@ window.SHOP = {
     { id: "pa646", img: "images/pa646.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "PA 646", title: "폴리아미드 핫멜트", tags: ["저압 몰딩"], sizes: [{ label: "20kg" }] },
     { id: "supra100", img: "images/supra100.jpg", cat: "hotmelt", shape: "bag", brand: "TECHNOMELT", model: "SUPRA 100", title: "포장용 핫멜트", tags: ["박스 포장"], sizes: [{ label: "25kg" }] },
 
-    { id: "sf770", img: "images/sf770.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "770", title: "난접착 플라스틱용 프라이머", tags: ["PP", "PE"], sizes: [{ label: "52ml", price: 26000 }, { label: "473ml" }] },
+    { id: "sf770", img: "images/sf770.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "770", title: "난접착 플라스틱용 프라이머", tags: ["PP", "PE"], sizes: [{ label: "52ml", price: 26000 }, { label: "473ml", price: 54200 }] },
     { id: "sf7649", img: "images/sf7649.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7649", title: "혐기성 접착제용 프라이머", tags: ["경화 촉진"], sizes: [{ label: "169ml", price: 20000 }, { label: "500ml" }] },
     { id: "sf7387", img: "images/sf7387.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7387", title: "아크릴 접착제용 활성제", tags: ["활성제"], sizes: [{ label: "13ml", price: 13800 }, { label: "128g", price: 25000 }] },
     { id: "sf7452", img: "images/sf7452.jpg", cat: "prep", shape: "bottle", brand: "LOCTITE SF", model: "7452", title: "순간접착제 경화 촉진제", tags: ["촉진제"], sizes: [{ label: "52ml", price: 10000 }] },
