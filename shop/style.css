@@ -185,3 +185,9 @@ footer strong { color: #fff; font-size: 15px; }
 .alt-contact { margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: var(--sub); }
 .alt-contact a { color: var(--navy); font-weight: 600; text-decoration: underline; padding: 4px 2px; }
 .modal:focus, .drawer:focus { outline: none; }
+.seo-list { margin-top: 28px; }
+.seo-list details { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.seo-list summary { cursor: pointer; font-weight: 700; }
+.seo-list h3 { font-size: 15px; margin: 18px 0 6px; }
+.seo-list ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.8; color: var(--sub); }
+.seo-list li strong { color: inherit; }
