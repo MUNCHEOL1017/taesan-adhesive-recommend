@@ -261,7 +261,8 @@
     $("kakaoBtn").addEventListener("click", async () => {
       const f = $("orderForm");
       if (!validate(f)) return;
-      const win = window.open(C.kakao, "_blank", "noopener");
+      const win = window.open(C.kakao, "_blank");
+      if (win) win.opener = null;
       try {
         await navigator.clipboard.writeText(orderText(f));
         $("formMsg").textContent = "요청 내용을 복사했습니다. 열린 카카오톡 채팅창에 붙여넣기(길게 누르기 또는 Ctrl+V) 후 전송해 주세요.";
