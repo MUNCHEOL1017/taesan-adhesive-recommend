@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>태산솔루션 | 헨켈·록타이트 산업용 접착제 추천</title>
+<script src="https://developers.kakao.com/sdk/js/kakao.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root {
+    --red: #E2001A;
+    --red-dark: #a80014;
+    --navy: #10151c;
+    --navy-2: #1b2330;
+    --gray: #5b6472;
+    --gray-light: #f4f5f7;
+    --gray-border: #e2e5ea;
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(16,21,28,.08);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #1c222b; background: var(--white); line-height: 1.55; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .03em; margin-bottom: 12px; }
+  .section-title { font-size: 30px; font-weight: 800; margin-bottom: 14px; color: var(--navy); }
+  .section-desc { font-size: 15px; color: var(--gray); max-width: 620px; margin-bottom: 44px; }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  /* NAV */
+  .nav { position: sticky; top: 0; z-index: 200; background: rgba(16,21,28,.96); backdrop-filter: blur(6px); }
+  .nav-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px; }
+  .brand .dot { width: 10px; height: 10px; background: var(--red); border-radius: 3px; display: inline-block; }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { color: #cfd4dc; font-size: 14px; font-weight: 600; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta { display: flex; align-items: center; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all .18s; white-space: nowrap; }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+  .btn-ghost:hover { background: rgba(255,255,255,.16); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--gray-border); }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .btn-lg { padding: 15px 30px; font-size: 15px; }
+  @media (max-width: 860px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 60%, #232c3a 100%); color: #fff; padding: 110px 0 100px; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; right: -120px; top: -80px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(226,0,26,.28), transparent 70%); }
+  .hero-inner { position: relative; max-width: 680px; }
+  .badge-row { display: flex; gap: 10px; margin-bottom: 26px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #e8eaef; }
+  .hero h1 { font-size: 42px; font-weight: 800; line-height: 1.3; margin-bottom: 20px; }
+  .hero h1 span { color: var(--red); }
+  .hero p { font-size: 16px; color: #b7bec9; margin-bottom: 34px; max-width: 540px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* BRAND STRIP */
+  .brand-strip { background: var(--gray-light); padding: 28px 0; border-bottom: 1px solid var(--gray-border); }
+  .brand-strip .container { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .brand-strip .label { font-size: 13px; font-weight: 700; color: var(--gray); }
+  .brand-pill { font-weight: 800; font-size: 17px; color: var(--navy); letter-spacing: .01em; }
+  .brand-pill.henkel { color: var(--red); }
+
+  /* PROCESS */
+  .process-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 860px) { .process-wrap { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .process-wrap { grid-template-columns: 1fr; } }
+  .proc-card { position: relative; padding: 26px 22px; background: var(--gray-light); border-radius: var(--radius); }
+  .proc-num { font-size: 13px; font-weight: 800; color: var(--red); margin-bottom: 10px; }
+  .proc-card h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+  .proc-card p { font-size: 13px; color: var(--gray); }
+
+  /* FORM */
+  .form-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 900px) { .form-wrap { grid-template-columns: 1fr; } }
+  .contact-card { background: var(--gray-light); border-radius: var(--radius); padding: 28px; height: fit-content; }
+  .contact-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 18px; color: var(--navy); }
+  .contact-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--gray-border); font-size: 13.5px; }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row .ic { width: 30px; }
+  .contact-row b { display: block; font-size: 12px; color: var(--gray); font-weight: 600; margin-bottom: 2px; }
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 500px) { .form-2col { grid-template-columns: 1fr; } }
+  label { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: block; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--gray-border); border-radius: 10px; font-size: 14px; font-family: inherit; outline: none; transition: border-color .15s; background: #fff;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .file-drop { border: 1.5px dashed var(--gray-border); border-radius: 10px; padding: 20px; text-align: center; font-size: 13px; color: var(--gray); cursor: pointer; }
+  .file-drop:hover { border-color: var(--red); color: var(--red); }
+  #file-name { font-size: 12.5px; color: var(--gray); margin-top: 6px; }
+  .form-note { font-size: 12px; color: var(--gray); }
+  .submit-msg { display: none; background: #e9f9ee; color: #1b7a3d; border: 1px solid #bfe9cd; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 8px; }
+  .submit-msg.show { display: block; }
+  .submit-btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .submit-btn-row .btn { flex: 1; min-width: 180px; }
+  .btn-kakao { background: #FEE500; color: #191919; }
+  .btn-kakao:hover { background: #f5dc00; }
+  .btn-kakao:disabled { background: #f0e6a8; color: #999; cursor: not-allowed; }
+  .reco-card { background: #fdf5f6; border: 1.5px solid #f6c9ce; border-radius: 10px; padding: 16px 18px; }
+  .detail-row { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--gray-border); font-size: 14px; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row b { min-width: 110px; flex-shrink: 0; color: var(--navy); }
+  .detail-row span { color: #424242; word-break: break-word; }
+  .reco-label { font-size: 11.5px; font-weight: 800; color: var(--red); margin-bottom: 8px; letter-spacing: .02em; }
+  .reco-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .reco-desc { font-size: 13.5px; color: #424242; margin-bottom: 10px; line-height: 1.6; }
+  .reco-note { font-size: 11.5px; color: var(--gray); line-height: 1.5; }
+  .reco-divider { display: flex; align-items: center; text-align: center; margin: 28px 0; color: var(--gray); font-size: 12.5px; font-weight: 700; }
+  .reco-divider::before, .reco-divider::after { content: ''; flex: 1; border-top: 1px solid var(--gray-border); }
+  .reco-divider span { padding: 0 14px; }
+  .competitor-search-row { display: flex; gap: 8px; }
+  .competitor-search-row input { flex: 1; padding: 12px 14px; border: 1.5px solid var(--gray-border); border-radius: 10px; font-size: 14px; outline: none; }
+  .competitor-search-row input:focus { border-color: var(--red); }
+  .competitor-search-row .btn { flex-shrink: 0; padding: 12px 22px; }
+  .env-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .env-chip { display: inline-flex; cursor: pointer; }
+  .env-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: -1px; }
+  .env-chip span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--gray-border); font-size: 13px; font-weight: 600; color: var(--gray); transition: all .15s; }
+  .env-chip input:checked + span { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* WIZARD */
+  .wizard { background: var(--gray-light); border: 1.5px solid var(--gray-border); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 18px; }
+  .wizard-progress { display: flex; gap: 10px; margin-bottom: 20px; }
+  .wizard-progress-step { font-size: 12.5px; font-weight: 700; color: var(--gray); padding: 6px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--gray-border); }
+  .wizard-progress-step.active { color: #fff; background: var(--red); border-color: var(--red); }
+  .wizard-question { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+  .wizard-picker-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .wizard-picker-col { flex: 1; min-width: 240px; }
+  .wizard-picker-label { font-size: 12.5px; font-weight: 700; color: var(--gray); margin-bottom: 8px; }
+  .wizard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  .wizard-chip { padding: 14px 8px; border-radius: 10px; border: 1.5px solid var(--gray-border); background: #fff; font-size: 13.5px; font-weight: 700; color: var(--navy); cursor: pointer; transition: all .15s; text-align: center; }
+  .wizard-chip:hover { border-color: var(--red); }
+  .wizard-chip.selected { background: var(--red); border-color: var(--red); color: #fff; }
+  .wizard-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+  .wizard-restart { margin-top: 16px; }
+  .direct-select-fallback { margin-bottom: 18px; }
+  .direct-select-fallback summary { cursor: pointer; color: var(--gray); font-size: 13px; font-weight: 600; }
+  .direct-select-fallback summary:hover { color: var(--red); }
+  .reco-env { margin-bottom: 12px; padding-top: 10px; border-top: 1px dashed #f0b8bf; }
+  .reco-env-label { font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+  .reco-env ul { padding-left: 18px; }
+  .reco-env li { font-size: 12.5px; color: #424242; margin-bottom: 3px; }
+  .reco-lineup { margin-bottom: 12px; }
+  .reco-lineup-label { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .lineup-item { background: #fff; border: 1px solid #f0d3d6; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; position: relative; }
+  .lineup-item.boosted { border: 2px solid #1b9e4b; background: #f2fbf5; }
+  .lineup-category { font-size: 11px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 4px; }
+  .lineup-item:last-child { margin-bottom: 0; }
+  .lineup-name-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .lineup-rank-badge { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .lineup-item.boosted .lineup-rank-badge { background: #1b9e4b; }
+  .lineup-item .lineup-name { font-weight: 800; font-size: 14.5px; color: var(--red); }
+  .lineup-boosted-tag { font-size: 11px; font-weight: 800; color: #1b9e4b; background: #dff5e6; padding: 3px 8px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+  .lineup-item .lineup-capacity { font-size: 11.5px; color: var(--navy); font-weight: 600; margin-bottom: 4px; }
+  .lineup-item .lineup-desc { font-size: 12px; color: #424242; line-height: 1.5; margin-bottom: 6px; }
+  .lineup-item .lineup-reason { font-size: 11.5px; color: #6b5510; background: #fff8e6; border: 1px solid #f0e0ad; border-radius: 6px; padding: 6px 8px; line-height: 1.5; margin-bottom: 6px; }
+  .lineup-item .lineup-link-row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+  .lineup-link-quote { background: var(--red); color: #fff !important; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 12.5px; border: none; cursor: pointer; }
+  .lineup-link-quote:hover { background: var(--red-dark); }
+  .lineup-item .lineup-link { font-size: 11.5px; color: var(--red); font-weight: 700; text-decoration: underline; }
+  .lineup-item .lineup-link:hover { color: var(--red-dark); }
+  .lineup-item .lineup-link-naver { color: #03C75A; }
+  .lineup-item .lineup-link-naver:hover { color: #029a47; }
+  .reco-extra { margin-bottom: 12px; padding-top: 10px; border-top: 1px dashed #f0b8bf; }
+  .reco-extra-label { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+
+  /* FOOTER */
+  footer { background: var(--navy); color: #cfd4dc; padding: 64px 0 0; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-brand { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 800; font-size: 17px; margin-bottom: 12px; }
+  .footer-brand .dot { width: 9px; height: 9px; background: var(--red); border-radius: 3px; }
+  .footer-desc { font-size: 13px; color: #9aa2ad; margin-bottom: 16px; max-width: 260px; }
+  .footer-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .footer-badges span { font-size: 11px; font-weight: 700; background: rgba(255,255,255,.08); padding: 5px 10px; border-radius: 999px; }
+  .footer-col h5 { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+  .footer-col a, .footer-col p { display: block; font-size: 13px; color: #9aa2ad; margin-bottom: 11px; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 12px; color: #7d8591; flex-wrap: wrap; gap: 10px; }
+
+  .scroll-top { position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; box-shadow: 0 6px 18px rgba(226,0,26,.4); z-index: 150; }
+  /* 기술자료 다운로드 */
+  .doc-search { display: flex; flex-direction: row; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .doc-search input { flex: 1 1 280px; padding: 13px 16px; border: 1px solid var(--gray-border); border-radius: 10px; font-size: 15px; outline: none; }
+  .doc-search input:focus { border-color: var(--red); }
+  .doc-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 26px; font-size: 13px; color: #6b7280; }
+  .doc-chips button { border: 1px solid var(--gray-border); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .doc-chips button:hover { border-color: var(--red); color: var(--red); }
+  .doc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .doc-cards { grid-template-columns: 1fr; } }
+  .doc-card { border: 1px solid var(--gray-border); border-radius: 14px; padding: 22px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+  .doc-card h4 { font-size: 16px; color: var(--navy); }
+  .doc-card p { font-size: 13.5px; color: #6b7280; flex: 1; }
+  .doc-note { margin-top: 18px; font-size: 13px; color: #6b7280; }
+  .doc-note a { color: var(--red); text-decoration: underline; }
+  .brand, .nav-cta .btn { white-space: nowrap; }
+  @media (max-width: 1100px) { .nav-links { display: none; } }
+  @media (max-width: 600px) { .nav-cta a[href^="tel:"] { display: none; } .nav-cta .btn { padding: 9px 12px; font-size: 13px; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>태산솔루션</div>
+    <div class="nav-links">
+      <a href="#recommender">접착제 추천 도구</a>
+      <a href="#process">추천 프로세스</a>
+      <a href="#documents">기술자료(TDS·MSDS)</a>
+      <a href="#contact">접착제 추천 문의</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../">🛒 제품 보기</a>
+      <a class="btn btn-ghost" href="tel:010-9485-9738">📞 010-9485-9738</a>
+      <a class="btn btn-primary" href="#contact">추천 요청하기</a>
+    </div>
+  </div>
+</nav>
+
+<section id="inquiry-detail-view" style="display:none; background:var(--gray-light); padding:48px 0;">
+  <div class="container">
+    <div class="eyebrow">● 접수된 문의 내용</div>
+    <h2 class="section-title">고객이 전달한 접착제 추천 요청</h2>
+    <div class="form-wrap" style="grid-template-columns: 1fr;">
+      <div class="reco-card" style="background:#fff; border:1px solid var(--gray-border);">
+        <div id="detail-photo-wrap" style="display:none; margin-bottom:16px;">
+          <img id="detail-photo" src="" alt="첨부 사진" style="max-width:100%; border-radius:10px; display:block;" />
+        </div>
+        <div id="detail-fields"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="badge-row">
+      <span class="badge">LOCTITE 공식대리점</span>
+      <span class="badge">Henkel 공식대리점</span>
+    </div>
+    <h1>피착재와 사용 환경에 맞는<br><span>산업용 접착제</span>를 정확하게 추천합니다</h1>
+    <p>주식회사 태산솔루션은 록타이트·헨켈 공식 대리점으로, 접착 부위 사진과 피착재 정보만 보내주시면 담당 엔지니어가 헨켈 기술팀과 함께 최적의 접착제를 선정해 드립니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="#contact">내 조건에 맞는 접착제 추천받기</a>
+    </div>
+  </div>
+</header>
+
+<div class="brand-strip">
+  <div class="container">
+    <span class="label">공식 취급 브랜드</span>
+    <span class="brand-pill henkel">Henkel</span>
+    <span class="brand-pill henkel">LOCTITE</span>
+  </div>
+</div>
+
+<section id="recommender">
+  <div class="container">
+    <div class="eyebrow">● MATERIAL MATCH</div>
+    <h2 class="section-title">몇 가지만 알려주시면 접착제를 추천해 드립니다</h2>
+    <p class="section-desc">전문 용어를 몰라도 괜찮습니다. 아래 질문에 답하면 자동으로 딱 맞는 접착제를 찾아드립니다.</p>
+
+    <div class="wizard" id="wizard">
+      <div class="wizard-progress">
+        <span class="wizard-progress-step active" data-step="1">① 소재 선택</span>
+        <span class="wizard-progress-step" data-step="2">② 사용 환경</span>
+      </div>
+
+      <div class="wizard-step" id="wizard-step-1">
+        <div class="wizard-question">🔧 무엇과 무엇을 붙이시나요?</div>
+        <div class="wizard-picker-row">
+          <div class="wizard-picker-col">
+            <div class="wizard-picker-label">소재 1</div>
+            <div class="wizard-grid" data-target="material1">
+              <button type="button" class="wizard-chip" data-value="metal">🔩 금속</button>
+              <button type="button" class="wizard-chip" data-value="plastic">🧊 플라스틱</button>
+              <button type="button" class="wizard-chip" data-value="glass">🥃 유리</button>
+              <button type="button" class="wizard-chip" data-value="rubber">🛞 고무</button>
+              <button type="button" class="wizard-chip" data-value="ceramic">🏺 세라믹</button>
+              <button type="button" class="wizard-chip" data-value="wood">🪵 목재</button>
+              <button type="button" class="wizard-chip" data-value="composite">🧩 복합재</button>
+            </div>
+          </div>
+          <div class="wizard-picker-col">
+            <div class="wizard-picker-label">소재 2</div>
+            <div class="wizard-grid" data-target="material2">
+              <button type="button" class="wizard-chip" data-value="metal">🔩 금속</button>
+              <button type="button" class="wizard-chip" data-value="plastic">🧊 플라스틱</button>
+              <button type="button" class="wizard-chip" data-value="glass">🥃 유리</button>
+              <button type="button" class="wizard-chip" data-value="rubber">🛞 고무</button>
+              <button type="button" class="wizard-chip" data-value="ceramic">🏺 세라믹</button>
+              <button type="button" class="wizard-chip" data-value="wood">🪵 목재</button>
+              <button type="button" class="wizard-chip" data-value="composite">🧩 복합재</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-step" id="wizard-step-2" hidden>
+        <div class="wizard-question">🌡️ 사용 환경이 어떻게 되나요?</div>
+        <p class="form-note" style="margin-bottom:10px;">해당하는 항목을 모두 선택하세요. 없으면 바로 다음으로 넘어가셔도 됩니다.</p>
+        <div class="env-options">
+          <label class="env-chip"><input type="checkbox" class="env-input" value="high_temp" /><span>고온 (50℃ 이상)</span></label>
+          <label class="env-chip"><input type="checkbox" class="env-input" value="low_temp" /><span>저온 (0℃ 이하)</span></label>
+          <label class="env-chip"><input type="checkbox" class="env-input" value="outdoor" /><span>실외 / 자외선 노출</span></label>
+          <label class="env-chip"><input type="checkbox" class="env-input" value="moisture" /><span>다습 / 방수 필요</span></label>
+          <label class="env-chip"><input type="checkbox" class="env-input" value="vibration" /><span>진동 / 충격 있음</span></label>
+          <label class="env-chip"><input type="checkbox" class="env-input" value="chemical" /><span>화학물질 노출</span></label>
+          <label class="env-chip"><input type="checkbox" class="env-input" value="insulation" /><span>전기 절연 필요</span></label>
+        </div>
+        <div class="wizard-nav">
+          <button type="button" class="btn" id="wizard-back-btn">← 이전 단계</button>
+          <button type="button" class="btn btn-primary" id="wizard-finish-btn">✅ 추천 결과 보기</button>
+        </div>
+      </div>
+
+      <div class="wizard-restart" id="wizard-restart-row" hidden>
+        <button type="button" class="btn" id="wizard-restart-btn">🔁 처음부터 다시 진단하기</button>
+      </div>
+    </div>
+
+    <details class="direct-select-fallback">
+      <summary>피착재를 이미 알고 계신가요? 드롭다운으로 직접 선택하기</summary>
+      <div class="form-2col" style="margin-top:12px;">
+        <div class="field">
+          <label>피착재 1</label>
+          <select id="material1">
+            <option value="">선택하세요</option>
+            <option value="metal">금속</option>
+            <option value="plastic">플라스틱</option>
+            <option value="glass">유리</option>
+            <option value="rubber">고무</option>
+            <option value="ceramic">세라믹</option>
+            <option value="wood">목재</option>
+            <option value="composite">복합재(CFRP 등)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>피착재 2</label>
+          <select id="material2">
+            <option value="">선택하세요</option>
+            <option value="metal">금속</option>
+            <option value="plastic">플라스틱</option>
+            <option value="glass">유리</option>
+            <option value="rubber">고무</option>
+            <option value="ceramic">세라믹</option>
+            <option value="wood">목재</option>
+            <option value="composite">복합재(CFRP 등)</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <div class="field" id="reco-box" style="display:none; margin-top:16px;">
+      <div class="reco-card">
+        <div class="reco-label">🔎 자동 추천 결과</div>
+        <div class="reco-title" id="reco-title"></div>
+        <div class="reco-desc" id="reco-desc"></div>
+        <div class="reco-lineup">
+          <div class="reco-lineup-label">📦 상세 제품 라인업 (추천 우선순위 순)</div>
+          <div id="reco-lineup-list"></div>
+        </div>
+        <div class="reco-env" id="reco-env" style="display:none;">
+          <div class="reco-env-label">⚠️ 선택하신 작업 환경 고려사항</div>
+          <ul id="reco-env-list"></ul>
+        </div>
+        <div class="reco-extra" id="reco-extra" style="display:none;"></div>
+        <div class="reco-extra" id="reco-realcases" style="display:none;">
+          <div class="reco-extra-label">📚 실제로 이 소재 조합에 추천된 사례</div>
+          <div id="reco-realcases-list"></div>
+        </div>
+        <div class="reco-note">※ 위 추천은 소재 조합을 기준으로 한 1차 참고용입니다. 실제 사용 환경(온도·하중·경화조건 등)에 따라 태산솔루션 담당자가 헨켈 기술팀과 함께 최종 확인해 드립니다.</div>
+      </div>
+    </div>
+
+    <div class="reco-divider"><span>또는</span></div>
+
+    <div class="field">
+      <label>현재 사용 중인 타사(경쟁사) 제품명 입력</label>
+      <div class="competitor-search-row">
+        <input type="text" id="competitor-input" placeholder="예) 쓰리본드 1211, 3M 순간접착제, 퍼마텍스 24027, 알테코 등" />
+        <button type="button" class="btn btn-primary" id="competitor-search-btn">검색</button>
+      </div>
+      <p class="form-note">브랜드명, 제품 코드, 용도(예: 스레드락커·순간접착제·실리콘 실런트) 중 아는 것을 자유롭게 입력하세요.</p>
+    </div>
+    <div class="field" id="competitor-box" style="display:none; margin-top:16px;">
+      <div class="reco-card">
+        <div class="reco-label" id="competitor-label">🔁 타사 제품 대응 검색 결과</div>
+        <div class="reco-title" id="competitor-title"></div>
+        <div class="reco-desc" id="competitor-desc"></div>
+        <div class="reco-lineup" id="competitor-lineup-wrap">
+          <div class="reco-lineup-label">📦 헨켈 대응 제품 라인업 (추천 우선순위 순)</div>
+          <div id="competitor-lineup-list"></div>
+        </div>
+        <div class="reco-note">※ 브랜드명·용도 키워드를 기반으로 한 1차 유사 제품군 매칭입니다. 정확한 1:1 대체 여부는 태산솔루션 담당자가 헨켈 기술팀과 함께 최종 확인해 드립니다.</div>
+      </div>
+    </div>
+
+    <div class="reco-divider"><span>또는</span></div>
+
+    <div class="field">
+      <label>피착제 조합으로 실제 적용 사례 검색</label>
+      <div class="competitor-search-row">
+        <input type="text" id="case-search-input" placeholder="예) PVC PC, AL Steel, Glass PC, EPDM TPV 등" />
+        <button type="button" class="btn btn-primary" id="case-search-btn">검색</button>
+      </div>
+      <p class="form-note">실제 헨켈 기술팀이 검토했던 사례에서 피착제(접착 대상 재질) 키워드로 검색합니다. 재질명을 띄어쓰기로 구분해 입력하세요.</p>
+    </div>
+    <div class="field" id="case-search-box" style="display:none; margin-top:16px;">
+      <div class="reco-label">📚 실제 적용 사례 검색 결과</div>
+      <div id="case-search-list"></div>
+      <div class="reco-note">※ 개인정보 보호를 위해 고객사명은 비공개 처리했습니다. 실제 사례를 기반으로 한 참고용 정보이며, 정확한 제품 선정은 태산솔루션 담당자가 헨켈 기술팀과 함께 확인해 드립니다.</div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="background:var(--gray-light);">
+  <div class="container">
+    <div class="eyebrow">● PROCESS</div>
+    <h2 class="section-title">접착제 추천 진행 절차</h2>
+    <p class="section-desc">실제 헨켈 기술팀 검토 프로세스를 그대로 따릅니다. 사진 한 장이면 검토가 시작됩니다.</p>
+    <div class="process-wrap">
+      <div class="proc-card">
+        <div class="proc-num">STEP 01</div>
+        <h4>문의 접수</h4>
+        <p>고객사, 담당자, 피착재, 접착 부위 사진을 접수합니다.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">STEP 02</div>
+        <h4>조건 확인</h4>
+        <p>피착재 공차, 사용 환경(온도·하중·경화방식)을 태산솔루션이 확인합니다.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">STEP 03</div>
+        <h4>헨켈 기술 검토</h4>
+        <p>헨켈 기술팀과 함께 후보 제품 및 기술자료를 비교 검토합니다.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">STEP 04</div>
+        <h4>추천 및 견적</h4>
+        <p>최적 제품 1~2종과 견적서를 대리점(태산솔루션)을 통해 전달합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="documents">
+  <div class="container">
+    <div class="eyebrow">● DOCUMENTS</div>
+    <h2 class="section-title">기술자료 다운로드 (TDS · MSDS · RoHS)</h2>
+    <p class="section-desc">제품명을 입력하면 헨켈 공식 자료 페이지에서 바로 받을 수 있습니다. RoHS·REACH 증명서와 시험성적서는 태산솔루션에 요청해 주세요.</p>
+    <form class="doc-search" id="doc-search-form">
+      <input type="search" id="doc-product" placeholder="제품명 입력 (예: LOCTITE 401, PA657, EA E-60HP)" aria-label="제품명" />
+      <button type="submit" class="btn btn-primary">TDS(기술자료) 찾기</button>
+    </form>
+    <div class="doc-chips" aria-label="자주 찾는 제품">
+      <span>자주 찾는 제품</span>
+      <button type="button" data-doc="LOCTITE 401">LOCTITE 401</button>
+      <button type="button" data-doc="LOCTITE 403">LOCTITE 403</button>
+      <button type="button" data-doc="LOCTITE 263">LOCTITE 263</button>
+      <button type="button" data-doc="LOCTITE EA E-60HP">EA E-60HP</button>
+      <button type="button" data-doc="LOCTITE SF 7649">SF 7649</button>
+      <button type="button" data-doc="TECHNOMELT PA 657">PA657</button>
+      <button type="button" data-doc="TECHNOMELT PA 678">PA678</button>
+    </div>
+    <div class="doc-cards">
+      <div class="doc-card">
+        <h4>TDS · 기술자료</h4>
+        <p>물성, 경화 조건, 사용 방법. 헨켈 TDS 라이브러리에서 PDF로 받습니다.</p>
+        <a class="btn btn-outline" href="https://tdx.henkel.com/com/en.html" target="_blank" rel="noopener">TDS 라이브러리 열기 ↗</a>
+      </div>
+      <div class="doc-card">
+        <h4>MSDS(SDS) · 안전보건자료</h4>
+        <p>헨켈 SDS 라이브러리에서 제품명으로 검색해 국가·언어를 골라 받습니다.</p>
+        <a class="btn btn-outline" href="https://mysds.henkel.com/index.html#/appSelection" target="_blank" rel="noopener">SDS 라이브러리 열기 ↗</a>
+      </div>
+      <div class="doc-card">
+        <h4>RoHS · REACH · 성적서</h4>
+        <p>환경규제 시험성적서와 COA는 제품·로트를 확인해 보내 드립니다.</p>
+        <a class="btn btn-outline" id="doc-request" href="mailto:taesanrec333@naver.com">태산솔루션에 자료 요청 ✉</a>
+      </div>
+    </div>
+    <p class="doc-note">헨켈 한국 사이트의 <a href="https://next.henkel-adhesives.com/kr/ko/search.html?search.documents=sds&search.documents=tds&search.documents=rohs&search.documents=rds&search.documents=certificate&tab=Technical+documents" target="_blank" rel="noopener">기술 문서 모음</a>에서도 찾을 수 있습니다. 원하는 자료가 없으면 <a href="tel:010-9485-9738">010-9485-9738</a>로 연락 주세요.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">● CONTACT</div>
+    <h2 class="section-title">접착제 추천 문의</h2>
+    <p class="section-desc">아래 정보를 입력해 주시면 태산솔루션 담당자가 확인 후 헨켈 기술팀과 검토하여 24시간 이내 회신 드립니다.</p>
+    <div class="form-wrap">
+      <form id="inquiry-form">
+        <div class="form-2col">
+          <div class="field">
+            <label>고객사명 *</label>
+            <input type="text" id="company" placeholder="예) OO기업" required />
+          </div>
+          <div class="field">
+            <label>담당자명 *</label>
+            <input type="text" id="manager" placeholder="예) 홍길동 팀장" required />
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="field">
+            <label>연락처 *</label>
+            <input type="tel" id="phone" placeholder="010-0000-0000" required />
+          </div>
+          <div class="field">
+            <label>이메일</label>
+            <input type="email" id="email" placeholder="example@company.com" />
+          </div>
+        </div>
+        <div class="field">
+          <label>적용(APP)</label>
+          <input type="text" id="app" placeholder="예) 부품 조립, 전자기기 제조 등" />
+        </div>
+        <div class="field">
+          <label>요청사항 / 사용 환경</label>
+          <textarea id="detail" placeholder="예) 접착 부위 공차 1mm 이내, 투명 접착제 필요, UV 경화 설비 보유 여부 등"></textarea>
+        </div>
+        <div class="field">
+          <label>접착 부위 사진 (선택)</label>
+          <div class="file-drop" id="file-drop">📎 클릭하여 사진 첨부 (접착 부위 사진이 있으면 정확도가 높아집니다)</div>
+          <input type="file" id="photo" accept="image/*" style="display:none" multiple />
+          <div id="file-name"></div>
+        </div>
+        <div class="submit-btn-row">
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-lg" style="margin-top:8px;">📧 이메일로 보내기</button>
+          <button type="button" id="kakao-share-btn" class="btn btn-kakao btn-lg" style="margin-top:8px;" disabled>💬 카카오톡으로 보내기</button>
+        </div>
+        <div class="submit-msg" id="submit-msg">✅ 요청이 접수되어 태산솔루션으로 이메일이 자동 발송되었습니다. 확인 후 24시간 이내 회신드립니다.</div>
+        <div class="submit-msg" id="submit-error-msg" style="background:#ffe9e9; color:#c62828; border-color:#f5b5b5;">⚠️ 자동 전송에 실패하여 이메일 앱으로 대신 열었습니다. 열린 메일에서 "보내기"를 눌러주세요.</div>
+        <div class="submit-msg" id="kakao-msg" style="background:#fdf3d9; color:#7a5b00; border-color:#f0d98c;">💬 카카오톡 공유 창이 뜨면 보내실 대화상대를 선택해 주세요.</div>
+        <div class="submit-msg" id="kakao-error-msg" style="background:#ffe9e9; color:#c62828; border-color:#f5b5b5;">⚠️ 카카오톡 공유 창을 열지 못했습니다. 브라우저의 팝업 차단 설정을 확인해 주세요 (주소창 오른쪽에 팝업 차단 아이콘이 있다면 클릭 후 "항상 허용"을 선택해 주세요).</div>
+        <p class="form-note">* 표시는 필수 입력 항목입니다. 제출 시 작성하신 내용으로 이메일이 자동 발송됩니다.</p>
+      </form>
+
+      <div class="contact-card">
+        <h4>태산솔루션 담당자 연락처</h4>
+        <div class="contact-row"><span class="ic">🏢</span><div><b>대표</b>주식회사 태산솔루션 · 대표이사 박문철</div></div>
+        <div class="contact-row"><span class="ic">📞</span><div><b>전화</b><a href="tel:010-9485-9738">010-9485-9738</a></div></div>
+        <div class="contact-row"><span class="ic">📠</span><div><b>팩스</b>042-367-0042</div></div>
+        <div class="contact-row"><span class="ic">✉️</span><div><b>이메일</b><a href="mailto:taesanrec333@naver.com">taesanrec333@naver.com</a></div></div>
+        <div class="contact-row"><span class="ic">📍</span><div><b>사무실</b>대전광역시 서구 도안북로 88 (도안동)<br>목원대학교 창업진흥센터 O1관 312호 (우.35349)</div></div>
+        <div class="contact-row"><span class="ic">🏷️</span><div><b>공식 대리점</b>LOCTITE · Henkel</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="dot"></span>태산솔루션</div>
+        <p class="footer-desc">헨켈·록타이트 공식 대리점으로 산업용 접착제 선정부터 견적, 기술자료 제공까지 지원합니다.</p>
+        <div class="footer-badges"><span>LOCTITE</span><span>Henkel</span></div>
+      </div>
+      <div class="footer-col">
+        <h5>서비스</h5>
+        <a href="#process">추천 프로세스</a>
+        <a href="#contact">견적 요청</a>
+        <a href="#documents">기술자료 다운로드</a>
+      </div>
+      <div class="footer-col">
+        <h5>회사소개</h5>
+        <p>주식회사 태산솔루션</p>
+        <p>대표이사 박문철</p>
+        <p>LOCTITE·Henkel 공식대리점</p>
+      </div>
+      <div class="footer-col">
+        <h5>고객센터</h5>
+        <a href="tel:010-9485-9738">010-9485-9738</a>
+        <a href="mailto:taesanrec333@naver.com">taesanrec333@naver.com</a>
+        <p>Fax. 042-367-0042</p>
+        <p>평일 09:00 ~ 18:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright ⓒ 주식회사 태산솔루션. All Rights Reserved.</span>
+      <span>대전광역시 서구 도안북로 88 목원대학교 창업진흥센터 O1관 312호</span>
+    </div>
+  </div>
+</footer>
+<script>
+// 기술자료: 제품명으로 헨켈 공식 TDS 검색을 열고, RoHS·성적서 요청 메일에 제품명을 넣는다.
+(function () {
+  var input = document.getElementById("doc-product");
+  var request = document.getElementById("doc-request");
+  function tdsUrl(name) {
+    var q = name.replace(/록타이트/g, "LOCTITE ").replace(/\b(PA|SF|AA|EA|CR)(\d)/gi, "$1 $2").replace(/\s+/g, " ").trim();
+    return "https://tdx.henkel.com/com/en.html" + (q ? "?searchTerm=" + encodeURIComponent(q) : "");
+  }
+  function updateRequest() {
+    var name = input.value.trim();
+    var subject = "[자료 요청] RoHS/REACH/성적서" + (name ? " - " + name : "");
+    var body = "회사명:\n담당자:\n연락처:\n제품명: " + name + "\n필요한 자료(RoHS, REACH, 시험성적서 등):\n";
+    request.href = "mailto:taesanrec333@naver.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  document.getElementById("doc-search-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    window.open(tdsUrl(input.value), "_blank", "noopener");
+  });
+  document.querySelectorAll(".doc-chips button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      input.value = b.getAttribute("data-doc");
+      updateRequest();
+      window.open(tdsUrl(input.value), "_blank", "noopener");
+    });
+  });
+  input.addEventListener("input", updateRequest);
+  updateRequest();
+})();
+</script>
+
+<div class="scroll-top" id="scroll-top" title="맨 위로">↑</div>
+
+<script>
+  if (window.Kakao && !Kakao.isInitialized()) {
+    Kakao.init('f06d89572940a8dab82ffae6b04c5dbd');
+  }
+
+  // 카카오톡 공유 카드의 "자세히 보기" 링크로 들어왔을 때, 전달된 문의 내용을 화면에 표시합니다.
+  (function renderInquiryDetailFromUrl() {
+    const raw = new URLSearchParams(window.location.search).get('inquiry');
+    if (!raw) return;
+    let d;
+    try {
+      d = JSON.parse(decodeURIComponent(raw));
+    } catch (err) {
+      console.error('Failed to parse inquiry detail:', err);
+      return;
+    }
+    const rows = [
+      ['고객사', d.company], ['담당자', d.manager], ['연락처', d.phone], ['이메일', d.email],
+      ['적용(APP)', d.app], ['피착재 조합', d.materialText], ['작업 환경', d.envText],
+      ['자동 추천 결과', d.recoLabel], ['요청사항', d.detail]
+    ];
+    document.getElementById('detail-fields').innerHTML = rows.map(([label, value]) =>
+      `<div class="detail-row"><b>${label}</b><span>${value || '-'}</span></div>`
+    ).join('');
+    if (d.imageUrl) {
+      document.getElementById('detail-photo').src = d.imageUrl;
+      document.getElementById('detail-photo-wrap').style.display = 'block';
+    }
+    document.getElementById('inquiry-detail-view').style.display = 'block';
+    document.getElementById('inquiry-detail-view').scrollIntoView();
+  })();
+
+  const MATERIAL_LABELS = {
+    metal: '금속', plastic: '플라스틱', glass: '유리', rubber: '고무',
+    ceramic: '세라믹', wood: '목재', composite: '복합재(CFRP 등)'
+  };
+
+  const PRODUCT_FAMILIES = {
+    structural: {
+      label: '구조용 접착제 (Structural Adhesives)',
+      lineup: [
+        { name: 'LOCTITE EA 9394 AERO', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27937060%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27937060%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', capacity: '50 g E-Z Pak / 200 mL / 1 qt / 1 gal', desc: '2액형 페이스트 에폭시. 높은 전단강도와 내충격성이 필요한 금속 구조 접합에 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-ea-9394-aero/SAP_IB-69644.html', reason: '가장 범용적인 고강도 구조용 에폭시로, 대부분의 금속-금속·금속-이종소재 구조 접합에 기본으로 검토되는 표준 제품이기 때문에 1순위로 둡니다.' },
+        { name: 'LOCTITE AA 330', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%271690217%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%271690217%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-AA-330-en_GL.pdf', capacity: '25 mL / 50 g 키트', desc: '2액형 구조용 아크릴 접착제. 표면처리가 최소화된 상태에서도 이종 소재 접합이 가능합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-aa-330/BP000000153526.html', reason: '경화 속도가 빠르고 현장에서 표면처리(샌딩·프라이머)를 생략할 수 있어, 전처리가 어렵거나 빠른 조립이 필요할 때 EA 9394의 대안으로 검토합니다.' },
+        { name: 'LOCTITE EA 3430', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-EA-3430-en_GL.pdf', capacity: '24 mL 트윈 시린지', desc: '투명 2액형 에폭시. 외관이 중요한 유리-금속 등 구조 접합부에 사용됩니다.', url: 'https://next.henkel-adhesives.com/sk/en/products/industrial-adhesives/central-pdp.html/loctite-ea-3430/1000396.html', reason: '투명 마감이라는 특수 조건(유리·전시케이스 등 외관 노출부)에서만 필요한 제품이라, 해당 조건이 아니면 굳이 선택할 이유가 없어 3순위입니다.' },
+        { name: 'LOCTITE EA 9430', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27702139%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27702139%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-EA-9430-en_GL.pdf', capacity: '2 lb 키트 (약 0.91kg)', desc: '2액형 개질 에폭시. 유연성이 있어 이종 소재 접합 및 최대 5mm 두꺼운 접합부에도 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-ea-9430/BP000000164774.html', reason: '표준 구조용 에폭시(EA 9394)보다 유연성이 필요하거나 접합부 두께가 두꺼운 경우에 대안으로 검토하는 4순위입니다.' },
+        { name: 'LOCTITE EA 9492', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%272052295%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-EA-9492-en_GL.pdf', capacity: '400 mL 듀얼 카트리지', desc: '2액형 에폭시. 최대 180°C의 고온과 화학물질에 강해 가혹한 환경의 구조 접합에 사용됩니다.', url: 'https://next.henkel-adhesives.com/in/en/products/industrial-adhesives/central-pdp.html/loctite-ea-9492/SAP_IB-56735.html', reason: '고온·화학물질 노출처럼 가장 가혹한 조건에서만 필요한 특수 사양이라 마지막 5순위로 둡니다.', envTags: ['high_temp', 'chemical'] }
+      ]
+    },
+    threadlocker: {
+      label: '스레드락커 / 리테이닝 컴파운드 (Threadlockers & Retaining Compounds)',
+      lineup: [
+        { name: 'LOCTITE 243', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%271311322%27&Laiso=%27EN%27&Rvlid=%27KR%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%271311322%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf', capacity: '10 mL / 50 mL / 250 mL', desc: '중강도 혐기성 스레드락커. 오일이 묻은 표면에도 사용 가능하며 일반 공구로 재분해가 가능합니다.', url: 'https://next.henkel-adhesives.com/kr/ko/products/industrial-adhesives/central-pdp.html/loctite-243/BP000000316211/variation/1311322.html', reason: '유지보수·정기점검이 필요한 일반 볼트 체결에 가장 널리 쓰이고, 나중에 재분해가 가능해 리스크가 낮으므로 항상 먼저 검토하는 기본 옵션입니다.' },
+        { name: 'LOCTITE 270', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27848060%27&Laiso=%27EN%27&Rvlid=%27IN%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27848060%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-270-en_GL.pdf', capacity: '50 mL / 250 mL', desc: '고강도 혐기성 스레드락커. 진동이 심한 환경에서 볼트 풀림을 방지합니다.', url: 'https://next.henkel-adhesives.com/in/en/products/industrial-adhesives/central-pdp.html/loctite-270/346906AG.html', reason: '243보다 강도가 높아 분해할 계획이 없는 영구 고정에 적합하지만, 재분해가 어려워지므로 "굳이 영구 고정이 필요할 때만" 2순위로 올립니다.', envTags: ['vibration'] },
+        { name: 'LOCTITE 648', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%271835920%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%271835920%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-648-en_GL.pdf', capacity: '10 mL / 50 mL / 1 L', desc: '고강도 리테이닝 컴파운드. 축과 구멍 사이 원통형 부품을 견고하게 고정합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-648/BP000000450730.html', reason: '나사 체결이 아니라 베어링·부싱 등 원통형 끼움 고정이라는 아예 다른 용도라, 조건이 정확히 맞을 때만 선택하는 3순위입니다.' },
+        { name: 'LOCTITE 222', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27555339%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27555339%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-222-en_GL.pdf', capacity: '10 mL / 50 mL', desc: '저강도 혐기성 스레드락커. 지름 6.35mm 이하의 작은 나사에 사용되며 손공구로 쉽게 재분해됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-222/BP000340.html', reason: '작은 나사·조정용 나사처럼 낮은 강도로도 충분하고 자주 분해해야 하는 경우에 검토하는 4순위입니다.' },
+        { name: 'LOCTITE 620', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27555338%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27555338%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-620-en_GL.pdf', capacity: '10 mL / 50 mL / 1 L', desc: '고온용 리테이닝 컴파운드. 최대 230°C의 고온 환경에서도 원통형 부품을 견고하게 고정합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-620/BP000000153472.html', reason: '648보다 더 높은 고온 환경에서만 필요한 특수 사양이라 마지막 5순위입니다.', envTags: ['high_temp'] }
+      ]
+    },
+    instant: {
+      label: '순간접착제 (Instant Adhesives)',
+      lineup: [
+        { name: 'LOCTITE 401', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27135429%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-401-en_GL.pdf', capacity: '20 g / 50 g', desc: '범용 순간접착제(시아노아크릴레이트). 고무·플라스틱·금속 등 다양한 소재를 빠르게 접착합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-401/BP000000153529.html', reason: '가장 넓은 범위의 소재 조합을 커버하는 범용 제품이라 특별한 제약조건이 없다면 기본으로 제시하는 1순위입니다.' },
+        { name: 'LOCTITE 460', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27135463%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27135463%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-460-en_GL.pdf', capacity: '20 g / 50 g / 500 g', desc: '저백화 순간접착제. 접착 부위 주변 백화(블루밍) 현상을 최소화해 외관이 중요한 부품에 적합합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-460/BP000000153538.html', reason: '401과 접착 성능은 비슷하지만 백화 현상 억제에 특화되어 있어, "외관이 중요하다"는 조건이 추가될 때만 우선순위가 올라갑니다.' },
+        { name: 'LOCTITE 3090', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%271380760%27&Laiso=%27EN%27&Rvlid=%27DE%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%271380760%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-3090-en_GL.pdf', capacity: '약 10 g (겔 시린지)', desc: '겔 타입 갭필링 순간접착제. 틈새를 메우며 정밀한 위치 조정이 가능합니다.', url: 'https://next.henkel-adhesives.com/de/de/products/industrial-adhesives/central-pdp.html/loctite-3090/SAP_IB-90706.html', reason: '틈새(갭)가 있는 접합부에서만 필요한 특수 점도 제품이라, 일반적인 밀착 접합에는 맞지 않아 조건부로만 선택하는 3순위입니다.' },
+        { name: 'LOCTITE 454', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27483624%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27483624%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-454-en_GL.pdf', capacity: '20 g 튜브 / 30 g 시린지', desc: '겔 타입 순간접착제. 수직면·다공성 소재에도 흘러내리지 않고 접착 가능합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-454/BP000000153575.html', reason: '일반 액상 타입(401/460)으로는 흘러내리는 수직 접합부나 다공성 소재(목재·가죽 등)에 필요한 경우 검토하는 4순위입니다.' },
+        { name: 'LOCTITE 480', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27135466%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27135466%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-480-en_GL.pdf', capacity: '20 g / 1 lb', desc: '고무 강화 순간접착제. 내충격성과 유연성이 뛰어나 진동이 있는 부품에도 적합합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-480/BP000000153522.html', reason: '일반 순간접착제로는 충격에 약할 수 있는 고무·진동 부품처럼 특수 내충격 조건일 때 검토하는 5순위입니다.', envTags: ['vibration'] }
+      ]
+    },
+    lightcure: {
+      label: 'UV / 광경화형 접착제 (Light Curing Adhesives)',
+      lineup: [
+        { name: 'LOCTITE AA 3311', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%2788189%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-AA-3311-en_GL.pdf', capacity: '1 L', desc: 'UV 경화형 아크릴 접착제. 365nm 파장 조사 시 수 초 내 완전 경화되며 글라스·PC 소재 투명 본딩에 적합합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-aa-3311/313520.html', reason: '가장 널리 쓰이는 UV 경화형 접착제이자 대용량(1L)으로 공급되어 양산 라인에도 바로 투입 가능해, 유리·투명 소재 본딩의 기본값으로 1순위입니다.' },
+        { name: 'LOCTITE AA 3321', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27135299%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-AA-3321-en_GL.pdf', capacity: '25 mL 시린지', desc: 'UV 경화형 아크릴 접착제. 투명도와 접착강도를 함께 요구하는 광학부품 본딩에 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-aa-3321/55332IB.html', reason: '3311보다 높은 접착강도가 추가로 필요한 정밀 광학부품에 한해 검토하는 상위 대안이라 2순위입니다.' },
+        { name: 'LOCTITE AA 3341', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27237061%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27237061%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-AA-3341-en_GL.pdf', capacity: '25 mL 시린지 / 1 L', desc: 'UV 경화형 아크릴 접착제. 빛이 닿지 않는 그림자 부위까지 정밀 본딩이 필요한 부품에 적합합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-aa-3341/55344IB.html', reason: 'UV가 닿지 않는 그림자 부위 경화라는 특수 설계 조건에서만 의미가 있어, 그 조건이 아니면 우선순위가 가장 낮은 3순위로 둡니다.' },
+        { name: 'LOCTITE AA 352', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27135412%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-AA-352-en_GL.pdf', capacity: '50 mL / 1 L', desc: '고점도 UV 경화형 아크릴 접착제. 화학물질·습기에 강하며 유리·금속·세라믹의 구조용 접합에 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-aa-352/BP000000153517.html', reason: '일반 UV 접착제보다 더 높은 내충격·내진동 강도가 필요한 구조용 UV 접합일 때 검토하는 4순위입니다.', envTags: ['vibration', 'chemical'] },
+        { name: 'LOCTITE AA 3924', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27434105%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27434105%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-AA-3924-en_GL.pdf', capacity: '25 mL 시린지 / 1 L', desc: '중점도 UV 경화형 접착제. 오토클레이브(고온고압멸균)에도 견뎌 의료기기·정밀부품 조립에 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-aa-3924/BP000000407071.html', reason: '멸균 처리가 필요한 의료·정밀기기처럼 특수 조건에서만 필요해 마지막 5순위로 둡니다.' }
+      ]
+    },
+    sealant: {
+      label: '실런트 / 개스킷 (Sealants & Gasketing)',
+      lineup: [
+        { name: 'LOCTITE SI 5145', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27135311%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-SI-5145-en_GL.pdf', capacity: '3 oz 튜브 / 300 mL', desc: 'RTV 실리콘 실런트. 하우징 커버, 커넥터 등의 방수·방진 밀봉에 사용됩니다.', url: 'https://next.henkel-adhesives.com/in/en/products/industrial-sealants/central-pdp.html/loctite-si-5145/SAP_IB-68160.html', reason: '가장 범용적인 RTV 실리콘으로 손 작업(튜브)도 가능해 소량 생산·수리 현장에서 가장 먼저 검토하는 1순위입니다.' },
+        { name: 'LOCTITE SI 5900', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27743912%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-SI-5900-en_GL.pdf', capacity: '300 mL 카트리지', desc: '액상 개스킷(FIP, Form-In-Place). 정밀한 두께 조절이 가능해 플랜지 결합부 밀봉에 적합합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-sealants/central-pdp.html/loctite-si-5900/superflex5900.html', reason: '조립 라인에서 도포 두께를 정밀 제어해야 하는 양산 플랜지 공정에 특화되어 있어, 그런 설비가 있을 때 2순위로 검토합니다.' },
+        { name: 'LOCTITE SI 5910', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27231232%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27231232%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-SI-5910-en_GL.pdf', capacity: '300 mL 카트리지', desc: '액상 개스킷(CIP, Cure-In-Place). 조립 전 미리 도포해 경화시키는 방식의 밀봉에 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-sealants/central-pdp.html/loctite-si-5910/BP000000152856.html', reason: '조립 전 선(先)경화라는 특정 공정 방식에만 맞는 제품이라 적용 범위가 가장 좁아 3순위입니다.' },
+        { name: 'LOCTITE SI 5920', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27491984%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27491984%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-SI-5920-en_GL.pdf', capacity: '50 mL / 300 mL', desc: '내오일성 실리콘 플랜지 실런트. 최대 350°C(단기)까지 견디며 큰 틈새(6mm)에도 사용 가능합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-sealants/central-pdp.html/loctite-si-5920/BP000000152854.html', reason: '일반 실런트보다 오일·고온 노출이 심한 엔진·기어박스 환경일 때 검토하는 4순위입니다.', envTags: ['high_temp', 'chemical'] },
+        { name: 'LOCTITE SI 598', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27491985%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27491985%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-SI-598-en_GL.pdf', capacity: '70 mL / 300 mL', desc: '고성능 RTV 실리콘 개스킷 메이커. -54°C~260°C의 넓은 온도 범위에서 내오일성을 유지합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-sealants/central-pdp.html/loctite-si-598/BP000000152851.html', reason: '가장 넓은 온도범위와 내오일성이 동시에 필요한 극한 조건에서만 검토하는 마지막 5순위입니다.', envTags: ['high_temp', 'chemical'] }
+      ]
+    },
+    epoxy: {
+      label: '에폭시 / 포팅제 (Epoxies & Potting Compounds)',
+      lineup: [
+        { name: 'LOCTITE EA 9483 (구 Hysol 9483)', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%272056392%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-EA-9483-en_GL.pdf', capacity: '50 mL (2:1 듀얼 카트리지)', desc: '2액형 상온 경화 에폭시. 높은 접착강도와 내충격성으로 구조 접합 및 조립에 사용됩니다.', url: 'https://next.henkel-adhesives.com/ch/fr/products/industrial-adhesives/central-pdp.html/loctite-ea-9483/SAP_IB-56722.html', reason: '상온에서 바로 경화되는 가장 다루기 쉬운 범용 구조용 에폭시라, 전기 절연이 필요한 경우 가장 먼저 제시하는 1순위입니다.' },
+        { name: 'LOCTITE ECCOBOND FP4531', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27379965%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-ECCOBOND-FP4531-en_GL.pdf', capacity: '2 cc / 5 cc / 30 mL 시린지', desc: '전자부품 언더필/포팅용 에폭시 인캡슐런트. 커넥터, PCB 모듈 등의 방수·절연 충전(포팅)에 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/compounds-for-electronics/central-pdp.html/loctite-eccobond-fp4531/68809IB.html', reason: 'PCB·커넥터 등 전자부품을 직접 충전(포팅)해야 하는 경우에 특화된 제품이라, 그런 전자부품 보호 용도일 때 2순위로 검토합니다.', envTags: ['insulation'] },
+        { name: 'LOCTITE EA 9309NA AERO', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%271036826%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%271036826%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', capacity: '50 g / 1 qt 키트', desc: '내열성·내약품성 에폭시 페이스트. 고온 환경 및 화학물질 노출이 있는 금속 부품의 절연·보호 접합에 사용됩니다.', url: 'https://next.henkel-adhesives.com/us/en/products/industrial-adhesives/central-pdp.html/loctite-ea-9309na/53583IB.html', reason: '고온·화학물질 노출이라는 가혹 조건까지 견뎌야 하는 특수 사양이라, 일반 조건에서는 과잉 스펙이 되므로 3순위로 둡니다.', envTags: ['high_temp', 'chemical'] },
+        { name: 'LOCTITE STYCAST US 2350', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27944939%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27944939%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-STYCAST-US-2350-en_GL.pdf', capacity: '50 mL 듀얼 카트리지', desc: '저점도 우레탄 포팅제. 빠른 경화가 가능해 고속 생산 라인의 전자부품 포팅에 적합합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/compounds-for-electronics/central-pdp.html/loctite-stycast-us-2350/HysolUS2350.html', reason: '일반 에폭시 포팅제보다 더 빠른 경화 속도가 필요한 대량 생산 라인일 때 검토하는 4순위입니다.' },
+        { name: 'LOCTITE STYCAST EO 1058', sdsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27397694%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', rohsUrl: 'https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27397694%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX', tdsUrl: 'https://datasheets.tdx.henkel.com/LOCTITE-STYCAST-EO-1058-en_GL.pdf', capacity: '20 oz 카트리지', desc: '1액형 블랙 에폭시 포팅제. 별도 배합 없이 바로 사용 가능해 전자회로 포팅·캡슐화에 적합합니다.', url: 'https://next.henkel-adhesives.com/us/en/products/compounds-for-electronics/central-pdp.html/loctite-stycast-eo-1058/68676IB.html', reason: '2액형 배합 설비 없이 간편하게 바로 포팅해야 하는 현장 조건일 때 검토하는 마지막 5순위입니다.' }
+      ]
+    }
+  };
+
+  const RECO_MATRIX = {
+    'ceramic|ceramic': { category: 'structural', desc: '세라믹-세라믹 접합은 내열성이 좋은 2액형 구조용 에폭시가 적합합니다.' },
+    'ceramic|composite': { category: 'structural', desc: '세라믹-복합재 접합에는 접착강도와 내열성을 갖춘 구조용 에폭시가 적합합니다.' },
+    'ceramic|glass': { category: 'lightcure', desc: '세라믹-유리 조합은 투명성과 정밀 경화가 가능한 UV 경화형 접착제가 적합합니다.' },
+    'ceramic|metal': { category: 'structural', desc: '세라믹-금속 접합에는 열팽창 차이를 견디는 구조용 에폭시가 적합합니다.' },
+    'ceramic|plastic': { category: 'structural', desc: '세라믹-플라스틱 접합에는 유연성 있는 구조용 에폭시 또는 아크릴 접착제가 적합합니다.' },
+    'ceramic|rubber': { category: 'sealant', desc: '세라믹-고무 접합에는 유연한 실리콘(RTV) 실런트가 적합합니다.' },
+    'ceramic|wood': { category: 'structural', desc: '세라믹-목재 접합에는 침투성이 좋은 구조용 에폭시가 적합합니다.' },
+    'composite|composite': { category: 'structural', desc: '복합재(CFRP)-복합재 접합에는 유연성과 강도를 겸비한 구조용 아크릴 접착제가 적합합니다.' },
+    'composite|glass': { category: 'lightcure', desc: '복합재-유리 접합에는 UV 경화형 접착제가 적합합니다.' },
+    'composite|metal': { category: 'structural', desc: '금속-복합재 이종 접합에는 표면처리가 적은 구조용 아크릴 접착제가 적합합니다.' },
+    'composite|plastic': { category: 'structural', desc: '복합재-플라스틱 접합에는 구조용 아크릴 접착제가 적합합니다.' },
+    'composite|rubber': { category: 'sealant', desc: '복합재-고무 접합에는 유연한 실런트가 적합합니다.' },
+    'composite|wood': { category: 'structural', desc: '복합재-목재 접합에는 구조용 에폭시가 적합합니다.' },
+    'glass|glass': { category: 'lightcure', desc: '유리-유리 접합은 투명 UV 경화형 접착제가 적합합니다.' },
+    'glass|metal': { category: 'structural', desc: '유리-금속 접합에는 투명 2액형 구조용 에폭시가 적합합니다.' },
+    'glass|plastic': { category: 'lightcure', desc: '유리-플라스틱(예: 렌즈 본딩) 접합에는 UV 경화형 접착제가 적합합니다.' },
+    'glass|rubber': { category: 'sealant', desc: '유리-고무 접합에는 RTV 실리콘 실런트가 적합합니다.' },
+    'glass|wood': { category: 'structural', desc: '유리-목재 접합에는 구조용 에폭시가 적합합니다.' },
+    'metal|metal': { category: 'threadlocker', desc: '금속-금속 체결에는 혐기성 스레드락커(볼트 고정)가 적합하며, 면 접합에는 구조용 에폭시도 함께 검토할 수 있습니다.' },
+    'metal|plastic': { category: 'structural', desc: '금속-플라스틱 이종 접합에는 표면처리가 최소화된 구조용 아크릴 접착제가 적합합니다.' },
+    'metal|rubber': { category: 'instant', desc: '금속-고무 접합에는 저백화 순간접착제가 적합합니다.' },
+    'metal|wood': { category: 'structural', desc: '금속-목재 접합에는 구조용 에폭시가 적합합니다.' },
+    'plastic|plastic': { category: 'instant', desc: '플라스틱-플라스틱 접합에는 순간접착제가 적합하며, 투명 본딩이 필요하면 UV 경화형 접착제도 검토할 수 있습니다.' },
+    'plastic|rubber': { category: 'instant', desc: '플라스틱-고무 접합에는 저백화 순간접착제가 적합합니다.' },
+    'plastic|wood': { category: 'instant', desc: '플라스틱-목재 접합에는 순간접착제가 적합하며, 대면적 접합에는 구조용 에폭시도 검토할 수 있습니다.' },
+    'rubber|rubber': { category: 'sealant', desc: '고무-고무 접합에는 유연한 실런트가 적합하며, 소면적 접합에는 순간접착제도 검토할 수 있습니다.' },
+    'rubber|wood': { category: 'instant', desc: '고무-목재 접합에는 순간접착제가 적합합니다.' },
+    'wood|wood': { category: 'structural', desc: '목재-목재 접합에는 구조용 에폭시 또는 아크릴 접착제가 적합합니다.' }
+  };
+
+  function getRecoKey(a, b) {
+    return [a, b].sort().join('|');
+  }
+
+  const ENV_INFO = {
+    high_temp: { label: '고온 (50℃ 이상)', note: '내열 등급 제품 검토가 필요합니다.' },
+    low_temp: { label: '저온 (0℃ 이하)', note: '저온에서도 유연성이 유지되는 제품이 필요합니다.' },
+    outdoor: { label: '실외 / 자외선 노출', note: '내후성(UV 저항) 등급 제품이 필요합니다.' },
+    moisture: { label: '다습 / 방수 필요', note: '방수·내습성 실런트 또는 코팅이 필요할 수 있습니다.' },
+    vibration: { label: '진동 / 충격 있음', note: '내충격성이 높은 유연한 접착제가 필요합니다.' },
+    chemical: { label: '화학물질 노출', note: '내약품성 등급 확인이 필요합니다.' },
+    insulation: { label: '전기 절연 필요', note: '절연 특성을 가진 제품(예: 에폭시 포팅제)이 필요합니다.' }
+  };
+
+  function getSelectedEnvs() {
+    return [...document.querySelectorAll('.env-input:checked')].map(el => el.value);
+  }
+
+  // 검증된 실제 크로스 레퍼런스(각 브랜드 공식 TDS 기준 화학조성·경화방식·사용온도 등 물성 비교). 정확히 일치하는 경쟁사 제품/코드를 우선 매칭합니다.
+  const COMPETITOR_EXACT = [
+    { keys: ['24027', '퍼마텍스 24027', 'permatex 24027', 'surface insensitive threadlocker blue'], category: 'threadlocker', matchProduct: 'LOCTITE 243', note: 'Permatex 24027(Surface Insensitive Threadlocker Blue)의 공식 대응 제품은 LOCTITE 243입니다.' },
+    { keys: ['24200', 'permatex 24200', 'medium strength threadlocker blue'], category: 'threadlocker', matchProduct: 'LOCTITE 243', note: 'Permatex 24200(Medium Strength Threadlocker Blue)과 같은 중강도 등급인 LOCTITE 243/242 계열이 대응됩니다.' },
+    { keys: ['27100', 'permatex 27100', 'high strength threadlocker red'], category: 'threadlocker', matchProduct: 'LOCTITE 270', note: 'Permatex 27100(High Strength Threadlocker Red)과 같은 고강도 등급인 LOCTITE 270이 대응됩니다.' },
+    { keys: ['29000', 'permatex 29000', 'penetrating grade threadlocker'], category: 'threadlocker', note: 'Permatex 29000(침투형 그린 나사고정제)과 유사한 혐기성 나사고정제 라인입니다.' },
+    { keys: ['51813', 'permatex 51813', 'anaerobic gasket maker'], category: 'sealant', note: 'Permatex 51813(Anaerobic Gasket Maker)과 같은 혐기성 액상 개스킷 계열입니다.' },
+    { keys: ['54540', 'permatex 54540', 'hydraulic pneumatic sealant'], category: 'sealant', note: 'Permatex 54540(유압/공압 실런트)과 같은 실링 계열입니다.' },
+    { keys: ['ultra black', '얼트라 블랙', '울트라 블랙', '82180', '85080'], category: 'sealant', matchProduct: 'LOCTITE SI 5920', note: 'Permatex Ultra Black(-54°C~260°C, 내오일성 RTV 실리콘 개스킷메이커)과 물성이 가장 가까운 제품은 동일하게 내오일성·고온에 강한 LOCTITE SI 5920입니다.' },
+    { keys: ['dp100', '3m dp100', 'scotch-weld dp100', '스카치웰드 dp100'], category: 'structural', matchProduct: 'LOCTITE EA 3430', note: '3M Scotch-Weld DP100(투명 2액형 에폭시, 1:1 배합)과 화학조성·투명 마감 특성이 가장 유사한 제품은 LOCTITE EA 3430(투명 2액형 에폭시)입니다.' },
+    { keys: ['1211', '쓰리본드 1211', 'threebond 1211', 'three bond 1211'], category: 'sealant', matchProduct: 'LOCTITE SI 5145', note: 'ThreeBond 1211(1액형 RTV 실리콘, 범용 실링)과 같은 손작업용 범용 RTV 실리콘인 LOCTITE SI 5145가 대응됩니다.' },
+    { keys: ['1401', '쓰리본드 1401', 'threebond 1401', 'three bond 1401'], category: 'threadlocker', matchProduct: 'LOCTITE 243', note: 'ThreeBond 1401(혐기성 나사고정제)과 같은 범용 중강도 등급인 LOCTITE 243이 대응됩니다.' },
+    { keys: ['2 ton epoxy', '투톤 에폭시', '2톤 에폭시', '데브콘 2톤', 'devcon 2 ton'], category: 'structural', matchProduct: 'LOCTITE EA 9394 AERO', note: 'Devcon 2 Ton Epoxy(상온경화 구조용 에폭시, 금속·세라믹·유리)와 용도가 가장 유사한 범용 구조용 에폭시는 LOCTITE EA 9394 AERO입니다.' },
+    { keys: ['plastic steel', '플라스틱 스틸', 'devcon plastic steel'], category: 'structural', matchProduct: 'LOCTITE EA 9430', note: 'Devcon Plastic Steel(금속충전 에폭시 퍼티, 두꺼운 갭 메움)은 헨켈 목록 중 두꺼운 접합부(최대 5mm)에 대응하는 LOCTITE EA 9430과 가장 유사한 용도입니다. 다만 금속분말 충전형은 헨켈 목록에 없어 참고용 비교입니다.' },
+    { keys: ['sikaflex 291', '시카플렉스 291', 'sika 291'], category: 'sealant', matchProduct: 'LOCTITE SI 598', note: 'Sikaflex-291(1액형 폴리우레탄, -50°C~90°C, 높은 신율)은 화학 조성은 다르지만(PU vs 실리콘) 넓은 사용온도·유연성이 가장 가까운 LOCTITE SI 598과 비교하시면 됩니다.' },
+    { keys: ['gorilla super glue', '고릴라 순간접착제', '고릴라 슈퍼글루'], category: 'instant', matchProduct: 'LOCTITE 401', note: 'Gorilla Super Glue(범용 시아노아크릴레이트)와 같은 범용 순간접착제인 LOCTITE 401이 대응됩니다.' },
+    { keys: ['gorilla epoxy', '고릴라 에폭시'], category: 'structural', matchProduct: 'LOCTITE EA 9394 AERO', note: 'Gorilla Epoxy(5분 경화, 2액형 범용 에폭시)와 같은 범용 구조용 에폭시는 LOCTITE EA 9394 AERO입니다. 다만 고릴라 제품이 경화 속도는 더 빠릅니다.' },
+    { keys: ['dow corning 732', '다우코닝 732', 'dowsil 732'], category: 'sealant', matchProduct: 'LOCTITE SI 598', note: 'Dow Corning(DOWSIL) 732(1액형 RTV, -60°C~205°C 범용 실리콘)와 넓은 사용온도 범위가 가장 유사한 제품은 LOCTITE SI 598(-54°C~260°C)입니다.' },
+    { keys: ['titebond iii', '타이트본드 3', '타이트본드3', '타이트본드 iii'], category: 'instant', matchProduct: 'LOCTITE 454', note: 'Titebond III(내수 목공용 PVA 접착제)는 화학 조성은 다르지만(PVA vs 시아노아크릴레이트), 목재·다공성 소재에 강한 LOCTITE 454(겔타입)가 산업용 대안으로 가장 가깝습니다.' },
+    { keys: ['ke-45', 'ke45', '신에츠 ke-45'], category: 'sealant', matchProduct: 'LOCTITE SI 5145', note: '신에츠 KE-45(탈옥심형 RTV 실리콘, 범용 실링·전기절연)와 같은 범용 RTV 실리콘인 LOCTITE SI 5145가 대응됩니다.' },
+    { keys: ['ke-347', 'ke347', '신에츠 ke-347'], category: 'epoxy', matchProduct: 'LOCTITE ECCOBOND FP4531', note: '신에츠 KE-347(유동성 컨포멀 코팅, 전자부품 보호)과 용도가 가장 유사한 제품은 전자부품 포팅·절연용 LOCTITE ECCOBOND FP4531입니다.' },
+    { keys: ['알테코 ee', 'alteco ee', '알테코 일반용'], category: 'instant', matchProduct: 'LOCTITE 454', note: '알테코 EE(난접착재·다공질 소재에 강한 순간접착제)와 같은 다공성 소재 특화 제품인 LOCTITE 454(겔타입)가 대응됩니다.' },
+    { keys: ['born2bond', 'born 2 bond', '본투본드'], category: 'instant', matchProduct: 'LOCTITE 480', note: 'Bostik Born2Bond Structural(고강도 하이브리드 순간접착제, 갭필 5mm)과 유사한 내충격 구조용 순간접착제는 LOCTITE 480입니다.' }
+  ];
+
+  // 브랜드명·용도 키워드 기반 카테고리 매칭 (정확한 코드가 없을 때의 보조 판단용).
+  const COMPETITOR_KEYWORDS = [
+    { words: ['나사', '볼트', '풀림방지', '풀림 방지', 'threadlock', '스레드락'], category: 'threadlocker' },
+    { words: ['베어링', '부싱', '리테이닝', 'retaining', '원통형'], category: 'threadlocker' },
+    { words: ['순간접착', '시아노', 'cyanoacrylate', 'ca글루', 'ca 글루', '알테코', 'alteco', '502', '강력본드', '만능본드'], category: 'instant' },
+    { words: ['실런트', '실리콘', 'rtv', 'silicone', 'sealant', '개스킷', 'gasket', '실리콘실런트'], category: 'sealant' },
+    { words: ['uv', '자외선', '광경화', 'uv경화', 'uv 경화', 'light cure', '렌즈'], category: 'lightcure' },
+    { words: ['포팅', 'potting', '언더필', 'underfill', 'pcb', '전자부품', '절연코팅'], category: 'epoxy' },
+    { words: ['구조용', '에폭시', 'epoxy', '2액형', '2액형에폭시'], category: 'structural' }
+  ];
+
+  // 브랜드명만 입력했을 때도 결과가 나오도록, 국내에서 자주 언급되는 경쟁사 브랜드명을 별도로 인식합니다.
+  const COMPETITOR_BRANDS = [
+    { keys: ['3m', '쓰리엠', '스카치웰드', 'scotch-weld', 'scotch weld'], label: '3M' },
+    { keys: ['쓰리본드', 'threebond', 'three bond'], label: '쓰리본드(ThreeBond)' },
+    { keys: ['퍼마텍스', 'permatex'], label: '퍼마텍스(Permatex)' },
+    { keys: ['데브콘', 'devcon'], label: '데브콘(Devcon)' },
+    { keys: ['시카', 'sika', '시카플렉스', 'sikaflex'], label: '시카(Sika)' },
+    { keys: ['고릴라', 'gorilla'], label: '고릴라(Gorilla)' },
+    { keys: ['타이트본드', 'titebond'], label: '타이트본드(Titebond)' },
+    { keys: ['다우코닝', 'dow corning', '다우실'], label: '다우코닝(Dow Corning)' },
+    { keys: ['신에츠', 'shin-etsu', 'shinetsu'], label: '신에츠(Shin-Etsu)' },
+    { keys: ['알테코', 'alteco'], label: '알테코(Alteco)' },
+    { keys: ['보스틱', 'bostik'], label: '보스틱(Bostik)' }
+  ];
+
+  // 공백 유무 차이로 매칭이 실패하지 않도록("울트라블랙" vs "울트라 블랙") 비교 전 공백을 제거합니다.
+  function normalizeForMatch(s) {
+    return s.toLowerCase().replace(/\s+/g, '');
+  }
+
+  function searchCompetitorMatch(raw) {
+    const q = normalizeForMatch(raw.trim());
+    if (!q) return null;
+    for (const entry of COMPETITOR_EXACT) {
+      if (entry.keys.some(k => q.includes(normalizeForMatch(k)))) {
+        return { type: 'exact', category: entry.category, note: entry.note, matchProduct: entry.matchProduct };
+      }
+    }
+    for (const entry of COMPETITOR_KEYWORDS) {
+      if (entry.category && entry.words.some(w => q.includes(normalizeForMatch(w)))) {
+        return { type: 'keyword', category: entry.category };
+      }
+    }
+    for (const entry of COMPETITOR_BRANDS) {
+      if (entry.keys.some(k => q.includes(normalizeForMatch(k)))) {
+        return { type: 'brand', brand: entry.label };
+      }
+    }
+    return null;
+  }
+
+  function renderCompetitorResult(input) {
+    const box = document.getElementById('competitor-box');
+    const result = searchCompetitorMatch(input);
+
+    if (!result) {
+      document.getElementById('competitor-label').textContent = '🔁 타사 제품 대응 검색 결과';
+      document.getElementById('competitor-title').textContent = '일치하는 제품군을 찾지 못했습니다';
+      document.getElementById('competitor-desc').textContent = '입력하신 내용만으로는 자동 매칭이 어렵습니다. 제품 사진이나 용도를 함께 알려주시면 태산솔루션 담당자가 직접 확인해 드립니다.';
+      document.getElementById('competitor-lineup-wrap').style.display = 'none';
+      box.style.display = 'block';
+      competitorRecoState = { label: '일치하는 제품군을 찾지 못함 (타사 제품 검색)', updatedAt: Date.now() };
+      return;
+    }
+
+    if (result.type === 'brand') {
+      document.getElementById('competitor-label').textContent = '🔁 브랜드 전체 제품군 매칭';
+      document.getElementById('competitor-title').textContent = `${result.brand}은(는) 여러 제품군에 걸쳐 있습니다`;
+      competitorRecoState = { label: `${result.brand} — 여러 제품군 개요 제공 (타사 제품 검색)`, updatedAt: Date.now() };
+      document.getElementById('competitor-desc').textContent = '어떤 용도(스레드락커·순간접착제·실런트·구조용·UV경화형·포팅제)인지 함께 입력하시면 더 정확한 1순위 제품을 보여드립니다. 우선 각 제품군별 1순위 제품을 안내해 드립니다.';
+      document.getElementById('competitor-lineup-wrap').style.display = 'block';
+      const envsForOverview = getSelectedEnvs();
+      document.getElementById('competitor-lineup-list').innerHTML = Object.keys(PRODUCT_FAMILIES).map(key => {
+        const fam = PRODUCT_FAMILIES[key];
+        const top = getRankedLineup(fam.lineup, envsForOverview)[0].p;
+        return `<div class="lineup-item">
+          <div class="lineup-category">${fam.label.split(' (')[0]}</div>
+          <div class="lineup-name">${top.name}</div>
+          <div class="lineup-capacity">📦 용량: ${top.capacity}</div>
+          <div class="lineup-desc">${top.desc}</div>
+          <div class="lineup-link-row">
+            <a class="lineup-link" href="${top.url}" target="_blank" rel="noopener noreferrer">헨켈 공식 사이트에서 실물 사진·상세정보 보기 ↗</a>
+            ${tdsLinkHtml(top)}
+            ${sdsLinkHtml(top)}
+            ${rohsLinkHtml(top)}
+            ${naverPriceLinkHtml(top.name)}
+            ${quoteLinkHtml(top)}
+          </div>
+        </div>`;
+      }).join('');
+      box.style.display = 'block';
+      return;
+    }
+
+    const family = PRODUCT_FAMILIES[result.category];
+    document.getElementById('competitor-label').textContent = result.type === 'exact' ? '🔁 공식 크로스 레퍼런스 매칭' : '🔁 용도 키워드 기반 매칭';
+    document.getElementById('competitor-title').textContent = family.label;
+    document.getElementById('competitor-desc').textContent = result.note || `입력하신 "${input}"과(와) 용도가 유사한 헨켈 제품군입니다.`;
+    document.getElementById('competitor-lineup-wrap').style.display = 'block';
+    const rankedForCompetitor = prioritizeMatchedProduct(getRankedLineup(family.lineup, getSelectedEnvs()), result.matchProduct);
+    document.getElementById('competitor-lineup-list').innerHTML = rankedForCompetitor.map(renderLineupItem).join('');
+    box.style.display = 'block';
+    competitorRecoState = { label: family.label, updatedAt: Date.now() };
+  }
+
+  document.getElementById('competitor-search-btn').addEventListener('click', () => {
+    renderCompetitorResult(document.getElementById('competitor-input').value);
+  });
+  document.getElementById('competitor-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      renderCompetitorResult(document.getElementById('competitor-input').value);
+    }
+  });
+
+  // 실제 헨켈 기술팀 검토 사례(익명화) 기반 피착제 조합 검색.
+  // 정적 사이트라 case_studies.json을 미리 생성해두고 fetch로 불러옵니다(prices.json과 동일한 패턴).
+  let CASE_STUDIES = [];
+  fetch('../case_studies.json').then(r => r.ok ? r.json() : { cases: [] }).then(data => { CASE_STUDIES = data.cases || []; }).catch(() => {});
+
+  // "피착재 2가지 선택" 드롭다운의 대분류(금속/플라스틱/유리 등)를, 실제 사례에 적힌
+  // 구체적인 재질명(AL, PVC, EPDM 등)과 연결하기 위한 키워드 매핑.
+  const MATERIAL_KEYWORDS = {
+    metal: ['al', 'steel', 'sus', 'magnet', 'aluminum', '스틸', '강판', '금속', 'cu'],
+    plastic: ['pvc', 'pc', 'abs', 'pva', 'nylon', 'tpu', 'pom', 'pe', 'pet', 'pu', 'pp', 'plastic', '플라스틱'],
+    glass: ['glass', '유리'],
+    rubber: ['silicone', '실리콘', '고무', 'rubber', 'epdm', 'tpv'],
+    ceramic: ['ceramic', '세라믹'],
+    wood: ['wood', '목재'],
+    composite: ['cfrp', 'composite', '복합재']
+  };
+
+  function substrateTokens(c) {
+    return (c.substrates || []).join(' ').toLowerCase().split(/[^a-z0-9가-힣]+/).filter(Boolean);
+  }
+
+  function getMatchingCasesForMaterials(m1, m2) {
+    if (!m1 || !m2) return [];
+    const kw1 = MATERIAL_KEYWORDS[m1] || [];
+    const kw2 = MATERIAL_KEYWORDS[m2] || [];
+    return CASE_STUDIES.filter(c => {
+      const tokens = substrateTokens(c);
+      return kw1.some(k => tokens.includes(k)) && kw2.some(k => tokens.includes(k));
+    });
+  }
+
+  function searchCaseStudies(query) {
+    const tokens = query.trim().toLowerCase().split(/[\s,+\/]+/).filter(Boolean);
+    if (!tokens.length) return [];
+    return CASE_STUDIES
+      .map(c => {
+        const haystack = [c.application, ...(c.substrates || []), ...(c.requirements || []), ...(c.recommended || [])]
+          .join(' ').toLowerCase();
+        const score = tokens.filter(t => haystack.includes(t)).length;
+        return { c, score };
+      })
+      .filter(x => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(x => x.c);
+  }
+
+  function renderCaseComparisonTable(table) {
+    if (!table) return '';
+    const cols = Object.keys(table).filter(k => k !== 'attributes');
+    const rows = table.attributes.map((attr, i) =>
+      `<tr><td style="font-weight:700; white-space:nowrap;">${attr}</td>${cols.map(c => `<td>${table[c][i]}</td>`).join('')}</tr>`
+    ).join('');
+    return `<div style="overflow-x:auto; margin-top:8px;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px;">
+        <thead><tr><td></td>${cols.map(c => `<td style="font-weight:800; color:var(--red);">${c.replace(/_/g, ' ')}</td>`).join('')}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function renderCaseItem(c) {
+    return `<div class="lineup-item">
+      <div class="lineup-category">적용부위</div>
+      <div class="lineup-name">${c.application}</div>
+      <div class="lineup-capacity">🔧 피착제: ${(c.substrates || []).join(' + ')}</div>
+      ${(c.requirements || []).length ? `<div class="lineup-desc">요구사항: ${c.requirements.join(', ')}</div>` : ''}
+      <div class="lineup-reason">💡 추천 제품: <b>${(c.recommended || []).join(', ')}</b> — ${c.reason || ''}</div>
+      ${c.alternatives && c.alternatives.length ? `<div class="lineup-desc">대안: ${c.alternatives.join(' / ')}</div>` : ''}
+      ${renderCaseComparisonTable(c.comparison_table)}
+    </div>`;
+  }
+
+  function renderCaseSearchResult(query) {
+    const box = document.getElementById('case-search-box');
+    const list = document.getElementById('case-search-list');
+    const results = searchCaseStudies(query);
+    if (!results.length) {
+      list.innerHTML = `<div class="lineup-item"><div class="lineup-desc">일치하는 사례를 찾지 못했습니다. 재질명을 다르게 입력하시거나(예: PVC, AL, Glass, EPDM), 담당자에게 직접 문의해 주세요.</div></div>`;
+    } else {
+      list.innerHTML = results.map(renderCaseItem).join('');
+    }
+    box.style.display = 'block';
+  }
+
+  document.getElementById('case-search-btn').addEventListener('click', () => {
+    renderCaseSearchResult(document.getElementById('case-search-input').value);
+  });
+  document.getElementById('case-search-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      renderCaseSearchResult(document.getElementById('case-search-input').value);
+    }
+  });
+
+  // 피착재 선택 추천과 타사 제품 검색 추천 중, 화면에 실제로 마지막에 표시된 결과를 이메일/카톡 전송에 사용하기 위한 상태.
+  let materialRecoState = { label: null, updatedAt: 0 };
+  let competitorRecoState = { label: null, updatedAt: 0 };
+
+  function getActiveRecoLabel() {
+    if (!materialRecoState.label && !competitorRecoState.label) return '-';
+    return materialRecoState.updatedAt >= competitorRecoState.updatedAt
+      ? materialRecoState.label
+      : competitorRecoState.label;
+  }
+
+  function naverLowestPriceUrl(productName) {
+    return `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(productName)}&sort=price_asc`;
+  }
+
+  // GitHub Actions가 하루 1회 네이버 검색(쇼핑) API로 갱신하는 실제 최저가 데이터.
+  // 정적 사이트라 브라우저에서 API를 직접 호출할 수 없어(CORS/키 노출 문제),
+  // 미리 생성된 prices.json을 읽어오는 방식을 씁니다. 아직 없거나 로드 전이면
+  // 검색 링크로 자연스럽게 대체됩니다.
+  let NAVER_PRICES = {};
+  fetch('../prices.json').then(r => r.ok ? r.json() : {}).then(data => { NAVER_PRICES = data; }).catch(() => {});
+
+  function tdsLinkHtml(product) {
+    if (!product.tdsUrl) return '';
+    return `<a class="lineup-link" href="${product.tdsUrl}" target="_blank" rel="noopener noreferrer">📄 기술자료(TDS) PDF 다운로드 ↗</a>`;
+  }
+
+  function sdsLinkHtml(product) {
+    if (!product.sdsUrl) return '';
+    return `<a class="lineup-link" href="${product.sdsUrl}" target="_blank" rel="noopener noreferrer">🧪 물질안전보건자료(MSDS/SDS) 다운로드 ↗</a>`;
+  }
+
+  function rohsLinkHtml(product) {
+    if (!product.rohsUrl) return '';
+    return `<a class="lineup-link" href="${product.rohsUrl}" target="_blank" rel="noopener noreferrer">✅ RoHS 인증서 다운로드 ↗</a>`;
+  }
+
+  function quoteLinkHtml(product) {
+    return `<button type="button" class="lineup-link-quote" data-quote-product="${product.name}">💬 이 제품 견적 요청</button>`;
+  }
+
+  // 제품 카드의 "견적 요청" 버튼 — 문의 폼 요청사항에 제품명을 미리 적어두고 그 위치로 스크롤합니다.
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.lineup-link-quote');
+    if (!btn) return;
+    const productName = btn.dataset.quoteProduct;
+    const detail = document.getElementById('detail');
+    const marker = `[견적 요청 제품] ${productName}`;
+    if (!detail.value.includes(marker)) {
+      detail.value = detail.value ? `${marker}\n${detail.value}` : marker;
+    }
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    detail.focus();
+  });
+
+  function naverPriceLinkHtml(productName) {
+    const info = NAVER_PRICES[productName];
+    if (info && info.price) {
+      return `<a class="lineup-link lineup-link-naver" href="${info.link}" target="_blank" rel="noopener noreferrer">🛒 네이버 최저가 ${Number(info.price).toLocaleString('ko-KR')}원 (${info.mallName}) ↗</a>`;
+    }
+    return `<a class="lineup-link lineup-link-naver" href="${naverLowestPriceUrl(productName)}" target="_blank" rel="noopener noreferrer">🛒 네이버 최저가 5개 보기 ↗</a>`;
+  }
+
+  // 피착재 기준 기본 순위에, 선택하신 작업 환경(고온/화학물질/진동/절연 등)에 맞는 제품을 위로 재정렬합니다.
+  function getRankedLineup(lineup, selectedEnvs) {
+    const withScore = lineup.map((p, i) => ({
+      p, i,
+      score: selectedEnvs && selectedEnvs.length ? (p.envTags || []).filter(t => selectedEnvs.includes(t)).length : 0
+    }));
+    withScore.sort((a, b) => b.score - a.score || a.i - b.i);
+    return withScore.map(({ p, score }) => ({ p, boosted: score > 0 }));
+  }
+
+  // 타사 제품 물성 매칭 결과에서, 가장 유사한 특정 헨켈 제품을 1순위로 끌어올립니다.
+  function prioritizeMatchedProduct(rankedList, matchProductName) {
+    if (!matchProductName) return rankedList;
+    const idx = rankedList.findIndex(item => item.p.name === matchProductName);
+    if (idx <= 0) return rankedList.map(item => item.p.name === matchProductName ? { ...item, matched: true } : item);
+    const rest = rankedList.filter((_, i) => i !== idx);
+    return [{ ...rankedList[idx], matched: true }, ...rest];
+  }
+
+  function renderLineupItem(item, idx) {
+    const p = item && item.p ? item.p : item;
+    const boosted = !!(item && item.boosted);
+    const matched = !!(item && item.matched);
+    const rank = idx + 1;
+    return `<div class="lineup-item${boosted ? ' boosted' : ''}${matched ? ' boosted' : ''}">
+      <div class="lineup-name-row">
+        <span class="lineup-rank-badge">${rank}</span>
+        <span class="lineup-name">${p.name}</span>
+        ${matched ? '<span class="lineup-boosted-tag">🎯 물성 기준 최적 매칭 제품</span>' : (boosted ? '<span class="lineup-boosted-tag">✅ 선택하신 작업 환경에 적합</span>' : '')}
+      </div>
+      <div class="lineup-capacity">📦 용량: ${p.capacity}</div>
+      <div class="lineup-desc">${p.desc}</div>
+      <div class="lineup-reason">💡 ${rank}순위인 이유: ${matched ? '입력하신 타사 제품과 화학 조성·경화 방식·사용 온도범위가 가장 유사해 최우선으로 매칭했습니다. ' : (boosted ? '선택하신 작업 환경 조건에 맞아 우선순위가 조정되었습니다. ' : '')}${p.reason}</div>
+      <div class="lineup-link-row">
+        <a class="lineup-link" href="${p.url}" target="_blank" rel="noopener noreferrer">헨켈 공식 사이트에서 실물 사진·상세정보 보기 ↗</a>
+        ${tdsLinkHtml(p)}
+        ${sdsLinkHtml(p)}
+        ${rohsLinkHtml(p)}
+        ${naverPriceLinkHtml(p.name)}
+        ${quoteLinkHtml(p)}
+      </div>
+    </div>`;
+  }
+
+  function updateReco() {
+    const m1 = document.getElementById('material1').value;
+    const m2 = document.getElementById('material2').value;
+    const box = document.getElementById('reco-box');
+    if (!m1 || !m2) {
+      box.style.display = 'none';
+      materialRecoState = { label: null, updatedAt: 0 };
+      return;
+    }
+    const reco = RECO_MATRIX[getRecoKey(m1, m2)];
+    if (!reco) {
+      box.style.display = 'none';
+      materialRecoState = { label: null, updatedAt: 0 };
+      return;
+    }
+    const family = PRODUCT_FAMILIES[reco.category];
+    materialRecoState = { label: family.label, updatedAt: Date.now() };
+    document.getElementById('reco-title').textContent = family.label;
+    document.getElementById('reco-desc').textContent = `${MATERIAL_LABELS[m1]} + ${MATERIAL_LABELS[m2]} 조합 — ${reco.desc}`;
+
+    const envs = getSelectedEnvs();
+    document.getElementById('reco-lineup-list').innerHTML = getRankedLineup(family.lineup, envs).map(renderLineupItem).join('');
+
+    const envBox = document.getElementById('reco-env');
+    const envList = document.getElementById('reco-env-list');
+    if (envs.length) {
+      envList.innerHTML = envs.map(v => `<li>${ENV_INFO[v].label}: ${ENV_INFO[v].note}</li>`).join('');
+      envBox.style.display = 'block';
+    } else {
+      envBox.style.display = 'none';
+    }
+
+    const extraBox = document.getElementById('reco-extra');
+    if (envs.includes('insulation') && reco.category !== 'epoxy') {
+      const epoxy = PRODUCT_FAMILIES.epoxy;
+      extraBox.innerHTML = `<div class="reco-extra-label">🔌 전기 절연이 필요하신 경우 — ${epoxy.label}</div>` +
+        getRankedLineup(epoxy.lineup, envs).map(renderLineupItem).join('');
+      extraBox.style.display = 'block';
+    } else {
+      extraBox.style.display = 'none';
+    }
+
+    const realCasesBox = document.getElementById('reco-realcases');
+    const matchedCases = getMatchingCasesForMaterials(m1, m2);
+    if (matchedCases.length) {
+      document.getElementById('reco-realcases-list').innerHTML = matchedCases.map(renderCaseItem).join('');
+      realCasesBox.style.display = 'block';
+    } else {
+      realCasesBox.style.display = 'none';
+    }
+
+    box.style.display = 'block';
+  }
+
+  document.getElementById('material1').addEventListener('change', updateReco);
+  document.getElementById('material2').addEventListener('change', updateReco);
+  document.querySelectorAll('.env-input').forEach(el => el.addEventListener('change', () => {
+    updateReco();
+    // 타사 제품 검색 결과가 이미 열려 있다면, 작업 환경 변경에 맞춰 그 결과도 다시 정렬합니다.
+    if (document.getElementById('competitor-box').style.display === 'block') {
+      renderCompetitorResult(document.getElementById('competitor-input').value);
+    }
+  }));
+
+  // 진단 마법사: 소재를 잘 모르는 고객도 쉬운 말로 된 버튼 몇 번 클릭만으로
+  // 기존 material1/material2 select와 env 체크박스를 그대로 채워 동일한 추천 로직을 재사용합니다.
+  (function () {
+    const step1 = document.getElementById('wizard-step-1');
+    const step2 = document.getElementById('wizard-step-2');
+    const restartRow = document.getElementById('wizard-restart-row');
+    const progressSteps = document.querySelectorAll('.wizard-progress-step');
+    const material1El = document.getElementById('material1');
+    const material2El = document.getElementById('material2');
+
+    function setProgress(step) {
+      progressSteps.forEach(el => el.classList.toggle('active', Number(el.dataset.step) <= step));
+    }
+
+    function maybeAdvanceToStep2() {
+      if (material1El.value && material2El.value) {
+        step1.hidden = true;
+        step2.hidden = false;
+        setProgress(2);
+      }
+    }
+
+    document.querySelectorAll('.wizard-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const grid = btn.closest('.wizard-grid');
+        const target = grid.dataset.target;
+        grid.querySelectorAll('.wizard-chip').forEach(b => b.classList.toggle('selected', b === btn));
+        const select = target === 'material1' ? material1El : material2El;
+        select.value = btn.dataset.value;
+        select.dispatchEvent(new Event('change'));
+        maybeAdvanceToStep2();
+      });
+    });
+
+    document.getElementById('wizard-back-btn').addEventListener('click', () => {
+      step2.hidden = true;
+      step1.hidden = false;
+      setProgress(1);
+    });
+
+    document.getElementById('wizard-finish-btn').addEventListener('click', () => {
+      step2.hidden = true;
+      restartRow.hidden = false;
+      document.getElementById('reco-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('wizard-restart-btn').addEventListener('click', () => {
+      material1El.value = '';
+      material2El.value = '';
+      material1El.dispatchEvent(new Event('change'));
+      document.querySelectorAll('.wizard-chip.selected').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('#wizard-step-2 .env-input:checked').forEach(cb => { cb.checked = false; cb.dispatchEvent(new Event('change')); });
+      restartRow.hidden = true;
+      step2.hidden = true;
+      step1.hidden = false;
+      setProgress(1);
+      document.getElementById('wizard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+
+  const fileDrop = document.getElementById('file-drop');
+  const photoInput = document.getElementById('photo');
+  const fileName = document.getElementById('file-name');
+  fileDrop.addEventListener('click', () => photoInput.click());
+  photoInput.addEventListener('change', () => {
+    if (photoInput.files.length) {
+      fileName.textContent = Array.from(photoInput.files).map(f => f.name).join(', ') + ' 첨부됨';
+    } else {
+      fileName.textContent = '';
+    }
+  });
+
+  function collectInquiryData() {
+    const company = document.getElementById('company').value.trim();
+    const manager = document.getElementById('manager').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const m1 = document.getElementById('material1').value;
+    const m2 = document.getElementById('material2').value;
+    const materialText = m1 && m2 ? `${MATERIAL_LABELS[m1]} + ${MATERIAL_LABELS[m2]}` : '-';
+    const envs = getSelectedEnvs();
+    const envText = envs.length ? envs.map(v => ENV_INFO[v].label).join(', ') : '-';
+    const app = document.getElementById('app').value.trim();
+    const detail = document.getElementById('detail').value.trim();
+    const recoLabel = getActiveRecoLabel();
+    return { company, manager, phone, email, materialText, envText, app, detail, recoLabel };
+  }
+
+  function sendViaMailtoFallback(d) {
+    const bodyLines = [
+      `1. 고객사: ${d.company}`,
+      `2. APP: ${d.app || '-'}`,
+      `3. 담당자: ${d.manager} (${d.phone})`,
+      `4. 이메일: ${d.email || '-'}`,
+      `5. 피착재 조합: ${d.materialText}`,
+      `6. 작업 환경: ${d.envText}`,
+      `7. 자동 추천 결과: ${d.recoLabel}`,
+      `8. 요청사항 / 사용 환경: ${d.detail || '-'}`,
+      ``,
+      `※ 접착 부위 사진은 이메일에 직접 첨부해 주세요.`
+    ];
+    const subject = encodeURIComponent(`[접착제 추천 요청] ${d.company} - ${d.materialText}`);
+    const body = encodeURIComponent(bodyLines.join('\n'));
+    window.location.href = `mailto:taesanrec333@naver.com?subject=${subject}&body=${body}`;
+  }
+
+  // EmailJS + 태산솔루션 Gmail 계정으로 완전 자동 발송합니다.
+  // (Web3Forms는 태산솔루션 네이버 메일함으로 배달이 확인되지 않아 폐기 — 본인 Gmail로 보내는 EmailJS는 스팸 필터링 위험이 낮습니다)
+  const EMAILJS_PUBLIC_KEY = 'FKLgdNe2AH-a3OEIn';
+  const EMAILJS_SERVICE_ID = 'service_vnb6yee';
+  const EMAILJS_TEMPLATE_ID = 'template_x0yle5n';
+  if (window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  document.getElementById('inquiry-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const d = collectInquiryData();
+    const submitBtn = document.getElementById('submit-btn');
+
+    document.getElementById('submit-msg').classList.remove('show');
+    document.getElementById('submit-error-msg').classList.remove('show');
+    document.getElementById('kakao-error-msg').classList.remove('show');
+    document.getElementById('kakao-msg').classList.remove('show');
+
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '📤 전송 중...';
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, d)
+      .then(() => {
+        document.getElementById('submit-msg').classList.add('show');
+      })
+      .catch((err) => {
+        console.error('EmailJS 자동 발송 실패:', err);
+        document.getElementById('submit-error-msg').classList.add('show');
+        sendViaMailtoFallback(d);
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      });
+  });
+
+  const kakaoBtn = document.getElementById('kakao-share-btn');
+  if (window.Kakao && Kakao.isInitialized()) {
+    kakaoBtn.disabled = false;
+  }
+
+  const IMGBB_API_KEY = '947e1dee619460b83831c3331a913595';
+
+  async function uploadPhotoToImgBB(file) {
+    const formData = new FormData();
+    formData.append('key', IMGBB_API_KEY);
+    formData.append('image', file);
+    const res = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body: formData });
+    const json = await res.json();
+    if (!json.success) throw new Error('ImgBB upload failed');
+    return json.data.url;
+  }
+
+  const SITE_URL = 'https://taesansolution.co.kr/recommend/';
+
+  function buildDetailUrl(d, imageUrl) {
+    const payload = {
+      company: d.company, manager: d.manager, phone: d.phone, email: d.email,
+      app: d.app, materialText: d.materialText, envText: d.envText,
+      recoLabel: d.recoLabel, detail: d.detail, imageUrl: imageUrl || ''
+    };
+    return SITE_URL + '?inquiry=' + encodeURIComponent(JSON.stringify(payload));
+  }
+
+  // 카카오톡 공유는 별도의 독립된 버튼 클릭으로만 실행합니다.
+  // 한 번의 클릭에서 다른 동작(예: mailto 이동)과 묶으면 브라우저가 "직접 연 팝업"으로 인정하지 않아 차단할 수 있기 때문입니다.
+  kakaoBtn.addEventListener('click', async function () {
+    const d = collectInquiryData();
+    const kakaoTextLines = [
+      `[접착제 추천 요청]`,
+      `고객사: ${d.company} / 담당자: ${d.manager} (${d.phone})`,
+      `이메일: ${d.email || '-'}`,
+      `적용(APP): ${d.app || '-'}`,
+      `피착재 조합: ${d.materialText}`,
+      `작업 환경: ${d.envText}`,
+      `추천 제품군: ${d.recoLabel}`,
+      `요청사항: ${d.detail || '-'}`
+    ];
+
+    document.getElementById('submit-msg').classList.remove('show');
+    document.getElementById('kakao-error-msg').classList.remove('show');
+    document.getElementById('kakao-msg').classList.remove('show');
+
+    const photoFiles = document.getElementById('photo').files;
+    let imageUrl = null;
+
+    if (photoFiles.length) {
+      const originalLabel = kakaoBtn.textContent;
+      kakaoBtn.disabled = true;
+      kakaoBtn.textContent = '📤 사진 업로드 중...';
+      try {
+        imageUrl = await uploadPhotoToImgBB(photoFiles[0]);
+      } catch (err) {
+        console.error('ImgBB upload failed:', err);
+      } finally {
+        kakaoBtn.disabled = false;
+        kakaoBtn.textContent = originalLabel;
+      }
+    }
+
+    const detailUrl = buildDetailUrl(d, imageUrl);
+
+    try {
+      if (imageUrl) {
+        Kakao.Share.sendDefault({
+          objectType: 'feed',
+          content: {
+            title: '[접착제 추천 요청] ' + d.company,
+            description: `${d.manager} (${d.phone}) · 피착재: ${d.materialText} — 자세히 보기에서 전체 내용을 확인하세요.`,
+            imageUrl: imageUrl,
+            link: { mobileWebUrl: detailUrl, webUrl: detailUrl }
+          },
+          buttons: [{ title: '문의 내용 자세히 보기', link: { mobileWebUrl: detailUrl, webUrl: detailUrl } }]
+        });
+      } else {
+        const fallbackNote = photoFiles.length
+          ? `※ 사진 업로드에 실패했습니다. 사진은 이 대화창에 직접 첨부해서 보내주세요.`
+          : `※ 접착 부위 사진은 이 대화창에 직접 첨부해서 보내주세요.`;
+        Kakao.Share.sendDefault({
+          objectType: 'text',
+          text: kakaoTextLines.concat(['', fallbackNote]).join('\n'),
+          link: { mobileWebUrl: detailUrl, webUrl: detailUrl }
+        });
+      }
+      const kakaoMsg = document.getElementById('kakao-msg');
+      kakaoMsg.textContent = imageUrl
+        ? '💬 카카오톡 공유 창이 뜨면 보내실 대화상대를 선택해 주세요. 첨부하신 사진도 함께 전송됩니다.'
+        : '💬 카카오톡 공유 창이 뜨면 보내실 대화상대를 선택해 주세요.' + (photoFiles.length ? ' (사진 업로드 실패 — 대화창에서 직접 첨부해 주세요.)' : '');
+      kakaoMsg.classList.add('show');
+    } catch (err) {
+      console.error('Kakao share failed:', err);
+      document.getElementById('kakao-error-msg').classList.add('show');
+    }
+  });
+
+  const scrollTop = document.getElementById('scroll-top');
+  window.addEventListener('scroll', () => {
+    scrollTop.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+  scrollTop.style.display = 'none';
+  scrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+</body>
+</html>

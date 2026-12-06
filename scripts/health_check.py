@@ -13,7 +13,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "data"
 TASK_NAME = "헨켈메일동기화"
-SITE_JSON = "https://muncheol1017.github.io/taesan-adhesive-recommend/case_studies.json"
+SITE_JSON = "https://taesansolution.co.kr/case_studies.json"
 MAX_SILENCE = timedelta(hours=48)  # 하루 2회 실행이므로 48시간 넘게 조용하면 이상
 
 
