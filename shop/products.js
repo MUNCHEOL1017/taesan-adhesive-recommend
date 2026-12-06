@@ -14,7 +14,7 @@ window.SHOP = {
     address: "대전광역시 서구 도안북로 88(도안동) 목원대학교 창업진흥센터 O1관 312호",
     phone: "010-9485-9738",
     email: "taesanrec333@naver.com",
-    kakao: "https://open.kakao.com/o/gK39me0i",                     // 카카오톡 채널 주소(https://pf.kakao.com/...)를 넣으면 챗봇에 상담 버튼이 생깁니다
+    kakao: "https://pf.kakao.com/_ijxhxmX",                     // 카카오톡 채널 주소(https://pf.kakao.com/...)를 넣으면 챗봇에 상담 버튼이 생깁니다
   },
   shippingNote: "10개 미만 주문은 배송비 별도",
   categories: [
