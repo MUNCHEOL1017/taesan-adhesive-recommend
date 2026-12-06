@@ -81,7 +81,11 @@
     if (!d) return "";
     const list = (items) => items.map((t) => `<li>${esc(t)}</li>`).join("");
     const rows = (items) => items.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("");
+    const spec = (...keys) => { const r = (d.specs || []).find((x) => keys.includes(x[0])); return r ? r[1] : ""; };
+    const quick = [["점도", spec("점도", "점도(210℃)")], ["고정 시간", spec("고정 시간", "고정 시간(강재)")], ["주 용도", (d.uses || []).slice(0, 2).join(" · ")]].filter((r) => r[1]);
+    const quickHtml = quick.length ? `<section class="quick"><h4>한눈에 보기</h4><dl>${quick.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl></section>` : "";
     return `<div class="detail">
+        ${quickHtml}
         <section><h4>제품 설명</h4><p>${esc(d.intro)}</p><ul>${list(d.features)}</ul></section>
         <section><h4>사용 예시</h4><ol class="uses">${list(d.uses)}</ol></section>
         <section><h4>패키징 단위</h4><table><thead><tr><th>용량</th><th>포장 형태</th><th>1박스 수량</th></tr></thead><tbody>${d.packs.map((k) => `<tr><th>${esc(k[0])}</th><td>${esc(k[1])}</td><td>${boxQty(p.id, k[0]) ? boxQty(p.id, k[0]) + "개" : "문의"}</td></tr>`).join("")}</tbody></table><p class="note">국내 공급 단위와 납기는 견적 시 확인해 드립니다.</p></section>
