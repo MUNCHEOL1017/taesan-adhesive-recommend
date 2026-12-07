@@ -30,8 +30,13 @@
 .qs-row:last-child{border-bottom:0}
 .qs-row b{background:#f6f7f9;padding:8px;font-size:13px;text-align:center;border-right:1px solid #cfd5e2;display:flex;align-items:center;justify-content:center}
 .qs-row span,.qs-row input{padding:8px 10px;font-size:13px;min-width:0}
-.qs-row input{border:0;width:100%;font-family:inherit;background:#fff;outline:0}
-.qs-row input:focus{background:#fffbe6}
+.qs-row input{border:0;width:100%;font-family:inherit;background:#fff3a0;outline:0;box-shadow:inset 0 0 0 1px #f0d24a}
+.qs-row input::placeholder{color:#8a6d00;opacity:.85}
+.qs-row input:focus{background:#fffbd0;box-shadow:inset 0 0 0 2px #e4a800}
+.qs-row input.qs-miss{background:#ffd9d4;box-shadow:inset 0 0 0 2px #e4572e}
+.qs-row b i{font-style:normal;color:#e4572e;margin-left:2px}
+.qs-guide{display:flex;gap:8px;align-items:center;background:#fff3a0;border:1px solid #f0d24a;border-radius:8px;padding:9px 12px;margin:0 0 10px;font-size:13px;font-weight:700;color:#5c4700}
+.qs-guide.warn{background:#ffd9d4;border-color:#e4572e;color:#a3260c}
 .qs-hello{text-align:center;font-weight:800;margin:18px 0}
 .qs-table{width:100%;border-collapse:collapse;font-size:13px}
 .qs-table th,.qs-table td{border:1px solid #cfd5e2;padding:8px;text-align:center}
@@ -42,6 +47,8 @@
 .qs-total{background:#fdeceb;border:1px solid #cfd5e2;border-top:0;padding:10px 14px;text-align:right;line-height:1.8}
 .qs-total b{font-size:16px}
 .qs-total .big{color:#e4572e;font-size:18px}
+.qs-ship{margin:12px 0 0;padding:11px 14px;border:2px solid #e4572e;border-radius:8px;background:#fff4ef;color:#a3260c;font-size:16px;font-weight:800;text-align:center}
+.qs-ship span{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#7a4a3d}
 .qs-note{margin:14px 0 0;padding:0;list-style:none;font-size:12px;color:#5d667a;line-height:1.7}
 .qs-note li::before{content:"· "}
 @media (max-width:640px){.qs{padding:8px}.qs-paper{padding:20px 14px}.qs-paper h2{font-size:24px}.qs-parties{grid-template-columns:1fr}.qs-parties>div+div{border-left:0;border-top:1px solid #cfd5e2}.qs-table{font-size:12px}.qs-table th,.qs-table td{padding:6px 4px}.qs-hide{display:none}}
@@ -52,6 +59,8 @@
   .qs-bar{display:none!important}
   .qs-paper{max-width:none;box-shadow:none;border-radius:0;padding:0}
   .qs-row input::placeholder{color:transparent}
+  .qs-row input,.qs-row input.qs-miss{background:#fff!important;box-shadow:none!important}
+  .qs-guide,.qs-row b i{display:none!important}
   .qs-hide{display:table-cell!important}
   .qs-parties,.qs-table tr{break-inside:avoid}
 }`;
@@ -74,15 +83,16 @@
 
   function sheetHtml(buyer) {
     const t = calc();
-    const f = (name, label, ph) => `<div class="qs-row"><b>${label}</b><input data-b="${name}" value="${esc((buyer || {})[name] || "")}" placeholder="${ph || ""}" autocomplete="off"></div>`;
+    const f = (name, label, ph, req) => `<div class="qs-row"><b>${label}${req ? "<i>*</i>" : ""}</b><input data-b="${name}" value="${esc((buyer || {})[name] || "")}" placeholder="${ph || ""}" autocomplete="off"></div>`;
     const body = t.rows.map((r, i) => `<tr><td>${i + 1}</td><td class="l"><b>${esc(r.p.brand)} ${esc(r.p.model)}</b><span class="sub">${esc(r.p.title)}${r.p.overseas ? " · 해외배송" : ""}</span></td><td>${esc(r.label)}${r.box ? `<span class="sub">1박스 ${r.box}개</span>` : ""}</td><td class="r">${r.price ? won(r.price) : "문의"}</td><td>${r.qty}</td><td class="r">${r.price ? won(r.price * r.qty) : "문의"}</td></tr>`).join("");
     return `
     <div class="qs-bar"><button class="btn primary" type="button" data-qs="print">인쇄 / PDF 저장</button><button class="btn light" type="button" data-qs="mail">이 견적으로 요청 보내기(메일)</button>${C.kakao ? `<button class="btn kakao" type="button" data-qs="kakao">카카오톡으로 요청</button>` : ""}<span class="grow"></span><button class="btn light" type="button" data-qs="close">닫기</button></div>
     <div class="qs-paper">
       <h2>견 적 서</h2><p>(Estimate Sheet)</p>
       <div class="qs-date">견적제출일 : ${dateText()}</div>
+      <div class="qs-guide" id="qsGuide">✏️ <span>노란색 칸에 구매자 정보를 입력해 주세요. <u>상호·담당자·전화번호(*)</u>는 꼭 필요하고, 나머지는 선택입니다.</span></div>
       <div class="qs-parties">
-        <div><h3>구매자정보</h3>${f("company", "상 호", "회사명")}${f("person", "담당자", "담당자명")}${f("phone", "전화번호", "연락처")}${f("bizno", "사업자번호", "선택")}${f("email", "이메일", "선택")}${f("address", "납품지", "선택")}</div>
+        <div><h3>구매자정보 (입력)</h3>${f("company", "상 호", "여기에 회사명 입력", 1)}${f("person", "담당자", "여기에 담당자명 입력", 1)}${f("phone", "전화번호", "여기에 연락처 입력", 1)}${f("bizno", "사업자번호", "선택 입력")}${f("email", "이메일", "선택 입력")}${f("address", "납품지", "선택 입력")}</div>
         <div><h3>판매자정보</h3>
           <div class="qs-row"><b>상 호</b><span>${esc(C.name)}</span></div>
           <div class="qs-row"><b>대표자</b><span>${esc(C.ceo)}</span></div>
@@ -95,10 +105,11 @@
       <p class="qs-hello">귀하(귀사)께서 선택하신 내용의 견적을 아래와 같이 제출합니다. 감사합니다.</p>
       <table class="qs-table"><thead><tr><th>순번</th><th>상품명</th><th>규격/포장단위</th><th>단가</th><th>수량</th><th>합계</th></tr></thead><tbody>${body}</tbody></table>
       <div class="qs-total">공급가액 ${won(t.supply)} + 부가세(10%) ${won(t.vat)}<br>합계 (VAT 포함) <b class="big">${won(t.total)}</b>${t.ask ? `<br><span style="font-size:12px;color:#5d667a">가격 문의 ${t.ask}건은 위 금액에 포함되지 않았습니다.</span>` : ""}</div>
+      <div class="qs-ship">📦 낱개 구매 시 배송비 별도 <span>(${esc(S.shippingNote || "10개 미만 주문은 배송비 별도")})</span></div>
       <ul class="qs-note">
         <li>단가는 부가세 별도이며, ${esc(S.priceDate || "")} 기준 표시가입니다. 환율·제조사 사정에 따라 변동될 수 있습니다.</li>
         <li>본 견적서는 홈페이지 표시가로 자동 작성한 참고용입니다. 재고·납기·확정 단가가 담긴 정식 견적서는 요청을 보내 주시면 발송해 드립니다.</li>
-        <li>${esc(S.shippingNote || "")}. 견적 유효기간: 견적제출일로부터 15일.</li>
+        <li>견적 유효기간: 견적제출일로부터 15일.</li>
         <li>문의: ${esc(C.phone)} · ${esc(C.email)}</li>
       </ul>
     </div>`;
@@ -118,7 +129,12 @@
 
   function need(b) {
     const miss = ["company", "person", "phone"].filter((n) => !b[n]);
-    el.querySelectorAll("[data-b]").forEach((i) => i.style.background = miss.includes(i.dataset.b) ? "#ffe9e6" : "");
+    el.querySelectorAll("[data-b]").forEach((i) => i.classList.toggle("qs-miss", miss.includes(i.dataset.b)));
+    const gd = el.querySelector("#qsGuide");
+    if (gd) {
+      gd.classList.toggle("warn", !!miss.length);
+      gd.querySelector("span").textContent = miss.length ? "빨간 칸을 입력해 주세요. 상호·담당자·전화번호는 꼭 필요합니다." : "입력이 확인되었습니다.";
+    }
     if (miss.length) { const first = el.querySelector(`[data-b="${miss[0]}"]`); first.focus(); first.scrollIntoView({ block: "center" }); }
     return !miss.length;
   }
@@ -171,6 +187,7 @@
       el.hidden = true;
       document.body.appendChild(el);
       el.addEventListener("click", (e) => { const b = e.target.closest("[data-qs]"); if (b) act(b.dataset.qs); else if (e.target === el) close(); });
+      el.addEventListener("input", (e) => { if (e.target.classList && e.target.classList.contains("qs-miss") && e.target.value.trim()) e.target.classList.remove("qs-miss"); });
       // 견적서가 열려 있을 때 Esc·Tab 은 뒤쪽 창(제품 상세·견적함)이 가로채지 않게 한다
       document.addEventListener("keydown", (e) => {
         if (el.hidden) return;
