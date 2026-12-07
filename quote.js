@@ -37,6 +37,11 @@
 .qs-row b i{font-style:normal;color:#e4572e;margin-left:2px}
 .qs-guide{display:flex;gap:8px;align-items:center;background:#fff3a0;border:1px solid #f0d24a;border-radius:8px;padding:9px 12px;margin:0 0 10px;font-size:13px;font-weight:700;color:#5c4700}
 .qs-guide.warn{background:#ffd9d4;border-color:#e4572e;color:#a3260c}
+.qs-parties>div.qs-buyer{display:flex;flex-direction:column;border:3px solid #f0a800}
+.qs-buyer h3{background:#ffcf24!important;color:#3d2e00}
+.qs-buyer .qs-row b{background:#fff1b8}
+.qs-buyer .qs-row:last-child{flex:1}
+.qs-parties>div+div h3{background:#e9ecf3}
 .qs-hello{text-align:center;font-weight:800;margin:18px 0}
 .qs-table{width:100%;border-collapse:collapse;font-size:13px}
 .qs-table th,.qs-table td{border:1px solid #cfd5e2;padding:8px;text-align:center}
@@ -59,7 +64,10 @@
   .qs-paper{max-width:none;box-shadow:none;border-radius:0;padding:0}
   .qs-row input::placeholder{color:transparent}
   .qs-row input,.qs-row input.qs-miss{background:#fff!important;box-shadow:none!important}
-  .qs-guide,.qs-row b i{display:none!important}
+  .qs-guide,.qs-row b i,.qs-input-tag{display:none!important}
+  .qs-parties>div.qs-buyer{border:0}
+  .qs-buyer h3{background:#fdeceb!important}
+  .qs-buyer .qs-row b,.qs-parties>div+div h3{background:#f6f7f9}
   .qs-hide{display:table-cell!important}
   .qs-parties,.qs-table tr{break-inside:avoid}
 }`;
@@ -91,7 +99,7 @@
       <div class="qs-date">견적제출일 : ${dateText()}</div>
       <div class="qs-guide" id="qsGuide">✏️ <span>노란색 칸에 구매자 정보를 입력해 주세요. <u>상호·담당자·전화번호(*)</u>는 꼭 필요하고, 나머지는 선택입니다.</span></div>
       <div class="qs-parties">
-        <div><h3>구매자정보 (입력)</h3>${f("company", "상 호", "여기에 회사명 입력", 1)}${f("person", "담당자", "여기에 담당자명 입력", 1)}${f("phone", "전화번호", "여기에 연락처 입력", 1)}${f("bizno", "사업자번호", "선택 입력")}${f("email", "이메일", "선택 입력")}${f("address", "납품지", "선택 입력")}</div>
+        <div class="qs-buyer"><h3>구매자정보<span class="qs-input-tag"> ✏️ 여기를 입력해 주세요</span></h3>${f("company", "상 호", "여기에 회사명 입력", 1)}${f("person", "담당자", "여기에 담당자명 입력", 1)}${f("phone", "전화번호", "여기에 연락처 입력", 1)}${f("bizno", "사업자번호", "선택 입력")}${f("email", "이메일", "선택 입력")}${f("address", "납품지", "선택 입력")}</div>
         <div><h3>판매자정보</h3>
           <div class="qs-row"><b>상 호</b><span>${esc(C.name)}</span></div>
           <div class="qs-row"><b>대표자</b><span>${esc(C.ceo)}</span></div>
