@@ -97,9 +97,9 @@
     <div class="qs-paper">
       <h2>견 적 서</h2><p>(Estimate Sheet)</p>
       <div class="qs-date">견적제출일 : ${dateText()}</div>
-      <div class="qs-guide" id="qsGuide">✏️ <span>노란색 칸에 구매자 정보를 입력해 주세요. <u>상호·담당자·전화번호(*)</u>는 꼭 필요하고, 나머지는 선택입니다.</span></div>
+      <div class="qs-guide" id="qsGuide">✏️ <span>노란색 칸에 구매자 정보를 입력해 주세요. <u>6개 항목(*) 모두 필수</u>입니다.</span></div>
       <div class="qs-parties">
-        <div class="qs-buyer"><h3>구매자정보<span class="qs-input-tag"> ✏️ 여기를 입력해 주세요</span></h3>${f("company", "상 호", "여기에 회사명 입력", 1)}${f("person", "담당자", "여기에 담당자명 입력", 1)}${f("phone", "전화번호", "여기에 연락처 입력", 1)}${f("bizno", "사업자번호", "선택 입력")}${f("email", "이메일", "선택 입력")}${f("address", "납품지", "선택 입력")}</div>
+        <div class="qs-buyer"><h3>구매자정보<span class="qs-input-tag"> ✏️ 여기를 입력해 주세요</span></h3>${f("company", "상 호", "여기에 회사명 입력", 1)}${f("person", "담당자", "여기에 담당자명 입력", 1)}${f("phone", "전화번호", "여기에 연락처 입력", 1)}${f("bizno", "사업자번호", "여기에 사업자등록번호 입력", 1)}${f("email", "이메일", "여기에 이메일 입력", 1)}${f("address", "납품지", "여기에 납품 주소 입력", 1)}</div>
         <div><h3>판매자정보</h3>
           <div class="qs-row"><b>상 호</b><span>${esc(C.name)}</span></div>
           <div class="qs-row"><b>대표자</b><span>${esc(C.ceo)}</span></div>
@@ -135,12 +135,18 @@
   }
 
   function need(b) {
-    const miss = ["company", "person", "phone"].filter((n) => !b[n]);
+    const empty = ["company", "person", "phone", "bizno", "email", "address"].filter((n) => !b[n]);
+    const badBiz = !!b.bizno && b.bizno.replace(/\D/g, "").length !== 10;
+    const badMail = !!b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email);
+    const miss = [...empty, ...(badBiz ? ["bizno"] : []), ...(badMail ? ["email"] : [])];
+    const why = empty.length ? "빨간 칸을 입력해 주세요. 6개 항목 모두 필수입니다."
+      : badBiz ? "사업자등록번호는 숫자 10자리입니다(예: 123-45-67890)."
+      : badMail ? "이메일 주소를 확인해 주세요(예: name@company.com)." : "";
     el.querySelectorAll("[data-b]").forEach((i) => i.classList.toggle("qs-miss", miss.includes(i.dataset.b)));
     const gd = el.querySelector("#qsGuide");
     if (gd) {
       gd.classList.toggle("warn", !!miss.length);
-      gd.querySelector("span").textContent = miss.length ? "빨간 칸을 입력해 주세요. 상호·담당자·전화번호는 꼭 필요합니다." : "입력이 확인되었습니다.";
+      gd.querySelector("span").textContent = why || "입력이 확인되었습니다.";
     }
     if (miss.length) { const first = el.querySelector(`[data-b="${miss[0]}"]`); first.focus(); first.scrollIntoView({ block: "center" }); }
     return !miss.length;
@@ -150,7 +156,7 @@
     if (kind === "close") return close();
     if (kind === "print") { window.print(); return; }
     const b = buyerNow();
-    if (!need(b)) return note("요청을 보내려면 상호·담당자·전화번호를 입력해 주세요(빨간 칸).");
+    if (!need(b)) return note("요청을 보내려면 빨간 칸을 바르게 입력해 주세요.");
     const text = requestText(b);
     if (kind === "mail") {
       const subject = "견적 요청 - " + b.company;

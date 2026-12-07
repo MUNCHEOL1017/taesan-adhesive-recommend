@@ -184,8 +184,9 @@
       `회사명: ${f.company.value.trim()}`,
       `담당자: ${f.person.value.trim()}`,
       `연락처: ${f.phone.value.trim()}`,
-      f.bizno.value.trim() ? `사업자등록번호: ${f.bizno.value.trim()}` : "",
+      `사업자등록번호: ${f.bizno.value.trim()}`,
       `이메일: ${f.email.value.trim()}`,
+      `납품지: ${f.address.value.trim()}`,
       "",
       "[요청 제품]",
       lines.length ? lines.join("\n") : "(제품 상담 요청)",
@@ -197,18 +198,21 @@
   }
 
   function validate(f) {
-    let ok = true;
-    ["company", "person", "phone"].forEach((n) => {
+    let empty = false;
+    ["company", "person", "phone", "bizno", "email", "address"].forEach((n) => {
       const bad = !f[n].value.trim();
       f[n].classList.toggle("invalid", bad);
-      if (bad) ok = false;
+      if (bad) empty = true;
     });
-    const biz = f.bizno.value.replace(/\D/g, "");
-    const badBiz = f.bizno.value.trim() !== "" && biz.length !== 10;
-    f.bizno.classList.toggle("invalid", badBiz);
-    if (badBiz) ok = false;
-    $("formMsg").textContent = ok ? "" : badBiz ? "사업자등록번호는 숫자 10자리입니다(예: 123-45-67890). 모르시면 비워 두셔도 됩니다." : "회사명·담당자·연락처를 입력해 주세요.";
-    return ok;
+    const biz = f.bizno.value.trim(), mailAddr = f.email.value.trim();
+    const badBiz = biz !== "" && biz.replace(/\D/g, "").length !== 10;
+    const badMail = mailAddr !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailAddr);
+    if (badBiz) f.bizno.classList.add("invalid");
+    if (badMail) f.email.classList.add("invalid");
+    $("formMsg").textContent = empty ? "회사명·담당자·연락처·사업자등록번호·이메일·납품지를 모두 입력해 주세요."
+      : badBiz ? "사업자등록번호는 숫자 10자리입니다(예: 123-45-67890)."
+      : badMail ? "이메일 주소를 확인해 주세요(예: name@company.com)." : "";
+    return !empty && !badBiz && !badMail;
   }
 
   // ---------- 창 열고 닫기 ----------
@@ -281,7 +285,7 @@
     let long = false;
     if (url.length > 1900) {          // 메일 프로그램은 너무 긴 주소를 잘라 버리므로 본문은 붙여넣기로 안내한다
       long = true;
-      url = mail(subject, "견적함 내용이 길어 복사해 두었습니다. 이 칸에 붙여넣기(Ctrl+V) 해 주세요." + "\n회사명: " + f.company.value.trim() + "\n담당자: " + f.person.value.trim() + "\n연락처: " + f.phone.value.trim() + (f.bizno.value.trim() ? "\n사업자등록번호: " + f.bizno.value.trim() : "") + "\n");
+      url = mail(subject, "견적함 내용이 길어 복사해 두었습니다. 이 칸에 붙여넣기(Ctrl+V) 해 주세요." + "\n회사명: " + f.company.value.trim() + "\n담당자: " + f.person.value.trim() + "\n연락처: " + f.phone.value.trim() + "\n사업자등록번호: " + f.bizno.value.trim() + "\n이메일: " + f.email.value.trim() + "\n납품지: " + f.address.value.trim() + "\n");
     }
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { /* 복사 못 해도 메일은 연다 */ }
@@ -305,7 +309,7 @@
   function buyerFromForm() {
     const f = $("orderForm");
     const v = (n) => (f[n] ? f[n].value.trim() : "");
-    return { company: v("company"), person: v("person"), phone: v("phone"), bizno: v("bizno"), email: v("email") };
+    return { company: v("company"), person: v("person"), phone: v("phone"), bizno: v("bizno"), email: v("email"), address: v("address") };
   }
   $("quoteBtn").addEventListener("click", () => {
     if (!cart.length) { toast("견적함에 제품을 먼저 담아 주세요"); return; }

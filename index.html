@@ -21,8 +21,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"주식회사 태산솔루션","url":"https://taesansolution.co.kr/","image":"https://taesansolution.co.kr/og.png","telephone":"+82-10-9485-9738","email":"taesanrec333@naver.com","address":{"@type":"PostalAddress","streetAddress":"도안북로 88(도안동) 목원대학교 창업진흥센터 O1관 312호","addressLocality":"서구","addressRegion":"대전광역시","addressCountry":"KR"},"description":"LOCTITE·TECHNOMELT 헨켈 산업용 접착제 공급"}</script>
-  <link rel="stylesheet" href="style.css?v=20261207b">
-  <link rel="stylesheet" href="themes.css?v=20261207b">
+  <link rel="stylesheet" href="style.css?v=20261207c">
+  <link rel="stylesheet" href="themes.css?v=20261207c">
 </head>
 <body>
   <header class="top">
@@ -173,9 +173,10 @@
       <input name="company" placeholder="회사명 *" required>
       <input name="person" placeholder="담당자 *" required>
       <input name="phone" placeholder="연락처 *" required inputmode="tel">
-      <input name="bizno" placeholder="사업자등록번호 (세금계산서용, 선택)" inputmode="numeric" autocomplete="off">
-      <input name="email" type="email" placeholder="이메일">
-      <textarea name="memo" rows="3" placeholder="요청사항 (납품 주소, 희망 납기 등)"></textarea>
+      <input name="bizno" placeholder="사업자등록번호 * (세금계산서용)" required inputmode="numeric" autocomplete="off">
+      <input name="email" type="email" placeholder="이메일 *" required>
+      <input name="address" placeholder="납품지(주소) *" required autocomplete="street-address">
+      <textarea name="memo" rows="3" placeholder="요청사항 (희망 납기 등, 선택)"></textarea>
       <p class="msg" id="formMsg"></p>
       <button class="btn primary" type="submit">메일로 견적 요청</button>
       <button class="btn kakao" type="button" id="kakaoBtn" hidden>카카오톡으로 견적 요청</button>
@@ -186,13 +187,13 @@
 
   <div class="toast" id="toast" hidden></div>
 
-  <script src="products.js?v=20261207b"></script>
-  <script src="details.js?v=20261207b"></script>
-  <script src="box.js?v=20261207b"></script>
-  <script src="features.js?v=20261207b"></script>
-  <script src="quote.js?v=20261207b"></script>
-  <script src="script.js?v=20261207b"></script>
-  <script src="design.js?v=20261207b"></script>
-  <script src="chatbot.js?v=20261207b"></script>
+  <script src="products.js?v=20261207c"></script>
+  <script src="details.js?v=20261207c"></script>
+  <script src="box.js?v=20261207c"></script>
+  <script src="features.js?v=20261207c"></script>
+  <script src="quote.js?v=20261207c"></script>
+  <script src="script.js?v=20261207c"></script>
+  <script src="design.js?v=20261207c"></script>
+  <script src="chatbot.js?v=20261207c"></script>
 </body>
 </html>
