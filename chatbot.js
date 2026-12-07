@@ -17,6 +17,13 @@
   });
   const findProducts = (q) => patterns.filter(([, re]) => re.test(q)).map(([id]) => byId[id]);
 
+  // ---------- 기술자료(TDS·SDS) 바로가기 ----------
+  const A = (href, label, ext) => `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
+  const sdsUrl = "https://mysds.henkel.com/index.html#/appSelection";
+  const tdsUrl = (p) => "https://tdx.henkel.com/com/en.html?searchTerm=" + encodeURIComponent(`${p.brand.split(" ")[0]} ${p.model}`);
+  const reqMail = (p) => `mailto:${C.email}?subject=${encodeURIComponent("[태산솔루션] 기술자료 요청 - " + (p ? p.model : ""))}&body=${encodeURIComponent(["요청 자료(TDS / SDS / RoHS / 성적서):", "제품: " + (p ? `${p.brand} ${p.model}` : ""), "회사명:", "담당자:", "받으실 이메일:", ""].join("\n"))}`;
+  const docRow = (p) => p.cat === "tool" ? "" : `<div class="tsb-docs">${A(tdsUrl(p), "TDS 바로 열기", 1)}${A(sdsUrl, "SDS(MSDS) 찾기", 1)}${A(reqMail(p), "RoHS·성적서 요청")}</div>`;
+
   // ---------- 답변 조각 ----------
   const openBtn = (p) => `<button type="button" class="tsb-link" data-open="${p.id}">${esc(p.model)} 상세 보기</button>`;
   function productCard(p) {
@@ -27,7 +34,7 @@
     }).join("");
     return `<div class="tsb-card"><b>${esc(p.brand)} ${esc(p.model)}</b><span>${esc(p.title)}</span>${p.overseas ? "<span><b>해외배송 상품</b></span>" : ""}
       <span>${[...f.cert, ...f.key].map(esc).join(" · ")}</span><ul>${sizes}</ul>
-      <span class="tsb-small">VAT 별도. 재고·납기는 확인 후 안내드립니다.</span>${openBtn(p)}</div>`;
+      <span class="tsb-small">VAT 별도. 재고·납기는 확인 후 안내드립니다.</span>${openBtn(p)}${docRow(p)}</div>`;
   }
   const list = (ids, certs) => `<div class="tsb-list">${ids.filter((id) => byId[id]).map((id) => {
     const p = byId[id];
@@ -62,18 +69,19 @@
   const trial = '<span class="tsb-small">소재·조건에 따라 결과가 달라지니 시험 접착 후 적용해 주세요.</span>';
   const docs = '<a href="https://tdx.henkel.com/com/en.html" target="_blank" rel="noopener">TDS 찾기(헨켈)</a> · <a href="https://mysds.henkel.com/index.html#/appSelection" target="_blank" rel="noopener">SDS(MSDS) 찾기</a>';
 
+  const DOC_RE = /tds|msds|sds|rohs|reach|자료|성적서|데이터\s*시트|datasheet|물질안전|인증서|스펙|규격서/i;
   function answer(q) {
     const out = [];
     const found = findProducts(q).slice(0, 3);
     if (found.length) {
+      if (DOC_RE.test(q)) { out.push(`${found.map((p) => `<b>${esc(p.brand)} ${esc(p.model)}</b>`).join(", ")} 기술자료입니다. 버튼을 누르면 헨켈 공식 자료가 열립니다.` + found.map(docRow).join("") + `<span class="tsb-small">RoHS·시험성적서처럼 공개되지 않은 자료는 '요청' 버튼으로 메일을 보내 주시면 보내드립니다.</span>`); return out; }
       out.push(found.map(productCard).join(""));
-      if (/tds|msds|sds|rohs|자료|성적서/i.test(q)) out.push(`기술자료: ${docs}`);
       if (/납기|재고|배송|언제|할인|수량|대량|견적|적합|가능|써도|사용해도/.test(q)) out.push("이 부분은 담당자가 확인해 드려야 정확합니다." + contact(q));
       return out;
     }
     if (/건\b|디스펜서|노즐|토출/.test(q)) return ["도포용 부자재입니다." + list(["gun", "nozzle"])];
     if (/반품|환불|교환|결제|입금|계산서|외상|샘플/.test(q)) return ["거래 조건은 담당자가 안내해 드립니다." + contact(q)];
-    if (/tds|msds|sds|rohs|자료|성적서/i.test(q)) return [`기술자료는 아래에서 품번으로 찾으실 수 있습니다.<br>${docs}<br>필요한 품번을 알려주시면 보내드리겠습니다.` + contact(q)];
+    if (DOC_RE.test(q)) return [`기술자료(TDS·SDS)는 <b>품번</b>을 알려주시면 바로 열리는 버튼을 드립니다. 아래에서 고르시거나 품번(예: <b>401 TDS</b>)을 입력해 주세요.` + list(["401", "403", "406", "480", "495", "242", "243", "263", "272", "3311", "3321", "e60hp"].filter((id) => byId[id]), false).replace(/data-open="([^"]+)"/g, 'data-ask="$1"') + `<span class="tsb-small">전체 검색: ${docs}</span>` + contact(q)];
     const certs = [[/의료|iso|10993|생체/i, /ISO-10993/, "ISO-10993 생체적합성 시험 제품입니다. 의료기기 적용 가능 여부는 반드시 TDS 확인과 상담이 필요합니다."],
       [/음용수|식수|wras/i, /NSF\/ANSI 61|WRAS/, "음용수 관련 인증 표시가 있는 제품입니다. 적용 범위는 인증서로 확인해야 합니다."],
       [/식품|nsf/i, /NSF/, "NSF 표시가 있는 제품입니다. 표시 종류마다 쓸 수 있는 범위가 달라 인증서 확인이 필요합니다."],
@@ -126,6 +134,9 @@
 .tsb-small{display:block;font-size:11px;color:#6a7285;margin-top:4px}
 .tsb-link{display:block;text-align:left;background:#eef2ff;border:0;border-radius:8px;color:#1d3fa8;font:600 12px inherit;font-family:inherit;padding:7px 10px;margin-top:5px;cursor:pointer}
 .tsb-list{margin-top:4px}
+.tsb-docs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tsb-docs a{border:1px solid #1f5eff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:#1f5eff;text-decoration:none;background:#fff}
+.tsb-docs a:first-child{background:#1f5eff;color:#fff}
 .tsb-contact{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .tsb-contact a{border:1px solid #cfd5e2;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:#131a2a;text-decoration:none;background:#fff}
 .tsb-contact a.kakao{background:#fee500;border-color:#fee500}
@@ -136,7 +147,7 @@
 .tsb form button{border:0;border-radius:999px;background:#1f5eff;color:#fff;font-weight:700;padding:0 15px;cursor:pointer}`;
   document.head.appendChild(css);
 
-  const quick = [["제품 추천", "추천"], ["나사 풀림", "나사 풀림 방지"], ["배관 밀봉", "배관 밀봉"], ["의료 인증", "의료 인증"], ["견적 방법", "견적 방법"], ["상담 연결", "상담 연결"]];
+  const quick = [["제품 추천", "추천"], ["나사 풀림", "나사 풀림 방지"], ["배관 밀봉", "배관 밀봉"], ["의료 인증", "의료 인증"], ["기술자료 TDS·SDS", "기술자료"], ["견적 방법", "견적 방법"], ["상담 연결", "상담 연결"]];
   document.body.insertAdjacentHTML("beforeend", `
     <button type="button" class="tsb-open" aria-label="상담 챗봇 열기"><span class="tsb-bubble">궁금한 점, 바로 답해 드려요!</span><span class="tsb-face">${robot}<span class="tsb-tag">챗봇 상담</span></span></button>
     <section class="tsb" hidden aria-label="상담 챗봇">
@@ -171,6 +182,7 @@
   };
   launcher.addEventListener("click", () => toggle(true));
   panel.querySelector("header button").addEventListener("click", () => toggle(false));
+  log.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b && byId[b.dataset.ask]) ask(byId[b.dataset.ask].model + " TDS"); });
   panel.querySelector(".tsb-quick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) ask(b.dataset.q); });
   panel.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); input.value = ""; });
   if (window.matchMedia && matchMedia("(max-width:600px)").matches) setTimeout(() => launcher.querySelector(".tsb-bubble").classList.add("off"), 6000);

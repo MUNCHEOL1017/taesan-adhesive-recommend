@@ -111,6 +111,7 @@
         <div id="mPrice">${priceHtml(size)}</div>
         <div class="qty"><button type="button" data-step="-1" aria-label="줄이기">−</button><input id="mQty" type="number" min="1" value="1" aria-label="수량"><button type="button" data-step="1" aria-label="늘리기">+</button></div>
         <button class="btn primary" type="button" id="mAdd">견적함에 담기</button>
+        <button class="btn ghost quick-quote" type="button" id="mQuote">이 제품 견적서 바로 보기</button>
         ${hasDocs ? `<div class="docs"><a href="https://tdx.henkel.com/com/en.html?searchTerm=${q}" target="_blank" rel="noopener">TDS 찾기</a><a href="https://mysds.henkel.com/index.html#/appSelection" target="_blank" rel="noopener">SDS(MSDS) 찾기</a></div>` : ""}
       </div>
       ${detailHtml(p)}`;
@@ -126,6 +127,9 @@
       }
       const step = e.target.closest("[data-step]");
       if (step) $("mQty").value = Math.max(1, (parseInt($("mQty").value, 10) || 1) + +step.dataset.step);
+      if (e.target.id === "mQuote" && window.TSQuote) {
+        window.TSQuote.open([{ id: p.id, size: size.label, qty: Math.max(1, parseInt($("mQty").value, 10) || 1) }], buyerFromForm());
+      }
       if (e.target.id === "mAdd") {
         addToCart(p.id, size.label, Math.max(1, parseInt($("mQty").value, 10) || 1));
         close();
@@ -296,6 +300,16 @@
       const alt = document.querySelector(".alt-contact");
       if (alt) alt.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }, 2200);
+  });
+  // 견적함에서 이미 적어 둔 회사 정보를 견적서에 미리 채운다
+  function buyerFromForm() {
+    const f = $("orderForm");
+    const v = (n) => (f[n] ? f[n].value.trim() : "");
+    return { company: v("company"), person: v("person"), phone: v("phone"), bizno: v("bizno"), email: v("email") };
+  }
+  $("quoteBtn").addEventListener("click", () => {
+    if (!cart.length) { toast("견적함에 제품을 먼저 담아 주세요"); return; }
+    if (window.TSQuote) window.TSQuote.open(cart, buyerFromForm());
   });
   $("copyBtn").addEventListener("click", async () => {
     const f = $("orderForm");

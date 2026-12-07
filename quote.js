@@ -1,0 +1,202 @@
+/* 견적서 바로 출력: 견적함(또는 제품 하나)의 내용을 견적서 양식으로 보여 주고, 인쇄·PDF 저장·요청 보내기를 지원합니다.
+   서버로 보내는 것이 없고 입력한 내용은 저장하지 않습니다. window.TSQuote.open(lines, buyer) 로 엽니다.
+   lines: [{ id, size, qty }], buyer: { company, person, phone, bizno, email, address } (모두 선택) */
+(() => {
+  "use strict";
+  const S = window.SHOP, C = S.company, B = window.BOX || {};
+  const byId = Object.fromEntries(S.products.map((p) => [p.id, p]));
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const won = (n) => n.toLocaleString("ko-KR") + "원";
+  const pad = (n) => String(n).padStart(2, "0");
+  const dateText = () => { const d = new Date(); return `${d.getFullYear()}. ${pad(d.getMonth() + 1)}. ${pad(d.getDate())}`; };
+
+  const css = document.createElement("style");
+  css.textContent = `
+.qs{position:fixed;inset:0;z-index:80;background:rgba(10,15,28,.62);overflow:auto;padding:16px}
+.qs[hidden]{display:none}
+.qs:focus{outline:none}
+.qs-bar{max-width:860px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qs-bar .btn{height:42px;padding:0 16px;font-size:14px}
+.qs-bar .grow{flex:1}
+.qs-bar .btn.light{background:#fff;color:#131a2a;border-color:#fff}
+.qs-paper{max-width:860px;margin:0 auto;background:#fff;color:#131a2a;border-radius:10px;padding:34px 38px 30px;box-shadow:0 18px 48px rgba(10,15,28,.35);font-size:14px;line-height:1.5}
+.qs-paper h2{text-align:center;font-size:30px;letter-spacing:.5em;margin:0}
+.qs-paper h2+p{text-align:center;color:#5d667a;margin:2px 0 14px}
+.qs-date{font-size:13px;margin-bottom:10px}
+.qs-parties{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #cfd5e2}
+.qs-parties>div+div{border-left:1px solid #cfd5e2}
+.qs-parties h3{margin:0;padding:8px;text-align:center;font-size:14px;background:#fdeceb;border-bottom:1px solid #cfd5e2}
+.qs-row{display:grid;grid-template-columns:92px 1fr;border-bottom:1px solid #cfd5e2}
+.qs-row:last-child{border-bottom:0}
+.qs-row b{background:#f6f7f9;padding:8px;font-size:13px;text-align:center;border-right:1px solid #cfd5e2;display:flex;align-items:center;justify-content:center}
+.qs-row span,.qs-row input{padding:8px 10px;font-size:13px;min-width:0}
+.qs-row input{border:0;width:100%;font-family:inherit;background:#fff;outline:0}
+.qs-row input:focus{background:#fffbe6}
+.qs-hello{text-align:center;font-weight:800;margin:18px 0}
+.qs-table{width:100%;border-collapse:collapse;font-size:13px}
+.qs-table th,.qs-table td{border:1px solid #cfd5e2;padding:8px;text-align:center}
+.qs-table thead th{background:#f6f7f9}
+.qs-table td.l{text-align:left}
+.qs-table td.r{text-align:right;white-space:nowrap}
+.qs-table .sub{display:block;font-size:11px;color:#8a92a5}
+.qs-total{background:#fdeceb;border:1px solid #cfd5e2;border-top:0;padding:10px 14px;text-align:right;line-height:1.8}
+.qs-total b{font-size:16px}
+.qs-total .big{color:#e4572e;font-size:18px}
+.qs-note{margin:14px 0 0;padding:0;list-style:none;font-size:12px;color:#5d667a;line-height:1.7}
+.qs-note li::before{content:"· "}
+@media (max-width:640px){.qs{padding:8px}.qs-paper{padding:20px 14px}.qs-paper h2{font-size:24px}.qs-parties{grid-template-columns:1fr}.qs-parties>div+div{border-left:0;border-top:1px solid #cfd5e2}.qs-table{font-size:12px}.qs-table th,.qs-table td{padding:6px 4px}.qs-hide{display:none}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body>*:not(.qs){display:none!important}
+  .qs{position:static;background:#fff;padding:0;overflow:visible}
+  .qs-bar{display:none!important}
+  .qs-paper{max-width:none;box-shadow:none;border-radius:0;padding:0}
+  .qs-row input::placeholder{color:transparent}
+  .qs-hide{display:table-cell!important}
+  .qs-parties,.qs-table tr{break-inside:avoid}
+}`;
+  document.head.appendChild(css);
+
+  let el = null, lines = [], lastFocus = null, savedOverflow = "";
+
+  function calc() {
+    let supply = 0, ask = 0;
+    const rows = lines.filter((l) => byId[l.id]).map((l) => {
+      const p = byId[l.id], s = p.sizes.find((x) => x.label === l.size) || p.sizes[0];
+      const qty = Math.max(1, parseInt(l.qty, 10) || 1), price = s.price || 0;
+      if (price) supply += price * qty; else ask += 1;
+      const box = (B[p.id] || {})[s.label];
+      return { p, label: s.label, qty, price, box };
+    });
+    const vat = Math.floor(supply * 0.1);
+    return { rows, supply, vat, total: supply + vat, ask };
+  }
+
+  function sheetHtml(buyer) {
+    const t = calc();
+    const f = (name, label, ph) => `<div class="qs-row"><b>${label}</b><input data-b="${name}" value="${esc((buyer || {})[name] || "")}" placeholder="${ph || ""}" autocomplete="off"></div>`;
+    const body = t.rows.map((r, i) => `<tr><td>${i + 1}</td><td class="l"><b>${esc(r.p.brand)} ${esc(r.p.model)}</b><span class="sub">${esc(r.p.title)}${r.p.overseas ? " · 해외배송" : ""}</span></td><td>${esc(r.label)}${r.box ? `<span class="sub">1박스 ${r.box}개</span>` : ""}</td><td class="r">${r.price ? won(r.price) : "문의"}</td><td>${r.qty}</td><td class="r">${r.price ? won(r.price * r.qty) : "문의"}</td></tr>`).join("");
+    return `
+    <div class="qs-bar"><button class="btn primary" type="button" data-qs="print">인쇄 / PDF 저장</button><button class="btn light" type="button" data-qs="mail">이 견적으로 요청 보내기(메일)</button>${C.kakao ? `<button class="btn kakao" type="button" data-qs="kakao">카카오톡으로 요청</button>` : ""}<span class="grow"></span><button class="btn light" type="button" data-qs="close">닫기</button></div>
+    <div class="qs-paper">
+      <h2>견 적 서</h2><p>(Estimate Sheet)</p>
+      <div class="qs-date">견적제출일 : ${dateText()}</div>
+      <div class="qs-parties">
+        <div><h3>구매자정보</h3>${f("company", "상 호", "회사명")}${f("person", "담당자", "담당자명")}${f("phone", "전화번호", "연락처")}${f("bizno", "사업자번호", "선택")}${f("email", "이메일", "선택")}${f("address", "납품지", "선택")}</div>
+        <div><h3>판매자정보</h3>
+          <div class="qs-row"><b>상 호</b><span>${esc(C.name)}</span></div>
+          <div class="qs-row"><b>대표자</b><span>${esc(C.ceo)}</span></div>
+          <div class="qs-row"><b>전화번호</b><span>${esc(C.phone)}</span></div>
+          <div class="qs-row"><b>사업자번호</b><span>${esc(C.bizNo)}</span></div>
+          <div class="qs-row"><b>이메일</b><span>${esc(C.email)}</span></div>
+          <div class="qs-row"><b>주 소</b><span>${esc(C.address)}</span></div>
+        </div>
+      </div>
+      <p class="qs-hello">귀하(귀사)께서 선택하신 내용의 견적을 아래와 같이 제출합니다. 감사합니다.</p>
+      <table class="qs-table"><thead><tr><th>순번</th><th>상품명</th><th>규격/포장단위</th><th>단가</th><th>수량</th><th>합계</th></tr></thead><tbody>${body}</tbody></table>
+      <div class="qs-total">공급가액 ${won(t.supply)} + 부가세(10%) ${won(t.vat)}<br>합계 (VAT 포함) <b class="big">${won(t.total)}</b>${t.ask ? `<br><span style="font-size:12px;color:#5d667a">가격 문의 ${t.ask}건은 위 금액에 포함되지 않았습니다.</span>` : ""}</div>
+      <ul class="qs-note">
+        <li>단가는 부가세 별도이며, ${esc(S.priceDate || "")} 기준 표시가입니다. 환율·제조사 사정에 따라 변동될 수 있습니다.</li>
+        <li>${esc(S.shippingNote || "")}. 재고·납기·확정 단가는 요청을 보내 주시면 확인 후 안내드립니다.</li>
+        <li>문의: ${esc(C.phone)} · ${esc(C.email)}</li>
+      </ul>
+    </div>`;
+  }
+
+  function buyerNow() {
+    const g = (n) => (el.querySelector(`[data-b="${n}"]`).value || "").trim();
+    return { company: g("company"), person: g("person"), phone: g("phone"), bizno: g("bizno"), email: g("email"), address: g("address") };
+  }
+
+  function requestText(b) {
+    const t = calc();
+    const items = t.rows.map((r, i) => `${i + 1}. ${r.p.brand} ${r.p.model} (${r.label})${r.p.overseas ? " [해외배송]" : ""} x ${r.qty}${r.price ? ` @ ${won(r.price)}` : " - 가격 문의"}`);
+    const head = ["[견적 요청]", `회사명: ${b.company}`, `담당자: ${b.person}`, `연락처: ${b.phone}`, b.bizno ? `사업자등록번호: ${b.bizno}` : "", `이메일: ${b.email}`, b.address ? `납품지: ${b.address}` : ""].filter(Boolean);
+    return [...head, "", "[요청 제품]", ...items, ...(t.supply ? [`표시가 합계: ${won(t.supply)} (VAT 별도)`] : [])].join("\n");
+  }
+
+  function need(b) {
+    const miss = ["company", "person", "phone"].filter((n) => !b[n]);
+    el.querySelectorAll("[data-b]").forEach((i) => i.style.background = miss.includes(i.dataset.b) ? "#ffe9e6" : "");
+    if (miss.length) { const first = el.querySelector(`[data-b="${miss[0]}"]`); first.focus(); first.scrollIntoView({ block: "center" }); }
+    return !miss.length;
+  }
+
+  async function act(kind) {
+    if (kind === "close") return close();
+    if (kind === "print") { window.print(); return; }
+    const b = buyerNow();
+    if (!need(b)) return note("요청을 보내려면 상호·담당자·전화번호를 입력해 주세요(빨간 칸).");
+    const text = requestText(b);
+    if (kind === "mail") {
+      const subject = "견적 요청 - " + b.company;
+      const mk = (body) => `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      let url = mk(text), long = false;
+      if (url.length > 1900) { long = true; url = mk("견적 내용이 길어 복사해 두었습니다. 이 칸에 붙여넣기(Ctrl+V) 해 주세요.\n회사명: " + b.company + "\n담당자: " + b.person + "\n연락처: " + b.phone + "\n"); }
+      let copied = false;
+      try { await navigator.clipboard.writeText(text); copied = true; } catch (e) { /* 복사 못 해도 메일은 연다 */ }
+      location.href = url;
+      note(long ? "메일이 열리면 본문에 붙여넣기(Ctrl+V) 후 보내 주세요. 요청 내용은 복사해 두었습니다." : "메일 프로그램이 열리면 '보내기'를 눌러 주세요." + (copied ? " (요청 내용은 복사해 두었습니다)" : ""));
+    } else if (kind === "kakao") {
+      const win = window.open(C.kakao, "_blank");
+      if (win) win.opener = null;
+      try { await navigator.clipboard.writeText(text); note("요청 내용을 복사했습니다. 열린 카카오톡 채팅창에 붙여넣기 후 전송해 주세요."); }
+      catch (e) { note("복사하지 못했습니다. 인쇄 화면의 내용을 직접 보내 주세요."); }
+    }
+  }
+
+  function note(msg) {
+    let n = el.querySelector(".qs-msg");
+    if (!n) { n = document.createElement("p"); n.className = "qs-msg"; n.style.cssText = "max-width:860px;margin:8px auto;color:#fff;font-weight:700;font-size:13px"; el.querySelector(".qs-paper").before(n); }
+    n.textContent = msg;
+  }
+
+  function close() {
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    document.body.style.overflow = savedOverflow;
+    if (lastFocus && document.contains(lastFocus)) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+  }
+
+  function open(items, buyer) {
+    if (!items || !items.some((l) => byId[l.id])) return false;
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "qs";
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.setAttribute("aria-label", "견적서");
+      el.tabIndex = -1;
+      el.hidden = true;
+      document.body.appendChild(el);
+      el.addEventListener("click", (e) => { const b = e.target.closest("[data-qs]"); if (b) act(b.dataset.qs); else if (e.target === el) close(); });
+      // 견적서가 열려 있을 때 Esc·Tab 은 뒤쪽 창(제품 상세·견적함)이 가로채지 않게 한다
+      document.addEventListener("keydown", (e) => {
+        if (el.hidden) return;
+        if (e.key === "Escape") { e.stopPropagation(); close(); }
+        else if (e.key === "Tab") {
+          e.stopPropagation();
+          const k = [...el.querySelectorAll("button,input")].filter((n) => n.offsetParent !== null);
+          if (!k.length) return;
+          const first = k[0], last = k[k.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === el)) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }, true);
+      // 본문이 overflow:hidden 이면 인쇄가 첫 쪽에서 잘릴 수 있어 인쇄 동안만 풀어 둔다
+      window.addEventListener("beforeprint", () => { if (!el.hidden) document.body.style.overflow = ""; });
+      window.addEventListener("afterprint", () => { if (!el.hidden) document.body.style.overflow = "hidden"; });
+    }
+    lines = items.map((l) => ({ id: l.id, size: l.size, qty: l.qty }));
+    lastFocus = document.activeElement;
+    if (el.hidden) savedOverflow = document.body.style.overflow;
+    el.innerHTML = sheetHtml(buyer);
+    el.hidden = false;
+    el.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    el.focus({ preventScroll: true });
+    return true;
+  }
+
+  window.TSQuote = { open, close, calc: (items) => { lines = items; return calc(); } };
+})();
