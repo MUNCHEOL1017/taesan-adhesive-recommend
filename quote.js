@@ -97,7 +97,8 @@
       <div class="qs-total">공급가액 ${won(t.supply)} + 부가세(10%) ${won(t.vat)}<br>합계 (VAT 포함) <b class="big">${won(t.total)}</b>${t.ask ? `<br><span style="font-size:12px;color:#5d667a">가격 문의 ${t.ask}건은 위 금액에 포함되지 않았습니다.</span>` : ""}</div>
       <ul class="qs-note">
         <li>단가는 부가세 별도이며, ${esc(S.priceDate || "")} 기준 표시가입니다. 환율·제조사 사정에 따라 변동될 수 있습니다.</li>
-        <li>${esc(S.shippingNote || "")}. 재고·납기·확정 단가는 요청을 보내 주시면 확인 후 안내드립니다.</li>
+        <li>본 견적서는 홈페이지 표시가로 자동 작성한 참고용입니다. 재고·납기·확정 단가가 담긴 정식 견적서는 요청을 보내 주시면 발송해 드립니다.</li>
+        <li>${esc(S.shippingNote || "")}. 견적 유효기간: 견적제출일로부터 15일.</li>
         <li>문의: ${esc(C.phone)} · ${esc(C.email)}</li>
       </ul>
     </div>`;
