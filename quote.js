@@ -48,7 +48,6 @@
 .qs-total b{font-size:16px}
 .qs-total .big{color:#e4572e;font-size:18px}
 .qs-ship{margin:12px 0 0;padding:11px 14px;border:2px solid #e4572e;border-radius:8px;background:#fff4ef;color:#a3260c;font-size:16px;font-weight:800;text-align:center}
-.qs-ship span{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#7a4a3d}
 .qs-note{margin:14px 0 0;padding:0;list-style:none;font-size:12px;color:#5d667a;line-height:1.7}
 .qs-note li::before{content:"· "}
 @media (max-width:640px){.qs{padding:8px}.qs-paper{padding:20px 14px}.qs-paper h2{font-size:24px}.qs-parties{grid-template-columns:1fr}.qs-parties>div+div{border-left:0;border-top:1px solid #cfd5e2}.qs-table{font-size:12px}.qs-table th,.qs-table td{padding:6px 4px}.qs-hide{display:none}}
@@ -105,7 +104,7 @@
       <p class="qs-hello">귀하(귀사)께서 선택하신 내용의 견적을 아래와 같이 제출합니다. 감사합니다.</p>
       <table class="qs-table"><thead><tr><th>순번</th><th>상품명</th><th>규격/포장단위</th><th>단가</th><th>수량</th><th>합계</th></tr></thead><tbody>${body}</tbody></table>
       <div class="qs-total">공급가액 ${won(t.supply)} + 부가세(10%) ${won(t.vat)}<br>합계 (VAT 포함) <b class="big">${won(t.total)}</b>${t.ask ? `<br><span style="font-size:12px;color:#5d667a">가격 문의 ${t.ask}건은 위 금액에 포함되지 않았습니다.</span>` : ""}</div>
-      <div class="qs-ship">📦 낱개 구매 시 배송비 별도 <span>(${esc(S.shippingNote || "10개 미만 주문은 배송비 별도")})</span></div>
+      <div class="qs-ship">📦 낱개 구매 시 배송비 별도</div>
       <ul class="qs-note">
         <li>단가는 부가세 별도이며, ${esc(S.priceDate || "")} 기준 표시가입니다. 환율·제조사 사정에 따라 변동될 수 있습니다.</li>
         <li>본 견적서는 홈페이지 표시가로 자동 작성한 참고용입니다. 재고·납기·확정 단가가 담긴 정식 견적서는 요청을 보내 주시면 발송해 드립니다.</li>
