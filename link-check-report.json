@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-01T10:26:04.221Z",
+  "checkedAt": "2026-12-08T07:28:36.999Z",
   "total": 107,
-  "failureCount": 3,
+  "failureCount": 7,
   "failures": [
     {
       "url": "https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_SDSUA_EXT%27&Matnr=%27555338%27&Laiso=%27EN%27&Rvlid=%27US%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX",
@@ -13,6 +13,15 @@
       "error": null
     },
     {
+      "url": "https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27702139%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX",
+      "labels": [
+        "rohsUrl"
+      ],
+      "status": null,
+      "ok": false,
+      "error": "timeout after 15000ms"
+    },
+    {
       "url": "https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%272052295%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX",
       "labels": [
         "rohsUrl"
@@ -22,6 +31,24 @@
       "error": null
     },
     {
+      "url": "https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27555338%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX",
+      "labels": [
+        "rohsUrl"
+      ],
+      "status": null,
+      "ok": false,
+      "error": "timeout after 15000ms"
+    },
+    {
+      "url": "https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%27135463%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX",
+      "labels": [
+        "rohsUrl"
+      ],
+      "status": null,
+      "ok": false,
+      "error": "timeout after 15000ms"
+    },
+    {
       "url": "https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%272056392%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX",
       "labels": [
         "rohsUrl"
@@ -29,6 +56,15 @@
       "status": 500,
       "ok": false,
       "error": null
+    },
+    {
+      "url": "https://api.henkeldx.com/v2/mysds/SafetyDataSheetSet?Appid=%27YPSSW_ROHSUA_EXT%27&Matnr=%271036826%27&Laiso=%27EN%27&Rvlid=%27REG_WRLD%27&Dmskey=%27%27&X-Api-Key=Auy4a2t5e00VU2Ju93GSKHeybHFVjYLX",
+      "labels": [
+        "rohsUrl"
+      ],
+      "status": null,
+      "ok": false,
+      "error": "timeout after 15000ms"
     }
   ]
 }
