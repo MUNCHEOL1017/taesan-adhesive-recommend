@@ -16,7 +16,7 @@ window.SHOP = {
     email: "taesanrec333@naver.com",
     kakao: "https://pf.kakao.com/_ijxhxmX/chat",                     // 카카오톡 채널 주소(https://pf.kakao.com/...)를 넣으면 챗봇에 상담 버튼이 생깁니다
   },
-  priceDate: "2026년 12월 6일",
+  priceDate: "2026년 12월 13일",
   shippingNote: "10개 미만 주문은 배송비 별도",
   categories: [
     { id: "instant", name: "순간접착제", desc: "빠른 조립" },
@@ -49,7 +49,7 @@ window.SHOP = {
     { id: "565", img: "images/565.jpg", cat: "seal", shape: "tube", brand: "LOCTITE", model: "565", title: "배관 나사 실런트", tags: ["금속 배관"], sizes: [{ label: "50ml", price: 18100 }, { label: "250ml", price: 63000 }] },
     { id: "577", img: "images/577.jpg", cat: "seal", shape: "tube", brand: "LOCTITE", model: "577", title: "배관 나사 실런트", tags: ["금속 배관"], sizes: [{ label: "50ml", price: 12400 }, { label: "250ml", price: 50400 }] },
 
-    { id: "e60hp", img: "images/e60hp.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-60HP", title: "강인화 2액형 에폭시", tags: ["긴 작업시간", "고박리"], best: true, sizes: [{ label: "50ml", price: 30000 }, { label: "400ml" }] },
+    { id: "e60hp", img: "images/e60hp.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-60HP", title: "강인화 2액형 에폭시", tags: ["긴 작업시간", "고박리"], best: true, sizes: [{ label: "50ml", price: 30000 }, { label: "400ml", price: 116400 }] },
     { id: "e30cl", img: "images/e30cl.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "E-30CL", title: "투명 2액형 에폭시", tags: ["유리", "투명"], sizes: [{ label: "50ml", price: 34900 }, { label: "200ml" }] },
     { id: "m121hp", img: "images/m121hp.jpg", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "M-121HP", title: "2액형 구조용 에폭시", tags: ["구조 접합"], sizes: [{ label: "50ml", price: 51400 }] },
     { id: "ea9412", cat: "structural", shape: "cartridge", brand: "LOCTITE EA", model: "9412", title: "2액형 에폭시", tags: ["구조 접합"], sizes: [{ label: "10lb 키트", price: 876300 }] },
