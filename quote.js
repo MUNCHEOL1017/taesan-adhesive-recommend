@@ -8,6 +8,67 @@
   const EMAILJS_PUBLIC_KEY = "FKLgdNe2AH-a3OEIn", EMAILJS_SERVICE_ID = "service_vnb6yee", EMAILJS_TEMPLATE_ID = "template_x0yle5n";
   let sending = false;
   const byId = Object.fromEntries(S.products.map((p) => [p.id, p]));
+
+  // ---------- 견적함·견적서 화면이 함께 쓰는 공용 기능 (window.TSShare) ----------
+  const sentLog = { text: "", at: 0 };
+  const escH = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // 복사는 반드시 카카오톡 창을 열기 '전에' 한다. 새 창을 열면 포커스가 그쪽으로 옮겨져 브라우저가 복사를 거부한다(예전에 채팅창이 비어 열린 원인).
+  function copyNow(text) {
+    let ok = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy"); ta.remove();
+    } catch (e) { ok = false; }
+    let api = Promise.resolve(false);
+    try { if (navigator.clipboard && navigator.clipboard.writeText) api = navigator.clipboard.writeText(text).then(() => true, () => false); } catch (e) { /* 무시 */ }
+    return api.then((v) => v || ok);
+  }
+  function openKakao() { const w = window.open(C.kakao, "_blank"); if (w) w.opener = null; return !!w; }
+  // 요청을 회사 메일로 자동 발송한다. 같은 내용을 10분 안에 다시 보내면 중복 발송하지 않는다("dup"). 실패하면 예외.
+  async function sendRequest(b, text, summary, app) {
+    const now = Date.now();
+    if (sentLog.text === text && now - sentLog.at < 600000) return "dup";
+    if (!window.emailjs) throw new Error("emailjs 없음");
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      company: b.company, manager: b.person, phone: b.phone, email: b.email,
+      materialText: String(summary).slice(0, 200),
+      envText: [b.bizno ? "사업자번호 " + b.bizno : "", b.address ? "납품지 " + b.address : ""].filter(Boolean).join(" / ") || "-",
+      app, detail: text, recoLabel: "-",
+    });
+    sentLog.text = text; sentLog.at = now;
+    return "ok";
+  }
+  // 카카오톡 채팅은 채널 주소로 내용을 미리 채울 수 없다(카카오 제한). 그래서 복사 + 붙여넣기 순서를 눈에 띄게 안내한다.
+  function guide(box, text, copied, opened) {
+    box.hidden = false;
+    box.innerHTML = `<b class="kg-t">카카오톡으로 보내는 방법</b>
+      <ol>
+        <li>${copied ? "견적 내용이 <b>복사되었습니다.</b>" : "<b>자동 복사가 되지 않았습니다.</b> 아래 내용을 눌러 전체 선택 후 복사해 주세요."}</li>
+        <li>${opened ? "새로 열린 <b>카카오톡 채팅창</b>" : `<a href="${escH(C.kakao)}" target="_blank" rel="noopener"><b>여기를 눌러 카카오톡 채팅창을 연 뒤</b></a> 그 창`}의 입력칸에 <b>붙여넣기</b> (휴대폰: 입력칸을 길게 누르기 → 붙여넣기 / PC: Ctrl+V)</li>
+        <li><b>전송 버튼</b>을 눌러야 보내집니다.</li>
+      </ol>
+      <textarea readonly rows="6" aria-label="복사할 견적 내용">${escH(text)}</textarea>
+      <button type="button" class="kg-copy">내용 다시 복사</button>
+      <p class="kg-status" role="status"></p>`;
+    const ta = box.querySelector("textarea");
+    ta.addEventListener("focus", () => ta.select());
+    box.querySelector(".kg-copy").addEventListener("click", async (e) => { const ok = await copyNow(text); if (!ok) ta.select(); e.target.textContent = ok ? "복사했습니다" : "직접 선택해 복사해 주세요"; });
+    try { box.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) { /* 무시 */ }
+    return box.querySelector(".kg-status");
+  }
+  // 개인정보 동의 칸을 눈에 띄게 알린다(빨간 테두리 + 흔들림 + 화면 가운데로 이동)
+  function needConsent(box) {
+    if (!box) return;
+    box.classList.remove("miss"); void box.offsetWidth; box.classList.add("miss");
+    try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ }
+    const i = box.querySelector("input"); if (i) i.focus({ preventScroll: true });
+  }
+  const consentHtml = (id) => `<label class="consent-card" id="${id}-box"><input type="checkbox" id="${id}"><span><b class="t">개인정보 수집·이용 동의 (필수) — 체크해 주세요</b>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지) 수집·이용에 동의합니다. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 동의하지 않으면 견적 요청이 어렵습니다. 개인 고객은 전화·카카오톡으로 문의해 주세요. <a href="privacy.html" target="_blank" rel="noopener">자세히 보기</a></span></label>`;
+  window.TSShare = { copyNow, openKakao, sendRequest, guide, needConsent, consentHtml };
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const won = (n) => n.toLocaleString("ko-KR") + "원";
   const pad = (n) => String(n).padStart(2, "0");
@@ -17,6 +78,22 @@
   css.textContent = `
 .qs{position:fixed;inset:0;z-index:80;background:rgba(10,15,28,.62);overflow:auto;padding:16px}
 .qs[hidden]{display:none}
+.consent-card{display:flex;gap:12px;align-items:flex-start;border:3px solid #f5b400;background:#fff8e1;border-radius:12px;padding:14px 16px;margin:12px 0;color:#222;font-size:14px;line-height:1.6;cursor:pointer;box-shadow:0 2px 10px rgba(245,180,0,.35)}
+.consent-card input{flex:none;width:26px;min-width:26px;height:26px;margin:2px 0 0;padding:0;accent-color:#1f4fd8;cursor:pointer}
+.consent-card span{flex:1;min-width:0}
+.consent-card .t{display:block;font-size:15.5px;color:#7a4b00;margin-bottom:4px}
+.consent-card a{color:#1f4fd8;text-decoration:underline}
+.consent-card.miss{border-color:#d92d20;background:#fff0ee;box-shadow:0 0 0 4px rgba(217,45,32,.25);animation:cshake .45s}
+.consent-card.miss .t{color:#b42318}
+@keyframes cshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.kguide{border:2px solid #c9a500;background:#fffbe0;border-radius:12px;padding:12px 14px;margin:10px 0;color:#222;font-size:13.5px;line-height:1.6}
+.kguide[hidden]{display:none}
+.kguide .kg-t{display:block;font-size:15px;margin-bottom:4px}
+.kguide ol{margin:4px 0 8px;padding-left:20px}
+.kguide textarea{width:100%;border:1px solid #cdd3df;border-radius:8px;padding:8px;font-size:12.5px;line-height:1.5;background:#fff;color:#222;resize:vertical}
+.kguide .kg-copy{margin-top:6px;border:1px solid #191919;background:#fee500;color:#191919;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.kguide .kg-status{margin:6px 0 0;font-size:12.5px;color:#0b6b3a;font-weight:700}
+.qs .kguide{max-width:860px;margin:8px auto}
 .qs:focus{outline:none}
 .qs-bar{max-width:860px;margin:0 auto 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .qs-bar .btn{height:42px;padding:0 16px;font-size:14px}
@@ -97,7 +174,8 @@
     const body = t.rows.map((r, i) => `<tr><td>${i + 1}</td><td class="l"><b>${esc(r.p.brand)} ${esc(r.p.model)}</b><span class="sub">${esc(r.p.title)}${r.p.overseas ? " · 해외배송" : ""}</span></td><td>${esc(r.label)}${r.box ? `<span class="sub">1박스 ${r.box}개</span>` : ""}</td><td class="r">${r.price ? won(r.price) : "견적 시 안내"}</td><td>${r.qty}</td><td class="r">${r.price ? won(r.price * r.qty) : "견적 시 안내"}</td></tr>`).join("");
     return `
     <div class="qs-bar"><button class="btn primary" type="button" data-qs="print">인쇄 / PDF 저장</button><button class="btn light" type="button" data-qs="mail">이 견적으로 요청 보내기</button>${C.kakao ? `<button class="btn kakao" type="button" data-qs="kakao">카카오톡으로 요청</button>` : ""}<span class="grow"></span><button class="btn light" type="button" data-qs="close">닫기</button></div>
-    <label class="qs-consent" style="display:flex;gap:8px;align-items:flex-start;max-width:860px;margin:8px auto;color:#fff;font-size:12.5px;line-height:1.6"><input type="checkbox" id="qsConsent" style="flex:none;width:18px;height:18px;margin-top:3px"><span>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지) 수집·이용에 동의합니다. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 요청 전에 체크해 주세요. 개인 고객은 전화·카카오톡으로 문의해 주세요.</span></label>
+    <div style="max-width:860px;margin:0 auto">${consentHtml("qsConsent")}</div>
+    <div class="kguide" id="qsKguide" hidden></div>
     <div class="qs-paper">
       <h2>${t.supply ? "견 적 서" : "견적 요청서"}</h2><p>${t.supply ? "(Estimate Sheet)" : "(Quote Request)"}</p>
       <div class="qs-date">견적제출일 : ${dateText()}</div>
@@ -114,7 +192,7 @@
         </div>
       </div>
       <p class="qs-hello">${t.supply ? "귀하(귀사)께서 선택하신 내용의 견적을 아래와 같이 제출합니다. 감사합니다." : "선택하신 제품을 아래와 같이 정리했습니다. 단가·납기는 확인 후 정식 견적서로 안내드립니다."}</p>
-      <table class="qs-table"><thead><tr><th>순번</th><th>상품명</th><th>규격/포장단위</th><th>단가</th><th>수량</th><th>합계</th></tr></thead><tbody>${body}</tbody></table>
+      <table class="qs-table"><thead><tr><th>순번</th><th>상품명</th><th>규격/포장단위</th><th>단가</th><th>구매 예정 수량</th><th>합계</th></tr></thead><tbody>${body}</tbody></table>
       <div class="qs-total">${t.supply ? `공급가액 ${won(t.supply)} + 부가세(10%) ${won(t.vat)}<br>합계 (VAT 포함) <b class="big">${won(t.total)}</b>` : `단가·합계는 확인 후 정식 견적서로 안내드립니다.`}${t.supply && t.ask ? `<br><span style="font-size:12px;color:#5d667a">견적 시 안내 ${t.ask}건은 위 금액에 포함되지 않았습니다.</span>` : ""}</div>
       <div class="qs-ship">📦 ${esc(S.shippingNote || "배송비는 견적 시 안내")}</div>
       <ul class="qs-note">
@@ -133,7 +211,7 @@
 
   function requestText(b) {
     const t = calc();
-    const items = t.rows.map((r, i) => `${i + 1}. ${r.p.brand} ${r.p.model} (${r.label})${r.p.overseas ? " [해외배송]" : ""} x ${r.qty}${r.price ? ` @ ${won(r.price)}` : " - 견적 시 안내"}`);
+    const items = t.rows.map((r, i) => `${i + 1}. ${r.p.brand} ${r.p.model} (${r.label})${r.p.overseas ? " [해외배송]" : ""} - 구매 예정 수량 ${r.qty}개${r.price ? ` @ ${won(r.price)}` : ""}`);
     const head = ["[견적 요청]", `회사명: ${b.company}`, `담당자: ${b.person}`, `연락처: ${b.phone}`, b.bizno ? `사업자등록번호: ${b.bizno}` : "", `이메일: ${b.email}`, b.address ? `납품지: ${b.address}` : ""].filter(Boolean);
     return [...head, "", "[요청 제품]", ...items, ...(t.supply ? [`표시가 합계: ${won(t.supply)} (VAT 별도)`] : [])].join("\n");
   }
@@ -159,10 +237,26 @@
   async function act(kind) {
     if (kind === "close") return close();
     if (kind === "print") { window.print(); return; }
-    if (kind !== "print" && !el.querySelector("#qsConsent").checked) return note("개인정보 수집·이용에 동의(체크)한 뒤 요청을 보내 주세요.");
+    if (!el.querySelector("#qsConsent").checked) { needConsent(el.querySelector("#qsConsent-box")); return note("개인정보 수집·이용에 동의(체크)한 뒤 요청을 보내 주세요."); }
     const b = buyerNow();
     if (!need(b)) return note("요청을 보내려면 빨간 칸을 바르게 입력해 주세요.");
     const text = requestText(b);
+    const t0 = calc();
+    const summary = `견적 요청 ${t0.rows.length}종 - ${t0.rows.map((r) => `${r.p.model} ${r.label}`).join(", ")}`;
+    if (kind === "kakao") {
+      // 순서가 중요: ① 복사 ② 카카오톡 창 열기 (열고 나서 복사하면 거부되어 채팅창이 빈 채로 열린다)
+      const copying = copyNow(text);
+      const opened = openKakao();
+      const copied = await copying;
+      const status = guide(el.querySelector("#qsKguide"), text, copied, opened);
+      note("");
+      // 고객이 붙여넣기를 못 해도 요청이 사라지지 않도록 회사 메일로도 접수한다
+      try {
+        const r = await sendRequest(b, text, summary, "쇼핑몰 견적함 - 카카오톡 채팅 문의 예정");
+        status.textContent = r === "dup" ? "✔ 이미 회사 메일로 접수된 요청입니다." : "✔ 요청 내용이 회사 메일로도 접수되었습니다. 카카오톡 전송이 어려워도 입력하신 연락처로 회신드립니다.";
+      } catch (err) { console.error("견적 자동 접수 실패:", err); }
+      return;
+    }
     if (kind === "mail" && window.emailjs && !sending) {
       // 자동 발송(EmailJS): 고객 PC에 메일 프로그램이 없어도 대표 메일함으로 바로 도착한다. 실패하면 아래 mailto 로 넘어간다.
       sending = true;
@@ -170,16 +264,8 @@
       const label = btn.textContent;
       btn.disabled = true; btn.textContent = "전송 중...";
       try {
-        const t = calc();
-        const names = t.rows.map((r) => `${r.p.model} ${r.label}`).join(", ");
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-          company: b.company, manager: b.person, phone: b.phone, email: b.email,
-          materialText: `견적 요청 ${t.rows.length}종 - ${names}`.slice(0, 200),
-          envText: [b.bizno ? "사업자번호 " + b.bizno : "", b.address ? "납품지 " + b.address : ""].filter(Boolean).join(" / ") || "-",
-          app: "쇼핑몰 견적함", detail: text, recoLabel: "-",
-        });
-        note("견적 요청이 접수되었습니다. 확인 후 입력하신 연락처로 회신드리겠습니다.");
+        const r = await sendRequest(b, text, summary, "쇼핑몰 견적함");
+        note(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다." : "견적 요청이 접수되었습니다. 확인 후 입력하신 연락처로 회신드리겠습니다.");
         btn.textContent = "접수 완료";
         setTimeout(() => { btn.disabled = false; btn.textContent = label; sending = false; }, 15000);
         return;
@@ -198,11 +284,6 @@
       try { await navigator.clipboard.writeText(text); copied = true; } catch (e) { /* 복사 못 해도 메일은 연다 */ }
       location.href = url;
       note(long ? "메일이 열리면 본문에 붙여넣기(Ctrl+V) 후 보내 주세요. 요청 내용은 복사해 두었습니다." : "메일 프로그램이 열리면 '보내기'를 눌러 주세요." + (copied ? " (요청 내용은 복사해 두었습니다)" : ""));
-    } else if (kind === "kakao") {
-      const win = window.open(C.kakao, "_blank");
-      if (win) win.opener = null;
-      try { await navigator.clipboard.writeText(text); note("요청 내용을 복사했습니다. 열린 카카오톡 채팅창에 붙여넣기 후 전송해 주세요."); }
-      catch (e) { note("복사하지 못했습니다. 인쇄 화면의 내용을 직접 보내 주세요."); }
     }
   }
 

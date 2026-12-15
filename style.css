@@ -179,4 +179,16 @@ footer strong { color: #fff; font-size: 15px; }
 .seo-list ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.8; color: var(--sub); }
 .seo-list li strong { color: inherit; }
 
-#orderForm .consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:#5d667a;margin:6px 0}#orderForm .consent input{flex:none;width:18px;min-width:18px;height:18px;padding:0;margin:3px 0 0}#orderForm .consent span{flex:1;min-width:0}#orderForm .consent a{color:inherit;text-decoration:underline}
+/* 개인정보 동의 칸(.consent-card)과 카카오 안내(.kguide)의 모양은 quote.js 가 넣는 스타일을 함께 쓴다 */
+#orderForm .consent-card input{width:26px;min-width:26px;height:26px;padding:0}
+#orderForm .kguide textarea{padding:8px}
+/* 구매 예정 수량 */
+.qrow { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.qlabel { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.preset, #orderForm select { height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; background: #fff; font: inherit; font-size: 13px; }
+#orderForm select { width: 100%; height: 40px; }
+.planrow { display: grid; gap: 4px; }
+.line .del { align-self: start; }
+/* 안내 문구: 오류는 빨간 박스, 성공은 초록 박스 */
+.msg:not(:empty) { padding: 9px 12px; border-radius: 8px; background: #fff0ee; color: #b42318; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+.msg.ok:not(:empty) { background: #e8f6ee; color: #0b6b3a; }

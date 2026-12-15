@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"주식회사 태산솔루션","url":"https://taesansolution.co.kr/","image":"https://taesansolution.co.kr/og.png","telephone":"+82-10-9485-9738","email":"taesanrec333@naver.com","address":{"@type":"PostalAddress","streetAddress":"도안북로 88(도안동) 목원대학교 창업진흥센터 O1관 312호","addressLocality":"서구","addressRegion":"대전광역시","addressCountry":"KR"},"description":"LOCTITE·TECHNOMELT 헨켈 산업용 접착제 공급"}</script>
-  <link rel="stylesheet" href="style.css?v=20261215d">
+  <link rel="stylesheet" href="style.css?v=20261215f">
   <link rel="stylesheet" href="themes.css?v=20261215d">
 </head>
 <body>
@@ -187,11 +187,14 @@
       <input name="bizno" placeholder="사업자등록번호 * (세금계산서용)" required inputmode="numeric" autocomplete="off">
       <input name="email" type="email" placeholder="이메일 *" required>
       <input name="address" placeholder="납품지(주소) *" required autocomplete="street-address">
+      <label class="planrow"><span class="qlabel">구매 주기 (선택)</span>
+        <select name="plan"><option value="">선택 안 함</option><option>1회성 구매</option><option>월 정기 구매</option><option>분기 정기 구매</option><option>연간 계약 검토</option><option>아직 미정 (가격 확인용)</option></select></label>
       <textarea name="memo" rows="3" placeholder="요청사항 (희망 납기 등, 선택)"></textarea>
-      <label class="consent"><input type="checkbox" name="consent" required> <span>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지) 수집·이용에 동의합니다. 목적: 견적·납품·세금계산서 발행. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 동의하지 않으면 견적 요청이 어렵습니다. <a href="privacy.html" target="_blank" rel="noopener">자세히 보기</a></span></label>
-      <p class="msg" id="formMsg"></p>
-      <button class="btn primary" type="submit">메일로 견적 요청</button>
+      <label class="consent-card" id="consentBox"><input type="checkbox" name="consent" required><span><b class="t">개인정보 수집·이용 동의 (필수) — 체크해 주세요</b>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지) 수집·이용에 동의합니다. 목적: 견적·납품·세금계산서 발행. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 동의하지 않으면 견적 요청이 어렵습니다. <a href="privacy.html" target="_blank" rel="noopener">자세히 보기</a></span></label>
+      <p class="msg" id="formMsg" role="status"></p>
+      <button class="btn primary" type="submit">견적 요청 보내기</button>
       <button class="btn kakao" type="button" id="kakaoBtn" hidden>카카오톡으로 견적 요청</button>
+      <div class="kguide" id="kakaoGuide" hidden></div>
       <button class="btn ghost" type="button" id="quoteBtn">견적서 바로 출력 (PDF 저장)</button>
       <button class="btn ghost" type="button" id="copyBtn">요청 내용 복사</button>
     </form>
@@ -204,8 +207,8 @@
   <script src="details.js?v=20261215d"></script>
   <script src="box.js?v=20261215d"></script>
   <script src="features.js?v=20261215d"></script>
-  <script src="quote.js?v=20261215e"></script>
-  <script src="script.js?v=20261215d"></script>
+  <script src="quote.js?v=20261215f"></script>
+  <script src="script.js?v=20261215g"></script>
   <script src="design.js?v=20261215d"></script>
   <script src="chatbot.js?v=20261215d"></script>
   <script>if(/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)){var s=document.createElement("script");s.src="private.js";document.body.appendChild(s);}</script>

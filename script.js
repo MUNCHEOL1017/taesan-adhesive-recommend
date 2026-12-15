@@ -109,7 +109,7 @@
         ${featHtml(p)}
         <div class="sizes">${p.sizes.map((s, i) => `<button type="button" class="${i ? "" : "on"}" data-size="${i}">${esc(s.label)}</button>`).join("")}</div>
         <div id="mPrice">${priceHtml(size)}</div>
-        <div class="qty"><button type="button" data-step="-1" aria-label="줄이기">−</button><input id="mQty" type="number" min="1" value="1" aria-label="수량"><button type="button" data-step="1" aria-label="늘리기">+</button></div>
+        <div class="qrow"><span class="qlabel">구매 예정 수량</span><div class="qty"><button type="button" data-step="-1" aria-label="줄이기">−</button><input id="mQty" type="number" min="1" value="1" aria-label="구매 예정 수량"><button type="button" data-step="1" aria-label="늘리기">+</button></div>${presetSelect('id="mPreset"')}</div>
         <button class="btn primary" type="button" id="mAdd">견적함에 담기</button>
         <button class="btn ghost quick-quote" type="button" id="mQuote">이 제품 견적서 바로 보기</button>
         ${hasDocs ? `<div class="docs"><a href="https://tdx.henkel.com/com/en.html?searchTerm=${q}" target="_blank" rel="noopener">TDS 찾기</a><a href="https://mysds.henkel.com/index.html#/appSelection" target="_blank" rel="noopener">SDS(MSDS) 찾기</a></div>` : ""}
@@ -118,6 +118,9 @@
     $("modal").setAttribute("aria-label", `${p.brand} ${p.model} 상세`);
     show("modal");
     $("modal").scrollTop = 0;
+    $("modal").onchange = (e) => {
+      if (e.target.id === "mPreset" && e.target.value) { $("mQty").value = e.target.value; e.target.value = ""; }
+    };
     $("modal").onclick = (e) => {
       const s = e.target.closest("[data-size]");
       if (s) {
@@ -139,6 +142,9 @@
   }
 
   // ---------- 견적함 ----------
+  // 구매 예정 수량 빠른 선택(직접 입력도 가능)
+  const PRESETS = [1, 5, 10, 20, 50, 100, 200, 500, 1000];
+  const presetSelect = (attr) => `<select class="preset" ${attr} aria-label="구매 예정 수량 빠른 선택"><option value="">빠른 선택</option>${PRESETS.map((n) => `<option value="${n}">${n.toLocaleString("ko-KR")}개</option>`).join("")}</select>`;
   function addToCart(id, size, qty) {
     const line = cart.find((l) => l.id === id && l.size === size);
     if (line) line.qty += qty;
@@ -165,8 +171,8 @@
       const p = byId[l.id], pr = sizeOf(l).price;
       return `<div class="line">
         <div><strong>${esc(p.brand)} ${esc(p.model)}</strong><div class="meta">${p.overseas ? "해외배송 · " : ""}${esc(l.size)} · ${pr ? won(pr * l.qty) : "견적 시 안내"}</div></div>
-        <div class="qty"><button type="button" data-line="${i}" data-d="-1" aria-label="줄이기">−</button><input type="number" min="1" value="${l.qty}" data-qty="${i}" aria-label="수량"><button type="button" data-line="${i}" data-d="1" aria-label="늘리기">+</button></div>
-        <span></span><button type="button" class="del" data-del="${i}">삭제</button>
+        <button type="button" class="del" data-del="${i}">삭제</button>
+        <div class="qrow"><span class="qlabel">구매 예정 수량</span><div class="qty"><button type="button" data-line="${i}" data-d="-1" aria-label="줄이기">−</button><input type="number" min="1" value="${l.qty}" data-qty="${i}" aria-label="구매 예정 수량"><button type="button" data-line="${i}" data-d="1" aria-label="늘리기">+</button></div>${presetSelect(`data-preset="${i}"`)}</div>
       </div>`;
     }).join("") : `<p class="sum">담은 제품이 없습니다. 제품 없이 문의만 보내셔도 됩니다.</p>`;
     const t = totals();
@@ -176,7 +182,7 @@
   function orderText(f) {
     const lines = cart.map((l, i) => {
       const p = byId[l.id], pr = sizeOf(l).price;
-      return `${i + 1}. ${p.brand} ${p.model} (${l.size})${p.overseas ? " [해외배송]" : ""} x ${l.qty}${pr ? ` @ ${won(pr)}` : " - 견적 시 안내"}`;
+      return `${i + 1}. ${p.brand} ${p.model} (${l.size})${p.overseas ? " [해외배송]" : ""} - 구매 예정 수량 ${l.qty}개${pr ? ` @ ${won(pr)}` : ""}`;
     });
     const t = totals();
     return [
@@ -191,6 +197,7 @@
       "[요청 제품]",
       lines.length ? lines.join("\n") : "(제품 상담 요청)",
       t.sum ? `표시가 합계: ${won(t.sum)} (VAT 별도)` : "",
+      f.plan && f.plan.value ? `구매 주기: ${f.plan.value}` : "",
       "",
       "[요청사항]",
       f.memo.value.trim() || "-",
@@ -210,11 +217,25 @@
     const noConsent = !f.consent.checked;
     if (badBiz) f.bizno.classList.add("invalid");
     if (badMail) f.email.classList.add("invalid");
-    $("formMsg").textContent = empty ? "회사명·담당자·연락처·사업자등록번호·이메일·납품지를 모두 입력해 주세요."
+    setMsg(empty ? "회사명·담당자·연락처·사업자등록번호·이메일·납품지를 모두 입력해 주세요."
       : badBiz ? "사업자등록번호는 숫자 10자리입니다(예: 123-45-67890)."
       : badMail ? "이메일 주소를 확인해 주세요(예: name@company.com)."
-      : noConsent ? "개인정보 수집·이용에 동의해 주세요." : "";
+      : noConsent ? "위 노란 칸의 「개인정보 수집·이용 동의」를 체크해 주세요." : "");
+    $("consentBox").classList.toggle("miss", false);
+    if (noConsent && !empty && !badBiz && !badMail && window.TSShare) window.TSShare.needConsent($("consentBox"));
+    else if (noConsent && window.TSShare) $("consentBox").classList.add("miss");
     return !empty && !badBiz && !badMail && !noConsent;
+  }
+  // 안내 문구: 오류는 빨간 박스, 성공은 초록 박스로 눈에 띄게 보인다
+  function setMsg(text, ok) {
+    const m = $("formMsg");
+    m.textContent = text;
+    m.classList.toggle("ok", !!ok);
+    if (text) { try { m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) { /* 무시 */ } }
+  }
+  // 견적 요청 메일의 제목·요약(홈페이지 요청 알림이 '견적 요청 N종'을 알아본다)
+  function summaryOf() {
+    return `견적 요청 ${cart.length}종 - ${cart.length ? cart.map((l) => `${byId[l.id].model} ${l.size}`).join(", ") : "제품 상담"}`;
   }
 
   // ---------- 창 열고 닫기 ----------
@@ -267,6 +288,15 @@
     if (del) { cart.splice(+del.dataset.del, 1); saveCart(); }
   });
   document.addEventListener("change", (e) => {
+    if (e.target.name === "consent" || (e.target.id && e.target.id.endsWith("Consent"))) {
+      const box = e.target.closest(".consent-card");
+      if (box && e.target.checked) { box.classList.remove("miss"); if (e.target.name === "consent") setMsg(""); }
+    }
+    if (e.target.dataset.preset !== undefined && e.target.value) {
+      cart[+e.target.dataset.preset].qty = parseInt(e.target.value, 10) || 1;
+      saveCart();
+      return;
+    }
     if (e.target.dataset.qty !== undefined) {
       cart[+e.target.dataset.qty].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
       saveCart();
@@ -282,6 +312,23 @@
     const f = e.target;
     if (!validate(f)) return;
     const text = orderText(f);
+    // 자동 발송(EmailJS): 고객 PC에 메일 프로그램이 없어도 대표 메일함으로 바로 도착한다. 실패하면 아래 메일 프로그램 방식으로 넘어간다.
+    const sendBtn = f.querySelector('button[type="submit"]');
+    if (window.TSShare && window.emailjs && !sendBtn.disabled) {
+      const label = sendBtn.textContent;
+      sendBtn.disabled = true; sendBtn.textContent = "전송 중...";
+      try {
+        const r = await window.TSShare.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함");
+        setMsg(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다." : "견적 요청이 접수되었습니다. 확인 후 입력하신 연락처로 회신드리겠습니다.", true);
+        sendBtn.textContent = "접수 완료";
+        setTimeout(() => { sendBtn.disabled = false; sendBtn.textContent = label; }, 15000);
+        return;
+      } catch (err) {
+        console.error("견적 자동 발송 실패:", err);
+        sendBtn.disabled = false; sendBtn.textContent = label;
+        setMsg("자동 전송에 실패해 메일 프로그램을 엽니다. 열리지 않으면 카카오톡 또는 전화(" + C.phone + ")로 보내 주세요.");
+      }
+    }
     const subject = "견적 요청 - " + f.company.value.trim();
     let url = mail(subject, text);
     let long = false;
@@ -334,15 +381,20 @@
     $("kakaoBtn").addEventListener("click", async () => {
       const f = $("orderForm");
       if (!validate(f)) return;
-      const win = window.open(C.kakao, "_blank");
-      if (win) win.opener = null;
+      const text = orderText(f);
+      const TS = window.TSShare;
+      if (!TS) { window.open(C.kakao, "_blank"); return; }
+      // 순서가 중요: ① 복사 ② 카카오톡 창 열기. 열고 나서 복사하면 브라우저가 복사를 거부해 채팅창이 빈 채로 열렸다(예전 문제).
+      const copying = TS.copyNow(text);
+      const opened = TS.openKakao();
+      const copied = await copying;
+      setMsg("");
+      const status = TS.guide($("kakaoGuide"), text, copied, opened);
+      // 고객이 붙여넣기를 못 해도 요청이 사라지지 않도록 회사 메일로도 접수한다
       try {
-        await navigator.clipboard.writeText(orderText(f));
-        $("formMsg").textContent = "요청 내용을 복사했습니다. 열린 카카오톡 채팅창에 붙여넣기(길게 누르기 또는 Ctrl+V) 후 전송해 주세요.";
-      } catch (err) {
-        $("formMsg").textContent = "복사하지 못했습니다. '요청 내용 복사'를 누른 뒤 카카오톡 채팅창에 붙여넣어 주세요.";
-      }
-      if (!win) $("formMsg").textContent += " (채팅창이 열리지 않으면 하단 '카카오톡 상담' 버튼을 이용해 주세요.)";
+        const r = await TS.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함 - 카카오톡 채팅 문의 예정");
+        status.textContent = r === "dup" ? "✔ 이미 회사 메일로 접수된 요청입니다." : "✔ 요청 내용이 회사 메일로도 접수되었습니다. 카카오톡 전송이 어려워도 입력하신 연락처로 회신드립니다.";
+      } catch (err) { console.error("견적 자동 접수 실패:", err); }
     });
   }
 
