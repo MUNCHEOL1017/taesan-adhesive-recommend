@@ -198,10 +198,11 @@
       lines.length ? lines.join("\n") : "(제품 상담 요청)",
       t.sum ? `표시가 합계: ${won(t.sum)} (VAT 별도)` : "",
       f.plan && f.plan.value ? `구매 주기: ${f.plan.value}` : "",
+      ...(usageText() ? ["", usageText()] : []),
       "",
       "[요청사항]",
       f.memo.value.trim() || "-",
-    ].join("\n");
+    ].join("\n").replace(/\n{3,}/g, "\n\n");
   }
 
   function validate(f) {
@@ -215,17 +216,115 @@
     const badBiz = biz !== "" && biz.replace(/\D/g, "").length !== 10;
     const badMail = mailAddr !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailAddr);
     const noConsent = !f.consent.checked;
+    const noUse = !usageOk();
     if (badBiz) f.bizno.classList.add("invalid");
     if (badMail) f.email.classList.add("invalid");
+    markUsage(noUse);
     setMsg(empty ? "회사명·담당자·연락처·사업자등록번호·이메일·납품지를 모두 입력해 주세요."
       : badBiz ? "사업자등록번호는 숫자 10자리입니다(예: 123-45-67890)."
       : badMail ? "이메일 주소를 확인해 주세요(예: name@company.com)."
+      : noUse ? "「어디에 쓰시나요?」에서 붙이는 소재 2가지와 붙이는 부위를 입력해 주세요(소재를 모르면 '잘 모르겠음'을 고르고, 부위는 한 줄로 적어 주세요)."
       : noConsent ? "위 노란 칸의 「개인정보 수집·이용 동의」를 체크해 주세요." : "");
     $("consentBox").classList.toggle("miss", false);
-    if (noConsent && !empty && !badBiz && !badMail && window.TSShare) window.TSShare.needConsent($("consentBox"));
+    if (noUse && !empty && !badBiz && !badMail) { try { $("usageBox").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ } }
+    else if (noConsent && !empty && !badBiz && !badMail && window.TSShare) window.TSShare.needConsent($("consentBox"));
     else if (noConsent && window.TSShare) $("consentBox").classList.add("miss");
-    return !empty && !badBiz && !badMail && !noConsent;
+    return !empty && !badBiz && !badMail && !noUse && !noConsent;
   }
+
+  // ---------- 용도(붙이는 소재·부위·환경)와 사진 ----------
+  const MATERIALS = ["금속(철·스테인리스)", "알루미늄", "플라스틱(ABS·PC·아크릴)", "PP·PE(붙기 어려운 플라스틱)", "PVC", "고무(EPDM·실리콘 등)", "유리", "세라믹", "목재", "종이·박스", "직물·가죽", "기타", "잘 모르겠음", "재구매(이전과 동일)"];
+  const ENVS = ["고온(80℃ 이상)", "저온", "물·습기", "기름·약품", "진동·충격", "야외(자외선)"];
+  const MAX_PHOTOS = 3;
+  const photos = [];
+  const toolsOnly = () => cart.length > 0 && cart.every((l) => byId[l.id].cat === "tool");
+  function usageNow() {
+    const el = $("orderForm").elements;
+    const g = (n) => (el[n] ? el[n].value.trim() : "");
+    return { mat1: g("mat1"), mat2: g("mat2"), part: g("part"), envs: [...$("orderForm").querySelectorAll('input[name="env"]:checked')].map((i) => i.value) };
+  }
+  // 소재 두 칸 필수, 부위는 2자 이상(재구매·동일 제품이면 부위 생략 가능)
+  function usageOk() { if (toolsOnly()) return true; const u = usageNow(); const re = u.mat1.startsWith("재구매") || u.mat2.startsWith("재구매"); return !!(u.mat1 && u.mat2 && (re || u.part.length >= 2)); }
+  function usageText() {
+    const u = usageNow();
+    if (!u.mat1 && !u.mat2 && !u.part && !u.envs.length && !photos.length) return "";
+    return ["[용도 - 무엇을 붙이나요]", `붙이는 소재: ${u.mat1 || "-"} + ${u.mat2 || "-"}`, `붙이는 부위·용도: ${u.part || "-"}`, `사용 환경: ${u.envs.length ? u.envs.join(", ") : "-"}`, photos.length ? `첨부 사진: ${photos.length}장` : ""].filter(Boolean).join("\n");
+  }
+  function usageBrief() { const u = usageNow(); return u.mat1 || u.mat2 ? ` / 소재 ${u.mat1 || "-"}+${u.mat2 || "-"}` : ""; }
+  function markUsage(bad) {
+    const box = $("usageBox");
+    box.classList.toggle("miss", !!bad);
+    const f = $("orderForm");
+    ["mat1", "mat2", "part"].forEach((n) => f.elements[n].classList.toggle("invalid", !!bad && !f.elements[n].value.trim()));
+  }
+  // 견적서 화면에서 용도가 비어 있어 넘어온 경우: 견적함을 열고 그 칸으로 안내
+  function askUsage(items, buyer) {
+    if (buyer) { const f = $("orderForm"); [["company","company"],["person","person"],["phone","phone"],["bizno","bizno"],["email","email"],["address","address"]].forEach(([k, n]) => { if (buyer[k] && f.elements[n] && !f.elements[n].value) f.elements[n].value = buyer[k]; }); }
+    (items || []).forEach((l) => { if (byId[l.id] && !cart.some((c) => c.id === l.id && c.size === l.size)) cart.push({ id: l.id, size: l.size, qty: l.qty }); });
+    saveCart();
+    show("drawer");
+    markUsage(true);
+    setMsg("먼저 「어디에 쓰시나요?」에서 붙이는 소재 2가지와 부위를 입력한 뒤 다시 요청을 보내 주세요.");
+    try { $("usageBox").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ }
+  }
+  // 사진: 올리기 전에 줄여서(긴 변 1280px, JPEG) 휴대폰 사진도 빠르게 보낸다
+  function shrink(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        const d = c.toDataURL("image/jpeg", 0.72);
+        URL.revokeObjectURL(url);
+        resolve({ name: (file.name || "photo").replace(/\.[^.]+$/, "") + ".jpg", type: "image/jpeg", data: d.split(",")[1], preview: d });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("사진을 읽을 수 없습니다")); };
+      img.src = url;
+    });
+  }
+  function renderPhotos() {
+    const list = $("photoList");
+    if (!list) return;
+    list.innerHTML = photos.map((p, i) => `<div class="ph"><img src="${p.preview}" alt="첨부 사진 ${i + 1}"><button type="button" data-delphoto="${i}" aria-label="사진 ${i + 1} 삭제">삭제</button></div>`).join("");
+    $("photoCount").textContent = photos.length ? `${photos.length}/${MAX_PHOTOS}장 첨부됨` : "";
+  }
+  (() => {
+    const f = $("orderForm");
+    const opt = (a) => a.map((m) => `<option>${esc(m)}</option>`).join("");
+    const box = document.createElement("fieldset");
+    box.className = "usage"; box.id = "usageBox";
+    box.innerHTML = `<legend>어디에 쓰시나요? (필수)</legend>
+      <p class="hint">무엇과 무엇을 붙이는지 알려 주시면 맞는 제품을 정확히 안내드립니다.</p>
+      <label class="u"><span class="qlabel">붙이는 소재 ① *</span><select name="mat1"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
+      <label class="u"><span class="qlabel">붙이는 소재 ② *</span><select name="mat2"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
+      <label class="u"><span class="qlabel">붙이는 부위·용도 *</span><input name="part" maxlength="120" autocomplete="off" placeholder="예: 케이스 덮개와 본체 테두리 접착"></label>
+      <div class="u"><span class="qlabel">사용 환경 (해당되는 것 모두)</span><div class="envs">${ENVS.map((e) => `<label class="chk"><input type="checkbox" name="env" value="${esc(e)}"> ${esc(e)}</label>`).join("")}</div></div>
+      <div class="u" id="photoBox" hidden><span class="qlabel">접착 부위 사진 (선택, 최대 ${MAX_PHOTOS}장)</span>
+        <p class="hint">붙이는 부위가 보이게 2~3장 올려 주시면 더 정확합니다. 사람 얼굴·개인정보·보안 정보가 나오지 않게 찍어 주세요.</p>
+        <input type="file" id="photoInput" accept="image/*" multiple>
+        <div id="photoList" class="photos"></div><p class="hint" id="photoCount"></p></div>`;
+    f.querySelector('textarea[name="memo"]').before(box);
+    box.addEventListener("input", () => { if (usageOk()) markUsage(false); });
+    if (window.TSShare && window.TSShare.photoEnabled()) {
+      $("photoBox").hidden = false;
+      $("photoInput").addEventListener("change", async (e) => {
+        const files = [...e.target.files];
+        e.target.value = "";
+        let skipped = 0;
+        for (const file of files) {
+          if (photos.length >= MAX_PHOTOS) { skipped++; continue; }
+          if (!/^image\//.test(file.type) || file.size > 25 * 1024 * 1024) { skipped++; continue; }
+          try { photos.push(await shrink(file)); } catch (err) { skipped++; }
+        }
+        renderPhotos();
+        if (skipped) setMsg(`사진 ${skipped}장은 올리지 못했습니다(최대 ${MAX_PHOTOS}장, 이미지 파일, 25MB 이하).`);
+      });
+      box.addEventListener("click", (e) => { const d = e.target.closest("[data-delphoto]"); if (d) { photos.splice(+d.dataset.delphoto, 1); renderPhotos(); } });
+    }
+  })();
+  // 견적서 화면(quote.js)이 같은 용도·사진을 함께 보내도록 공유
+  window.TSExtra = { text: usageText, ok: usageOk, askUsage, brief: usageBrief, photos: () => photos.slice() };
   // 안내 문구: 오류는 빨간 박스, 성공은 초록 박스로 눈에 띄게 보인다
   function setMsg(text, ok) {
     const m = $("formMsg");
@@ -235,7 +334,7 @@
   }
   // 견적 요청 메일의 제목·요약(홈페이지 요청 알림이 '견적 요청 N종'을 알아본다)
   function summaryOf() {
-    return `견적 요청 ${cart.length}종 - ${cart.length ? cart.map((l) => `${byId[l.id].model} ${l.size}`).join(", ") : "제품 상담"}`;
+    return `견적 요청 ${cart.length}종 - ${cart.length ? cart.map((l) => `${byId[l.id].model} ${l.size}`).join(", ") : "제품 상담"}${usageBrief()}`;
   }
 
   // ---------- 창 열고 닫기 ----------
@@ -318,8 +417,11 @@
       const label = sendBtn.textContent;
       sendBtn.disabled = true; sendBtn.textContent = "전송 중...";
       try {
-        const r = await window.TSShare.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함");
-        setMsg(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다." : "견적 요청이 접수되었습니다. 확인 후 입력하신 연락처로 회신드리겠습니다.", true);
+        const r = await window.TSShare.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함", photos.slice());
+        setMsg(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다."
+          : r === "nophoto" ? "견적 요청은 접수되었지만 사진은 전송되지 못했습니다. 카카오톡이나 회신 메일로 사진을 보내 주세요."
+          : r === "unsure" ? "견적 요청이 접수되었습니다. 사진 도착은 확인되지 않아 카카오톡으로도 보내 주시면 확실합니다."
+          : "견적 요청이 접수되었습니다." + (photos.length ? ` 사진 ${photos.length}장도 함께 전달되었습니다.` : "") + " 확인 후 입력하신 연락처로 회신드리겠습니다.", true);
         sendBtn.textContent = "접수 완료";
         setTimeout(() => { sendBtn.disabled = false; sendBtn.textContent = label; }, 15000);
         return;
@@ -392,8 +494,9 @@
       const status = TS.guide($("kakaoGuide"), text, copied, opened);
       // 고객이 붙여넣기를 못 해도 요청이 사라지지 않도록 회사 메일로도 접수한다
       try {
-        const r = await TS.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함 - 카카오톡 채팅 문의 예정");
-        status.textContent = r === "dup" ? "✔ 이미 회사 메일로 접수된 요청입니다." : "✔ 요청 내용이 회사 메일로도 접수되었습니다. 카카오톡 전송이 어려워도 입력하신 연락처로 회신드립니다.";
+        const r = await TS.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함 - 카카오톡 채팅 문의 예정", photos.slice());
+        status.textContent = r === "dup" ? "✔ 이미 회사 메일로 접수된 요청입니다."
+          : "✔ 요청 내용이 회사 메일로도 접수되었습니다." + (photos.length ? (r === "nophoto" ? " 사진은 전송되지 못했으니 카톡 채팅에 직접 보내 주세요." : r === "unsure" ? " 사진 도착은 확인되지 않았으니 카톡 채팅에도 보내 주시면 확실합니다." : ` 사진 ${photos.length}장도 함께 전달되었습니다.`) : "") + " 카카오톡 전송이 어려워도 입력하신 연락처로 회신드립니다.";
       } catch (err) { console.error("견적 자동 접수 실패:", err); }
     });
   }

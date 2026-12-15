@@ -28,9 +28,43 @@
   }
   function openKakao() { const w = window.open(C.kakao, "_blank"); if (w) w.opener = null; return !!w; }
   // 요청을 회사 메일로 자동 발송한다. 같은 내용을 10분 안에 다시 보내면 중복 발송하지 않는다("dup"). 실패하면 예외.
-  async function sendRequest(b, text, summary, app) {
+  // 사진 첨부 전송 주소(구글 Apps Script 웹앱, apps_script/견적요청_사진전송.gs). 비어 있으면 사진 칸을 숨기고 EmailJS(사진 없음)로만 보낸다.
+  const PHOTO_ENDPOINT = "";
+  const photoEnabled = () => !!PHOTO_ENDPOINT;
+  const inflight = {};
+  function sendRequest(b, text, summary, app, photos) {
+    // 같은 내용이 전송 중이면 같은 요청을 기다린다(빠르게 두 번 눌러도 1번만 나간다)
+    const k = text + "|" + (photos ? photos.length : 0);
+    if (inflight[k]) return inflight[k];
+    return (inflight[k] = doSend(b, text, summary, app, photos).finally(() => { delete inflight[k]; }));
+  }
+  async function doSend(b, text, summary, app, photos) {
     const now = Date.now();
-    if (sentLog.text === text && now - sentLog.at < 600000) return "dup";
+    photos = photos || [];
+    const key = text + "|" + photos.length;
+    if (sentLog.text === key && now - sentLog.at < 600000) return "dup";
+    let lostPhotos = false;
+    if (photos.length && PHOTO_ENDPOINT) {
+      // 사진은 대표 메일에 '첨부파일'로 도착한다(Apps Script 가 메일을 보낸다). 서버가 거절·실패하면 사진 없이 EmailJS 로 접수한다.
+      // 서버가 받았는지 응답을 읽지 못한 경우에는 다시 보내지 않는다(메일 2통 방지).
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+      let res = null;
+      try {
+        res = await fetch(PHOTO_ENDPOINT, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: ctl.signal,
+          body: JSON.stringify({ company: b.company, person: b.person, phone: b.phone, email: b.email, text, app, photos: photos.map((p) => ({ name: p.name, type: p.type, data: p.data })) }),
+        });
+      } catch (err) { console.error("사진 전송 응답 없음:", err); lostPhotos = true; }
+      clearTimeout(timer);
+      if (res) {
+        let j = null;
+        try { j = await res.json(); } catch (err) { /* 응답을 읽지 못함 */ }
+        if (j && j.ok) { sentLog.text = key; sentLog.at = now; return "ok"; }
+        if (!j) { sentLog.text = key; sentLog.at = now; return "unsure"; }   // 접수 여부 확인 불가: 중복 방지를 위해 다시 보내지 않는다
+        console.error("사진 전송 거부:", j.error); lostPhotos = true;
+      }
+    }
+    if (lostPhotos) text += `\n\n※ 고객이 사진 ${photos.length}장을 첨부했으나 전송에 실패했습니다. 카톡·회신 메일로 사진을 요청해 주세요.`;
     if (!window.emailjs) throw new Error("emailjs 없음");
     emailjs.init(EMAILJS_PUBLIC_KEY);
     await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
@@ -39,8 +73,8 @@
       envText: [b.bizno ? "사업자번호 " + b.bizno : "", b.address ? "납품지 " + b.address : ""].filter(Boolean).join(" / ") || "-",
       app, detail: text, recoLabel: "-",
     });
-    sentLog.text = text; sentLog.at = now;
-    return "ok";
+    sentLog.text = key; sentLog.at = now;
+    return lostPhotos ? "nophoto" : "ok";
   }
   // 카카오톡 채팅은 채널 주소로 내용을 미리 채울 수 없다(카카오 제한). 그래서 복사 + 붙여넣기 순서를 눈에 띄게 안내한다.
   function guide(box, text, copied, opened) {
@@ -67,8 +101,8 @@
     try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ }
     const i = box.querySelector("input"); if (i) i.focus({ preventScroll: true });
   }
-  const consentHtml = (id) => `<label class="consent-card" id="${id}-box"><input type="checkbox" id="${id}"><span><b class="t">개인정보 수집·이용 동의 (필수) — 체크해 주세요</b>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지) 수집·이용에 동의합니다. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 동의하지 않으면 견적 요청이 어렵습니다. 개인 고객은 전화·카카오톡으로 문의해 주세요. <a href="privacy.html" target="_blank" rel="noopener">자세히 보기</a></span></label>`;
-  window.TSShare = { copyNow, openKakao, sendRequest, guide, needConsent, consentHtml };
+  const consentHtml = (id) => `<label class="consent-card" id="${id}-box"><input type="checkbox" id="${id}"><span><b class="t">개인정보 수집·이용 동의 (필수) — 체크해 주세요</b>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지, 붙이는 소재·부위${photoEnabled() ? ", 첨부 사진" : ""}) 수집·이용에 동의합니다. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 동의하지 않으면 견적 요청이 어렵습니다. 개인 고객은 전화·카카오톡으로 문의해 주세요. <a href="privacy.html" target="_blank" rel="noopener">자세히 보기</a></span></label>`;
+  window.TSShare = { copyNow, openKakao, sendRequest, guide, needConsent, consentHtml, photoEnabled };
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const won = (n) => n.toLocaleString("ko-KR") + "원";
   const pad = (n) => String(n).padStart(2, "0");
@@ -213,7 +247,8 @@
     const t = calc();
     const items = t.rows.map((r, i) => `${i + 1}. ${r.p.brand} ${r.p.model} (${r.label})${r.p.overseas ? " [해외배송]" : ""} - 구매 예정 수량 ${r.qty}개${r.price ? ` @ ${won(r.price)}` : ""}`);
     const head = ["[견적 요청]", `회사명: ${b.company}`, `담당자: ${b.person}`, `연락처: ${b.phone}`, b.bizno ? `사업자등록번호: ${b.bizno}` : "", `이메일: ${b.email}`, b.address ? `납품지: ${b.address}` : ""].filter(Boolean);
-    return [...head, "", "[요청 제품]", ...items, ...(t.supply ? [`표시가 합계: ${won(t.supply)} (VAT 별도)`] : [])].join("\n");
+    const ex = window.TSExtra ? window.TSExtra.text() : "";        // 견적함에서 입력한 용도(붙이는 소재·부위·환경)
+    return [...head, "", "[요청 제품]", ...items, ...(t.supply ? [`표시가 합계: ${won(t.supply)} (VAT 별도)`] : []), ...(ex ? ["", ex] : [])].join("\n");
   }
 
   function need(b) {
@@ -240,9 +275,12 @@
     if (!el.querySelector("#qsConsent").checked) { needConsent(el.querySelector("#qsConsent-box")); return note("개인정보 수집·이용에 동의(체크)한 뒤 요청을 보내 주세요."); }
     const b = buyerNow();
     if (!need(b)) return note("요청을 보내려면 빨간 칸을 바르게 입력해 주세요.");
+    // 어디에 쓰는지(붙이는 소재·부위)는 견적함 폼에서 입력한다. 비어 있으면 견적서를 닫고 그 칸으로 안내한다.
+    if (window.TSExtra && !window.TSExtra.ok()) { const keep = lines; close(); window.TSExtra.askUsage(keep, b); return; }
     const text = requestText(b);
     const t0 = calc();
-    const summary = `견적 요청 ${t0.rows.length}종 - ${t0.rows.map((r) => `${r.p.model} ${r.label}`).join(", ")}`;
+    const photos = window.TSExtra ? window.TSExtra.photos() : [];
+    const summary = `견적 요청 ${t0.rows.length}종 - ${t0.rows.map((r) => `${r.p.model} ${r.label}`).join(", ")}${window.TSExtra ? window.TSExtra.brief() : ""}`;
     if (kind === "kakao") {
       // 순서가 중요: ① 복사 ② 카카오톡 창 열기 (열고 나서 복사하면 거부되어 채팅창이 빈 채로 열린다)
       const copying = copyNow(text);
@@ -252,8 +290,8 @@
       note("");
       // 고객이 붙여넣기를 못 해도 요청이 사라지지 않도록 회사 메일로도 접수한다
       try {
-        const r = await sendRequest(b, text, summary, "쇼핑몰 견적함 - 카카오톡 채팅 문의 예정");
-        status.textContent = r === "dup" ? "✔ 이미 회사 메일로 접수된 요청입니다." : "✔ 요청 내용이 회사 메일로도 접수되었습니다. 카카오톡 전송이 어려워도 입력하신 연락처로 회신드립니다.";
+        const r = await sendRequest(b, text, summary, "쇼핑몰 견적함 - 카카오톡 채팅 문의 예정", photos);
+        status.textContent = r === "dup" ? "✔ 이미 회사 메일로 접수된 요청입니다." : "✔ 요청 내용이 회사 메일로도 접수되었습니다." + (photos.length ? (r === "nophoto" ? " 사진은 전송되지 못했으니 카톡 채팅에 직접 보내 주세요." : r === "unsure" ? " 사진 도착은 확인되지 않았으니 카톡 채팅에도 보내 주시면 확실합니다." : " 사진 " + photos.length + "장도 함께 전달되었습니다.") : "") + " 카카오톡 전송이 어려워도 입력하신 연락처로 회신드립니다.";
       } catch (err) { console.error("견적 자동 접수 실패:", err); }
       return;
     }
@@ -264,8 +302,8 @@
       const label = btn.textContent;
       btn.disabled = true; btn.textContent = "전송 중...";
       try {
-        const r = await sendRequest(b, text, summary, "쇼핑몰 견적함");
-        note(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다." : "견적 요청이 접수되었습니다. 확인 후 입력하신 연락처로 회신드리겠습니다.");
+        const r = await sendRequest(b, text, summary, "쇼핑몰 견적함", photos);
+        note(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다." : r === "nophoto" ? "견적 요청은 접수되었지만 사진은 전송되지 못했습니다. 카카오톡이나 회신 메일로 사진을 보내 주세요." : r === "unsure" ? "견적 요청이 접수되었습니다. 사진 도착 여부는 확인되지 않아, 회신 시 사진을 못 받았다고 하면 다시 요청드릴 수 있습니다." : "견적 요청이 접수되었습니다. 확인 후 입력하신 연락처로 회신드리겠습니다.");
         btn.textContent = "접수 완료";
         setTimeout(() => { btn.disabled = false; btn.textContent = label; sending = false; }, 15000);
         return;

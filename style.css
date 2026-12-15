@@ -182,6 +182,21 @@ footer strong { color: #fff; font-size: 15px; }
 /* 개인정보 동의 칸(.consent-card)과 카카오 안내(.kguide)의 모양은 quote.js 가 넣는 스타일을 함께 쓴다 */
 #orderForm .consent-card input{width:26px;min-width:26px;height:26px;padding:0}
 #orderForm .kguide textarea{padding:8px}
+/* 용도(붙이는 소재·부위·환경)와 사진 */
+.usage { border: 2px solid #1f4fd8; border-radius: 12px; padding: 10px 14px 14px; margin: 6px 0; display: grid; gap: 10px; background: #f5f8ff; }
+.usage legend { font-size: 15px; font-weight: 800; color: #1f4fd8; padding: 0 6px; }
+.usage .hint { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+.usage .u { display: grid; gap: 4px; }
+.usage .envs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+.usage .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.3; }
+.usage .chk input { flex: none; width: 20px; min-width: 20px; height: 20px; padding: 0; }
+.usage.miss { border-color: #d92d20; background: #fff0ee; }
+.usage input[type="file"] { border: 1px dashed var(--line); background: #fff; padding: 10px; font-size: 13px; }
+.photos { display: flex; gap: 8px; flex-wrap: wrap; }
+.photos .ph { position: relative; width: 96px; }
+.photos .ph img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.photos .ph button { width: 100%; margin-top: 2px; border: 0; background: none; color: var(--sub); font-size: 12px; text-decoration: underline; cursor: pointer; }
+@media (max-width: 760px) { .usage select, .usage input[name="part"], .preset, #orderForm select, #orderForm input, #orderForm textarea, .kguide textarea { font-size: 16px; } }
 /* 구매 예정 수량 */
 .qrow { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .qlabel { font-size: 12.5px; font-weight: 700; color: var(--ink); }
