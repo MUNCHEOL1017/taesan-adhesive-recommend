@@ -97,8 +97,6 @@
   }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); }
   .field textarea { resize: vertical; min-height: 90px; }
-  .file-drop { border: 1.5px dashed var(--gray-border); border-radius: 10px; padding: 20px; text-align: center; font-size: 13px; color: var(--gray); cursor: pointer; }
-  .file-drop:hover { border-color: var(--red); color: var(--red); }
   #file-name { font-size: 12.5px; color: var(--gray); margin-top: 6px; }
   .form-note { font-size: 12px; color: var(--gray); }
   .submit-msg { display: none; background: #e9f9ee; color: #1b7a3d; border: 1px solid #bfe9cd; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 8px; }
@@ -236,9 +234,6 @@
     <h2 class="section-title">고객이 전달한 접착제 추천 요청</h2>
     <div class="form-wrap" style="grid-template-columns: 1fr;">
       <div class="reco-card" style="background:#fff; border:1px solid var(--gray-border);">
-        <div id="detail-photo-wrap" style="display:none; margin-bottom:16px;">
-          <img id="detail-photo" src="" alt="첨부 사진" style="max-width:100%; border-radius:10px; display:block;" />
-        </div>
         <div id="detail-fields"></div>
       </div>
     </div>
@@ -536,6 +531,7 @@
           <label>접착 부위 사진 (선택)</label>
           <p style="margin:6px 0 0; font-size:14px; color:#555; line-height:1.6;">사진은 이 사이트에서 올리지 않습니다. 접수 후 받으신 회신 메일에 답장으로 첨부하시거나, 카카오톡 채팅창에 바로 보내 주세요. 사진이 있으면 정확도가 높아집니다.</p>
         </div>
+        <p style="margin:10px 0 0; font-size:13px; color:#555; line-height:1.6;">보내기를 누르면 입력하신 회사명·담당자·연락처·이메일(선택)·요청사항이 문의 답변을 위해 이메일 전송 서비스(EmailJS, 미국)를 거쳐 회사로 전달됩니다. 자세한 내용은 <a href="../privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인해 주세요.</p>
         <div class="submit-btn-row">
           <button type="submit" id="submit-btn" class="btn btn-primary btn-lg" style="margin-top:8px;">📧 이메일로 보내기</button>
           <button type="button" id="kakao-share-btn" class="btn btn-kakao btn-lg" style="margin-top:8px;" disabled>💬 카카오톡으로 보내기</button>
@@ -643,13 +639,14 @@
       console.error('Failed to parse inquiry detail:', err);
       return;
     }
+    const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const rows = [
       ['고객사', d.company], ['담당자', d.manager], ['연락처', d.phone], ['이메일', d.email],
       ['적용(APP)', d.app], ['피착재 조합', d.materialText], ['작업 환경', d.envText],
       ['자동 추천 결과', d.recoLabel], ['요청사항', d.detail]
     ];
     document.getElementById('detail-fields').innerHTML = rows.map(([label, value]) =>
-      `<div class="detail-row"><b>${label}</b><span>${value || '-'}</span></div>`
+      `<div class="detail-row"><b>${label}</b><span>${escHtml(value) || '-'}</span></div>`
     ).join('');
     document.getElementById('inquiry-detail-view').style.display = 'block';
     document.getElementById('inquiry-detail-view').scrollIntoView();
@@ -1315,13 +1312,9 @@
 
   const SITE_URL = 'https://taesansolution.co.kr/recommend/';
 
-  function buildDetailUrl(d, imageUrl) {
-    const payload = {
-      company: d.company, manager: d.manager, phone: d.phone, email: d.email,
-      app: d.app, materialText: d.materialText, envText: d.envText,
-      recoLabel: d.recoLabel, detail: d.detail, imageUrl: imageUrl || ''
-    };
-    return SITE_URL + '?inquiry=' + encodeURIComponent(JSON.stringify(payload));
+  // 연락처 등 개인정보를 주소(URL)에 싣지 않는다: 접속 기록·카카오 서버에 남지 않도록 공유 링크는 사이트 주소만 쓴다.
+  function buildDetailUrl() {
+    return SITE_URL;
   }
 
   // 카카오톡 공유는 별도의 독립된 버튼 클릭으로만 실행합니다.
@@ -1343,30 +1336,15 @@
     document.getElementById('kakao-error-msg').classList.remove('show');
     document.getElementById('kakao-msg').classList.remove('show');
 
-    const imageUrl = null; // 사진은 서버에 올리지 않는다(대화창에 직접 첨부)
-
-    const detailUrl = buildDetailUrl(d, imageUrl);
+    const detailUrl = buildDetailUrl();
 
     try {
-      if (imageUrl) {
-        Kakao.Share.sendDefault({
-          objectType: 'feed',
-          content: {
-            title: '[접착제 추천 요청] ' + d.company,
-            description: `${d.manager} (${d.phone}) · 피착재: ${d.materialText} — 자세히 보기에서 전체 내용을 확인하세요.`,
-            imageUrl: imageUrl,
-            link: { mobileWebUrl: detailUrl, webUrl: detailUrl }
-          },
-          buttons: [{ title: '문의 내용 자세히 보기', link: { mobileWebUrl: detailUrl, webUrl: detailUrl } }]
-        });
-      } else {
-        const fallbackNote = `※ 접착 부위 사진은 이 대화창에 직접 첨부해서 보내주세요.`;
-        Kakao.Share.sendDefault({
-          objectType: 'text',
-          text: kakaoTextLines.concat(['', fallbackNote]).join('\n'),
-          link: { mobileWebUrl: detailUrl, webUrl: detailUrl }
-        });
-      }
+      const fallbackNote = `※ 접착 부위 사진은 이 대화창에 직접 첨부해서 보내주세요.`;
+      Kakao.Share.sendDefault({
+        objectType: 'text',
+        text: kakaoTextLines.concat(['', fallbackNote]).join('\n'),
+        link: { mobileWebUrl: detailUrl, webUrl: detailUrl }
+      });
       const kakaoMsg = document.getElementById('kakao-msg');
       kakaoMsg.textContent = '💬 카카오톡 공유 창이 뜨면 보내실 대화상대를 선택해 주세요. 사진은 대화창에 직접 첨부해 주세요.';
       kakaoMsg.classList.add('show');
