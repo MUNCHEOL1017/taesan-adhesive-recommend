@@ -9,3 +9,6 @@ shop/**/private.js
 *판매가_초안*
 *박스입수*
 private.js
+
+link-check-report.json
+serve.ps1
