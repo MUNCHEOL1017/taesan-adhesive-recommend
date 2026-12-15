@@ -244,7 +244,7 @@
     return { mat1: g("mat1"), mat2: g("mat2"), part: g("part"), envs: [...$("orderForm").querySelectorAll('input[name="env"]:checked')].map((i) => i.value) };
   }
   // 소재 두 칸 필수, 부위는 2자 이상(재구매·동일 제품이면 부위 생략 가능)
-  function usageOk() { if (toolsOnly()) return true; const u = usageNow(); const re = u.mat1.startsWith("재구매") || u.mat2.startsWith("재구매"); return !!(u.mat1 && u.mat2 && (re || u.part.length >= 2)); }
+  function usageOk() { return true; }   // 용도 입력은 권장 사항이며 필수가 아니다
   function usageText() {
     const u = usageNow();
     if (!u.mat1 && !u.mat2 && !u.part && !u.envs.length && !photos.length) return "";
@@ -294,11 +294,11 @@
     const opt = (a) => a.map((m) => `<option>${esc(m)}</option>`).join("");
     const box = document.createElement("fieldset");
     box.className = "usage"; box.id = "usageBox";
-    box.innerHTML = `<legend>어디에 쓰시나요? (필수)</legend>
+    box.innerHTML = `<legend>어디에 쓰시나요? (선택, 알려 주시면 정확해요)</legend>
       <p class="hint">무엇과 무엇을 붙이는지 알려 주시면 맞는 제품을 정확히 안내드립니다.</p>
-      <label class="u"><span class="qlabel">붙이는 소재 ① *</span><select name="mat1"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
-      <label class="u"><span class="qlabel">붙이는 소재 ② *</span><select name="mat2"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
-      <label class="u"><span class="qlabel">붙이는 부위·용도 *</span><input name="part" maxlength="120" autocomplete="off" placeholder="예: 케이스 덮개와 본체 테두리 접착"></label>
+      <label class="u"><span class="qlabel">붙이는 소재 ①</span><select name="mat1"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
+      <label class="u"><span class="qlabel">붙이는 소재 ②</span><select name="mat2"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
+      <label class="u"><span class="qlabel">붙이는 부위·용도</span><input name="part" maxlength="120" autocomplete="off" placeholder="예: 케이스 덮개와 본체 테두리 접착"></label>
       <div class="u"><span class="qlabel">사용 환경 (해당되는 것 모두)</span><div class="envs">${ENVS.map((e) => `<label class="chk"><input type="checkbox" name="env" value="${esc(e)}"> ${esc(e)}</label>`).join("")}</div></div>
       <div class="u" id="photoBox" hidden><span class="qlabel">접착 부위 사진 (선택, 최대 ${MAX_PHOTOS}장)</span>
         <p class="hint">붙이는 부위가 보이게 2~3장 올려 주시면 더 정확합니다. 사람 얼굴·개인정보·보안 정보가 나오지 않게 찍어 주세요.</p>
@@ -464,7 +464,7 @@
   }
   $("quoteBtn").addEventListener("click", () => {
     if (!cart.length) { toast("견적함에 제품을 먼저 담아 주세요"); return; }
-    if (window.TSQuote) window.TSQuote.open(cart, buyerFromForm());
+    if (window.TSQuote) window.TSQuote.open(cart, buyerFromForm(), (ls) => { ls.forEach((l, i) => { if (cart[i]) cart[i].qty = l.qty; }); saveCart(); });
   });
   $("copyBtn").addEventListener("click", async () => {
     const f = $("orderForm");
