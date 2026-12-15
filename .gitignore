@@ -12,3 +12,4 @@ private.js
 
 link-check-report.json
 serve.ps1
+scripts/*.py
