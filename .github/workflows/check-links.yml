@@ -1,8 +1,6 @@
 name: Check Product Links
 
 on:
-  schedule:
-    - cron: '0 22 * * 1' # 매주 월요일 07:00 KST
   workflow_dispatch: {}
 
 permissions:
