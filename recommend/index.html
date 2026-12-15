@@ -531,7 +531,7 @@
           <label>접착 부위 사진 (선택)</label>
           <p style="margin:6px 0 0; font-size:14px; color:#555; line-height:1.6;">사진은 이 사이트에서 올리지 않습니다. 접수 후 받으신 회신 메일에 답장으로 첨부하시거나, 카카오톡 채팅창에 바로 보내 주세요. 사진이 있으면 정확도가 높아집니다.</p>
         </div>
-        <p style="margin:10px 0 0; font-size:13px; color:#555; line-height:1.6;">보내기를 누르면 입력하신 회사명·담당자·연락처·이메일(선택)·요청사항이 문의 답변을 위해 이메일 전송 서비스(EmailJS, 미국)를 거쳐 회사로 전달됩니다. 자세한 내용은 <a href="../privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인해 주세요.</p>
+        <label style="display:flex; gap:8px; align-items:flex-start; margin:10px 0 0; font-size:13px; color:#555; line-height:1.6;"><input type="checkbox" id="consent-agree" required style="flex:none; width:18px; height:18px; margin-top:3px;"><span>(필수) 입력하신 회사명·담당자·연락처·이메일(선택)·요청사항이 문의 답변을 위해 이메일 전송 서비스(EmailJS·Google, 미국)로 전송되어 회사로 전달되는 것에 동의합니다(국외 이전). 보유: 상담 종료 후 1년. 동의하지 않으면 이 양식으로 문의할 수 없으며 전화·카카오톡으로 문의할 수 있습니다. <a href="../privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
         <div class="submit-btn-row">
           <button type="submit" id="submit-btn" class="btn btn-primary btn-lg" style="margin-top:8px;">📧 이메일로 보내기</button>
           <button type="button" id="kakao-share-btn" class="btn btn-kakao btn-lg" style="margin-top:8px;" disabled>💬 카카오톡으로 보내기</button>
@@ -1016,7 +1016,7 @@
   }
 
   function naverLowestPriceUrl(productName) {
-    return `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(productName)}&sort=price_asc`;
+    return `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(productName)}`;
   }
 
   // GitHub Actions가 하루 1회 네이버 검색(쇼핑) API로 갱신하는 실제 최저가 데이터.
@@ -1278,6 +1278,8 @@
 
   document.getElementById('inquiry-form').addEventListener('submit', function (e) {
     e.preventDefault();
+    const agree = document.getElementById('consent-agree');
+    if (agree && !agree.checked) { agree.reportValidity(); return; }
     const d = collectInquiryData();
     const submitBtn = document.getElementById('submit-btn');
 

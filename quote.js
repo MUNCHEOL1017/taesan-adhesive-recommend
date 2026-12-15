@@ -94,8 +94,9 @@
     const body = t.rows.map((r, i) => `<tr><td>${i + 1}</td><td class="l"><b>${esc(r.p.brand)} ${esc(r.p.model)}</b><span class="sub">${esc(r.p.title)}${r.p.overseas ? " · 해외배송" : ""}</span></td><td>${esc(r.label)}${r.box ? `<span class="sub">1박스 ${r.box}개</span>` : ""}</td><td class="r">${r.price ? won(r.price) : "견적 시 안내"}</td><td>${r.qty}</td><td class="r">${r.price ? won(r.price * r.qty) : "견적 시 안내"}</td></tr>`).join("");
     return `
     <div class="qs-bar"><button class="btn primary" type="button" data-qs="print">인쇄 / PDF 저장</button><button class="btn light" type="button" data-qs="mail">이 견적으로 요청 보내기(메일)</button>${C.kakao ? `<button class="btn kakao" type="button" data-qs="kakao">카카오톡으로 요청</button>` : ""}<span class="grow"></span><button class="btn light" type="button" data-qs="close">닫기</button></div>
+    <label class="qs-consent" style="display:flex;gap:8px;align-items:flex-start;max-width:860px;margin:8px auto;color:#fff;font-size:12.5px;line-height:1.6"><input type="checkbox" id="qsConsent" style="flex:none;width:18px;height:18px;margin-top:3px"><span>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지) 수집·이용에 동의합니다. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 요청 전에 체크해 주세요. 개인 고객은 전화·카카오톡으로 문의해 주세요.</span></label>
     <div class="qs-paper">
-      <h2>견 적 서</h2><p>(Estimate Sheet)</p>
+      <h2>${t.supply ? "견 적 서" : "견적 요청서"}</h2><p>${t.supply ? "(Estimate Sheet)" : "(Quote Request)"}</p>
       <div class="qs-date">견적제출일 : ${dateText()}</div>
       <div class="qs-guide" id="qsGuide">✏️ <span>노란색 칸에 구매자 정보를 입력해 주세요. <u>6개 항목(*) 모두 필수</u>입니다.</span></div>
       <div class="qs-parties">
@@ -109,14 +110,14 @@
           <div class="qs-row"><b>주 소</b><span>${esc(C.address)}</span></div>
         </div>
       </div>
-      <p class="qs-hello">귀하(귀사)께서 선택하신 내용의 견적을 아래와 같이 제출합니다. 감사합니다.</p>
+      <p class="qs-hello">${t.supply ? "귀하(귀사)께서 선택하신 내용의 견적을 아래와 같이 제출합니다. 감사합니다." : "선택하신 제품을 아래와 같이 정리했습니다. 단가·납기는 확인 후 정식 견적서로 안내드립니다."}</p>
       <table class="qs-table"><thead><tr><th>순번</th><th>상품명</th><th>규격/포장단위</th><th>단가</th><th>수량</th><th>합계</th></tr></thead><tbody>${body}</tbody></table>
       <div class="qs-total">${t.supply ? `공급가액 ${won(t.supply)} + 부가세(10%) ${won(t.vat)}<br>합계 (VAT 포함) <b class="big">${won(t.total)}</b>` : `단가·합계는 확인 후 정식 견적서로 안내드립니다.`}${t.supply && t.ask ? `<br><span style="font-size:12px;color:#5d667a">견적 시 안내 ${t.ask}건은 위 금액에 포함되지 않았습니다.</span>` : ""}</div>
-      <div class="qs-ship">📦 낱개 구매 시 배송비 별도</div>
+      <div class="qs-ship">📦 ${esc(S.shippingNote || "배송비는 견적 시 안내")}</div>
       <ul class="qs-note">
         <li>단가는 부가세 별도이며 환율·제조사 사정에 따라 변동될 수 있습니다.</li>
         <li>본 문서는 요청 제품을 정리한 참고용입니다. 재고·납기·확정 단가가 담긴 정식 견적서는 요청을 보내 주시면 발송해 드립니다.</li>
-        <li>견적 유효기간: 견적제출일로부터 15일.</li>
+        ${t.supply ? "<li>견적 유효기간: 견적제출일로부터 15일.</li>" : ""}
         <li>문의: ${esc(C.phone)} · ${esc(C.email)}</li>
       </ul>
     </div>`;
@@ -155,6 +156,7 @@
   async function act(kind) {
     if (kind === "close") return close();
     if (kind === "print") { window.print(); return; }
+    if (kind !== "print" && !el.querySelector("#qsConsent").checked) return note("개인정보 수집·이용에 동의(체크)한 뒤 요청을 보내 주세요.");
     const b = buyerNow();
     if (!need(b)) return note("요청을 보내려면 빨간 칸을 바르게 입력해 주세요.");
     const text = requestText(b);
