@@ -1,9 +1,12 @@
 /* 견적서 바로 출력: 견적함(또는 제품 하나)의 내용을 견적서 양식으로 보여 주고, 인쇄·PDF 저장·요청 보내기를 지원합니다.
-   서버로 보내는 것이 없고 입력한 내용은 저장하지 않습니다. window.TSQuote.open(lines, buyer) 로 엽니다.
+   '요청 보내기'를 누르면 입력 내용이 EmailJS를 거쳐 회사 메일로 전달됩니다(그 외 저장·전송 없음). window.TSQuote.open(lines, buyer) 로 엽니다.
    lines: [{ id, size, qty }], buyer: { company, person, phone, bizno, email, address } (모두 선택) */
 (() => {
   "use strict";
   const S = window.SHOP, C = S.company, B = window.BOX || {};
+  // 견적 요청 자동 발송(EmailJS). 추천 도구(/recommend/)와 같은 계정·템플릿을 쓴다(공개키는 원래 공개용 값).
+  const EMAILJS_PUBLIC_KEY = "FKLgdNe2AH-a3OEIn", EMAILJS_SERVICE_ID = "service_vnb6yee", EMAILJS_TEMPLATE_ID = "template_x0yle5n";
+  let sending = false;
   const byId = Object.fromEntries(S.products.map((p) => [p.id, p]));
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const won = (n) => n.toLocaleString("ko-KR") + "원";
@@ -93,7 +96,7 @@
     const f = (name, label, ph, req) => `<div class="qs-row"><b>${label}${req ? "<i>*</i>" : ""}</b><input data-b="${name}" value="${esc((buyer || {})[name] || "")}" placeholder="${ph || ""}" autocomplete="off"></div>`;
     const body = t.rows.map((r, i) => `<tr><td>${i + 1}</td><td class="l"><b>${esc(r.p.brand)} ${esc(r.p.model)}</b><span class="sub">${esc(r.p.title)}${r.p.overseas ? " · 해외배송" : ""}</span></td><td>${esc(r.label)}${r.box ? `<span class="sub">1박스 ${r.box}개</span>` : ""}</td><td class="r">${r.price ? won(r.price) : "견적 시 안내"}</td><td>${r.qty}</td><td class="r">${r.price ? won(r.price * r.qty) : "견적 시 안내"}</td></tr>`).join("");
     return `
-    <div class="qs-bar"><button class="btn primary" type="button" data-qs="print">인쇄 / PDF 저장</button><button class="btn light" type="button" data-qs="mail">이 견적으로 요청 보내기(메일)</button>${C.kakao ? `<button class="btn kakao" type="button" data-qs="kakao">카카오톡으로 요청</button>` : ""}<span class="grow"></span><button class="btn light" type="button" data-qs="close">닫기</button></div>
+    <div class="qs-bar"><button class="btn primary" type="button" data-qs="print">인쇄 / PDF 저장</button><button class="btn light" type="button" data-qs="mail">이 견적으로 요청 보내기</button>${C.kakao ? `<button class="btn kakao" type="button" data-qs="kakao">카카오톡으로 요청</button>` : ""}<span class="grow"></span><button class="btn light" type="button" data-qs="close">닫기</button></div>
     <label class="qs-consent" style="display:flex;gap:8px;align-items:flex-start;max-width:860px;margin:8px auto;color:#fff;font-size:12.5px;line-height:1.6"><input type="checkbox" id="qsConsent" style="flex:none;width:18px;height:18px;margin-top:3px"><span>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지) 수집·이용에 동의합니다. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 요청 전에 체크해 주세요. 개인 고객은 전화·카카오톡으로 문의해 주세요.</span></label>
     <div class="qs-paper">
       <h2>${t.supply ? "견 적 서" : "견적 요청서"}</h2><p>${t.supply ? "(Estimate Sheet)" : "(Quote Request)"}</p>
@@ -160,6 +163,32 @@
     const b = buyerNow();
     if (!need(b)) return note("요청을 보내려면 빨간 칸을 바르게 입력해 주세요.");
     const text = requestText(b);
+    if (kind === "mail" && window.emailjs && !sending) {
+      // 자동 발송(EmailJS): 고객 PC에 메일 프로그램이 없어도 대표 메일함으로 바로 도착한다. 실패하면 아래 mailto 로 넘어간다.
+      sending = true;
+      const btn = el.querySelector('[data-qs="mail"]');
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = "전송 중...";
+      try {
+        const t = calc();
+        const names = t.rows.map((r) => `${r.p.model} ${r.label}`).join(", ");
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          company: b.company, manager: b.person, phone: b.phone, email: b.email,
+          materialText: `견적 요청 ${t.rows.length}종 - ${names}`.slice(0, 200),
+          envText: [b.bizno ? "사업자번호 " + b.bizno : "", b.address ? "납품지 " + b.address : ""].filter(Boolean).join(" / ") || "-",
+          app: "쇼핑몰 견적함", detail: text, recoLabel: "-",
+        });
+        note("견적 요청이 접수되었습니다. 확인 후 입력하신 연락처로 회신드리겠습니다.");
+        btn.textContent = "접수 완료";
+        setTimeout(() => { btn.disabled = false; btn.textContent = label; sending = false; }, 15000);
+        return;
+      } catch (err) {
+        console.error("견적 자동 발송 실패:", err);
+        btn.disabled = false; btn.textContent = label; sending = false;
+        note("자동 전송에 실패해 메일 프로그램을 엽니다. 열리지 않으면 '카카오톡으로 요청' 또는 전화(" + C.phone + ")를 이용해 주세요.");
+      }
+    }
     if (kind === "mail") {
       const subject = "견적 요청 - " + b.company;
       const mk = (body) => `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
