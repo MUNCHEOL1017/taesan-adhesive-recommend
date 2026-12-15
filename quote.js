@@ -29,7 +29,7 @@
   function openKakao() { const w = window.open(C.kakao, "_blank"); if (w) w.opener = null; return !!w; }
   // 요청을 회사 메일로 자동 발송한다. 같은 내용을 10분 안에 다시 보내면 중복 발송하지 않는다("dup"). 실패하면 예외.
   // 사진 첨부 전송 주소(구글 Apps Script 웹앱, apps_script/견적요청_사진전송.gs). 비어 있으면 사진 칸을 숨기고 EmailJS(사진 없음)로만 보낸다.
-  const PHOTO_ENDPOINT = "";
+  const PHOTO_ENDPOINT = "https://script.google.com/macros/s/AKfycbwx0dsAjL3sXZiVP31m6w2UiV-Gk3FepSxyQPeUQPTd2NkPopj2eE6CrjUBpbOa6CN8kg/exec";
   const photoEnabled = () => !!PHOTO_ENDPOINT;
   const inflight = {};
   function sendRequest(b, text, summary, app, photos) {
