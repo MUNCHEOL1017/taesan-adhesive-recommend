@@ -209,3 +209,7 @@ footer strong { color: #fff; font-size: 15px; }
 /* 안내 문구: 오류는 빨간 박스, 성공은 초록 박스 */
 .msg:not(:empty) { padding: 9px 12px; border-radius: 8px; background: #fff0ee; color: #b42318; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
 .msg.ok:not(:empty) { background: #e8f6ee; color: #0b6b3a; }
+.about { margin-top: 28px; color: var(--sub); font-size: 14px; line-height: 1.8; }
+.about h2 { font-size: 17px; margin: 0 0 8px; color: var(--ink, #1a1a1a); }
+.about p { margin: 0 0 6px; }
+.about a { color: inherit; font-weight: 700; }
