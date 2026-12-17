@@ -10,7 +10,6 @@
   const state = { cat: "all", q: "", sort: "rec" };
   let cart = loadCart();
 
-
   function loadCart() {
     try {
       return (JSON.parse(localStorage.getItem(CART_KEY)) || []).filter((l) => byId[l.id] && byId[l.id].sizes.some((s) => s.label === l.size));
@@ -19,14 +18,12 @@
     }
   }
 
-
   // ---------- 제품 사진 ----------
   function art(p) {
     return p.img
       ? `<img src="${esc(p.img)}" alt="${esc(p.brand + " " + p.model)}" loading="lazy">`
       : `<span class="noimg">사진 준비 중</span>`;
   }
-
 
   // ---------- 검색 ----------
   const norm = (v) => v.toLowerCase().replace(/록타이트/g, "loctite").replace(/테크노멜트/g, "technomelt").replace(/헨켈|henkel/g, "").replace(/[\s\-_]/g, "");
@@ -39,21 +36,17 @@
     return hay.includes(need) || alt.includes(need) || need.replace("loctite", "").length > 1 && hay.includes(need.replace("loctite", ""));
   }
 
-
   const featOf = (p) => (window.FEATURES || {})[p.id] || { cert: [], key: p.tags };
   const featHtml = (p) => `<div class="tags">${p.overseas ? '<i class="sea">해외배송</i>' : ""}${featOf(p).cert.map((t) => `<i class="cert">${esc(t)}</i>`).join("")}${featOf(p).key.map((t) => `<i>${esc(t)}</i>`).join("")}</div>`;
-
 
   function priceHtml(size) {
     return size.price ? `<span class="price">${won(size.price)}<small>VAT 별도</small></span>` : `<span class="price ask">견적 시 안내</span>`;
   }
 
-
   function renderChips() {
     const all = [{ id: "all", name: "전체", desc: S.products.length + "종" }].concat(S.categories);
     $("chips").innerHTML = all.map((c) => `<button type="button" class="chip${state.cat === c.id ? " on" : ""}" data-cat="${c.id}"><strong>${esc(c.name)}</strong><span>${esc(c.desc)}</span></button>`).join("");
   }
-
 
   function renderGrid() {
     let list = S.products.filter((p) => (state.cat === "all" || p.cat === state.cat) && matches(p, state.q));
@@ -78,13 +71,10 @@
     $("askMissing").href = mail("제품 문의: " + state.q, `찾는 제품: ${state.q}\n회사명:\n담당자:\n연락처:\n`);
   }
 
-
   const mail = (subject, body) => `mailto:${C.email}?subject=${encodeURIComponent("[태산솔루션] " + subject)}&body=${encodeURIComponent(body)}`;
-
 
   // ---------- 상세 창 ----------
   const boxQty = (id, size) => ((window.BOX || {})[id] || {})[size];
-
 
   function detailHtml(p) {
     const d = (window.DETAILS || {})[p.id];
@@ -103,7 +93,6 @@
         <section><h4>사용 방법</h4><ol>${list(d.how)}</ol></section>
       </div>`;
   }
-
 
   function openModal(id) {
     const p = byId[id];
@@ -141,6 +130,321 @@
       }
       const step = e.target.closest("[data-step]");
       if (step) $("mQty").value = Math.max(1, (parseInt($("mQty").value, 10) || 1) + +step.dataset.step);
+      if (e.target.id === "mQuote" && window.TSQuote) {
+        window.TSQuote.open([{ id: p.id, size: size.label, qty: Math.max(1, parseInt($("mQty").value, 10) || 1) }], buyerFromForm());
+      }
+      if (e.target.id === "mAdd") {
+        addToCart(p.id, size.label, Math.max(1, parseInt($("mQty").value, 10) || 1));
+        close();
+        toast(`${p.model} ${size.label} 담았습니다`);
+      }
+    };
+  }
+
+  // ---------- 견적함 ----------
+  // 구매 예정 수량 빠른 선택(직접 입력도 가능)
+  const PRESETS = [1, 5, 10, 20, 50, 100, 200, 500, 1000];
+  const presetSelect = (attr) => `<select class="preset" ${attr} aria-label="구매 예정 수량 빠른 선택"><option value="">빠른 선택</option>${PRESETS.map((n) => `<option value="${n}">${n.toLocaleString("ko-KR")}개</option>`).join("")}</select>`;
+  function addToCart(id, size, qty) {
+    const line = cart.find((l) => l.id === id && l.size === size);
+    if (line) line.qty += qty;
+    else cart.push({ id, size, qty });
+    saveCart();
+  }
+
+  function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    renderCart();
+  }
+
+  const sizeOf = (l) => byId[l.id].sizes.find((s) => s.label === l.size);
+
+  function totals() {
+    let sum = 0, ask = 0;
+    cart.forEach((l) => { const pr = sizeOf(l).price; if (pr) sum += pr * l.qty; else ask += 1; });
+    return { sum, ask };
+  }
+
+  function renderCart() {
+    $("cartCount").textContent = cart.length;
+    $("cartList").innerHTML = cart.length ? cart.map((l, i) => {
+      const p = byId[l.id], pr = sizeOf(l).price;
+      return `<div class="line">
+        <div><strong>${esc(p.brand)} ${esc(p.model)}</strong><div class="meta">${p.overseas ? "해외배송 · " : ""}${esc(l.size)} · ${pr ? won(pr * l.qty) : "견적 시 안내"}</div></div>
+        <button type="button" class="del" data-del="${i}">삭제</button>
+        <div class="qrow"><span class="qlabel">구매 예정 수량</span><div class="qty"><button type="button" data-line="${i}" data-d="-1" aria-label="줄이기">−</button><input type="number" min="1" value="${l.qty}" data-qty="${i}" aria-label="구매 예정 수량"><button type="button" data-line="${i}" data-d="1" aria-label="늘리기">+</button></div>${presetSelect(`data-preset="${i}"`)}</div>
+      </div>`;
+    }).join("") : `<p class="sum">담은 제품이 없습니다. 제품 없이 문의만 보내셔도 됩니다.</p>`;
+    const t = totals();
+    $("cartSum").innerHTML = cart.length ? `${t.sum ? `표시가 합계 <b>${won(t.sum)}</b> (VAT 별도)<br>` : ""}${t.ask ? `단가는 견적서로 안내드립니다.<br>` : ""}${esc(S.shippingNote)}` : "";
+  }
+
+  function orderText(f) {
+    const lines = cart.map((l, i) => {
+      const p = byId[l.id], pr = sizeOf(l).price;
+      return `${i + 1}. ${p.brand} ${p.model} (${l.size})${p.overseas ? " [해외배송]" : ""} - 구매 예정 수량 ${l.qty}개${pr ? ` @ ${won(pr)}` : ""}`;
+    });
+    const t = totals();
+    return [
+      "[견적 요청]",
+      `회사명: ${f.company.value.trim()}`,
+      `담당자: ${f.person.value.trim()}`,
+      `연락처: ${f.phone.value.trim()}`,
+      `사업자등록번호: ${f.bizno.value.trim()}`,
+      `이메일: ${f.email.value.trim()}`,
+      `납품지: ${f.address.value.trim()}`,
+      "",
+      "[요청 제품]",
+      lines.length ? lines.join("\n") : "(제품 상담 요청)",
+      t.sum ? `표시가 합계: ${won(t.sum)} (VAT 별도)` : "",
+      f.plan && f.plan.value ? `구매 주기: ${f.plan.value}` : "",
+      ...(usageText() ? ["", usageText()] : []),
+      "",
+      "[요청사항]",
+      f.memo.value.trim() || "-",
+    ].join("\n").replace(/\n{3,}/g, "\n\n");
+  }
+
+  function validate(f) {
+    let empty = false;
+    ["company", "person", "phone", "bizno", "email", "address"].forEach((n) => {
+      const bad = !f[n].value.trim();
+      f[n].classList.toggle("invalid", bad);
+      if (bad) empty = true;
+    });
+    const biz = f.bizno.value.trim(), mailAddr = f.email.value.trim();
+    const badBiz = biz !== "" && biz.replace(/\D/g, "").length !== 10;
+    const badMail = mailAddr !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailAddr);
+    const noConsent = !f.consent.checked;
+    const noUse = !usageOk();
+    if (badBiz) f.bizno.classList.add("invalid");
+    if (badMail) f.email.classList.add("invalid");
+    markUsage(noUse);
+    setMsg(empty ? "회사명·담당자·연락처·사업자등록번호·이메일·납품지를 모두 입력해 주세요."
+      : badBiz ? "사업자등록번호는 숫자 10자리입니다(예: 123-45-67890)."
+      : badMail ? "이메일 주소를 확인해 주세요(예: name@company.com)."
+      : noUse ? "「어디에 쓰시나요?」에서 붙이는 소재 2가지와 붙이는 부위를 입력해 주세요(소재를 모르면 '잘 모르겠음'을 고르고, 부위는 한 줄로 적어 주세요)."
+      : noConsent ? "위 노란 칸의 「개인정보 수집·이용 동의」를 체크해 주세요." : "");
+    $("consentBox").classList.toggle("miss", false);
+    if (noUse && !empty && !badBiz && !badMail) { try { $("usageBox").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ } }
+    else if (noConsent && !empty && !badBiz && !badMail && window.TSShare) window.TSShare.needConsent($("consentBox"));
+    else if (noConsent && window.TSShare) $("consentBox").classList.add("miss");
+    return !empty && !badBiz && !badMail && !noUse && !noConsent;
+  }
+
+  // ---------- 용도(붙이는 소재·부위·환경)와 사진 ----------
+  const MATERIALS = ["금속(철·스테인리스)", "알루미늄", "플라스틱(ABS·PC·아크릴)", "PP·PE(붙기 어려운 플라스틱)", "PVC", "고무(EPDM·실리콘 등)", "유리", "세라믹", "목재", "종이·박스", "직물·가죽", "기타", "잘 모르겠음", "재구매(이전과 동일)"];
+  const ENVS = ["고온(80℃ 이상)", "저온", "물·습기", "기름·약품", "진동·충격", "야외(자외선)"];
+  const MAX_PHOTOS = 3;
+  const photos = [];
+  const toolsOnly = () => cart.length > 0 && cart.every((l) => byId[l.id].cat === "tool");
+  function usageNow() {
+    const el = $("orderForm").elements;
+    const g = (n) => (el[n] ? el[n].value.trim() : "");
+    return { mat1: g("mat1"), mat2: g("mat2"), part: g("part"), envs: [...$("orderForm").querySelectorAll('input[name="env"]:checked')].map((i) => i.value) };
+  }
+  // 소재 두 칸 필수, 부위는 2자 이상(재구매·동일 제품이면 부위 생략 가능)
+  function usageOk() { return true; }   // 용도 입력은 권장 사항이며 필수가 아니다
+  function usageText() {
+    const u = usageNow();
+    if (!u.mat1 && !u.mat2 && !u.part && !u.envs.length && !photos.length) return "";
+    return ["[용도 - 무엇을 붙이나요]", `붙이는 소재: ${u.mat1 || "-"} + ${u.mat2 || "-"}`, `붙이는 부위·용도: ${u.part || "-"}`, `사용 환경: ${u.envs.length ? u.envs.join(", ") : "-"}`, photos.length ? `첨부 사진: ${photos.length}장` : ""].filter(Boolean).join("\n");
+  }
+  function usageBrief() { const u = usageNow(); return u.mat1 || u.mat2 ? ` / 소재 ${u.mat1 || "-"}+${u.mat2 || "-"}` : ""; }
+  function markUsage(bad) {
+    const box = $("usageBox");
+    box.classList.toggle("miss", !!bad);
+    const f = $("orderForm");
+    ["mat1", "mat2", "part"].forEach((n) => f.elements[n].classList.toggle("invalid", !!bad && !f.elements[n].value.trim()));
+  }
+  // 견적서 화면에서 용도가 비어 있어 넘어온 경우: 견적함을 열고 그 칸으로 안내
+  function askUsage(items, buyer) {
+    if (buyer) { const f = $("orderForm"); [["company","company"],["person","person"],["phone","phone"],["bizno","bizno"],["email","email"],["address","address"]].forEach(([k, n]) => { if (buyer[k] && f.elements[n] && !f.elements[n].value) f.elements[n].value = buyer[k]; }); }
+    (items || []).forEach((l) => { if (byId[l.id] && !cart.some((c) => c.id === l.id && c.size === l.size)) cart.push({ id: l.id, size: l.size, qty: l.qty }); });
+    saveCart();
+    show("drawer");
+    markUsage(true);
+    setMsg("먼저 「어디에 쓰시나요?」에서 붙이는 소재 2가지와 부위를 입력한 뒤 다시 요청을 보내 주세요.");
+    try { $("usageBox").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ }
+  }
+  // 사진: 올리기 전에 줄여서(긴 변 1280px, JPEG) 휴대폰 사진도 빠르게 보낸다
+  function shrink(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        const d = c.toDataURL("image/jpeg", 0.72);
+        URL.revokeObjectURL(url);
+        resolve({ name: (file.name || "photo").replace(/\.[^.]+$/, "") + ".jpg", type: "image/jpeg", data: d.split(",")[1], preview: d });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("사진을 읽을 수 없습니다")); };
+      img.src = url;
+    });
+  }
+  function renderPhotos() {
+    const list = $("photoList");
+    if (!list) return;
+    list.innerHTML = photos.map((p, i) => `<div class="ph"><img src="${p.preview}" alt="첨부 사진 ${i + 1}"><button type="button" data-delphoto="${i}" aria-label="사진 ${i + 1} 삭제">삭제</button></div>`).join("");
+    $("photoCount").textContent = photos.length ? `${photos.length}/${MAX_PHOTOS}장 첨부됨` : "";
+  }
+  (() => {
+    const f = $("orderForm");
+    const opt = (a) => a.map((m) => `<option>${esc(m)}</option>`).join("");
+    const box = document.createElement("fieldset");
+    box.className = "usage"; box.id = "usageBox";
+    box.innerHTML = `<legend>어디에 쓰시나요? (선택, 알려 주시면 정확해요)</legend>
+      <p class="hint">무엇과 무엇을 붙이는지 알려 주시면 맞는 제품을 정확히 안내드립니다.</p>
+      <label class="u"><span class="qlabel">붙이는 소재 ①</span><select name="mat1"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
+      <label class="u"><span class="qlabel">붙이는 소재 ②</span><select name="mat2"><option value="">선택해 주세요</option>${opt(MATERIALS)}</select></label>
+      <label class="u"><span class="qlabel">붙이는 부위·용도</span><input name="part" maxlength="120" autocomplete="off" placeholder="예: 케이스 덮개와 본체 테두리 접착"></label>
+      <div class="u"><span class="qlabel">사용 환경 (해당되는 것 모두)</span><div class="envs">${ENVS.map((e) => `<label class="chk"><input type="checkbox" name="env" value="${esc(e)}"> ${esc(e)}</label>`).join("")}</div></div>
+      <div class="u" id="photoBox" hidden><span class="qlabel">접착 부위 사진 (선택, 최대 ${MAX_PHOTOS}장)</span>
+        <p class="hint">붙이는 부위가 보이게 2~3장 올려 주시면 더 정확합니다. 사람 얼굴·개인정보·보안 정보가 나오지 않게 찍어 주세요.</p>
+        <input type="file" id="photoInput" accept="image/*" multiple>
+        <div id="photoList" class="photos"></div><p class="hint" id="photoCount"></p></div>`;
+    f.querySelector('textarea[name="memo"]').before(box);
+    box.addEventListener("input", () => { if (usageOk()) markUsage(false); });
+    if (window.TSShare && window.TSShare.photoEnabled()) {
+      $("photoBox").hidden = false;
+      $("photoInput").addEventListener("change", async (e) => {
+        const files = [...e.target.files];
+        e.target.value = "";
+        let skipped = 0;
+        for (const file of files) {
+          if (photos.length >= MAX_PHOTOS) { skipped++; continue; }
+          if (!/^image\//.test(file.type) || file.size > 25 * 1024 * 1024) { skipped++; continue; }
+          try { photos.push(await shrink(file)); } catch (err) { skipped++; }
+        }
+        renderPhotos();
+        if (skipped) setMsg(`사진 ${skipped}장은 올리지 못했습니다(최대 ${MAX_PHOTOS}장, 이미지 파일, 25MB 이하).`);
+      });
+      box.addEventListener("click", (e) => { const d = e.target.closest("[data-delphoto]"); if (d) { photos.splice(+d.dataset.delphoto, 1); renderPhotos(); } });
+    }
+  })();
+  // 견적서 화면(quote.js)이 같은 용도·사진을 함께 보내도록 공유
+  window.TSExtra = { text: usageText, ok: usageOk, askUsage, brief: usageBrief, photos: () => photos.slice() };
+  // 안내 문구: 오류는 빨간 박스, 성공은 초록 박스로 눈에 띄게 보인다
+  function setMsg(text, ok) {
+    const m = $("formMsg");
+    m.textContent = text;
+    m.classList.toggle("ok", !!ok);
+    if (text) { try { m.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) { /* 무시 */ } }
+  }
+  // 견적 요청 메일의 제목·요약(홈페이지 요청 알림이 '견적 요청 N종'을 알아본다)
+  function summaryOf() {
+    return `견적 요청 ${cart.length}종 - ${cart.length ? cart.map((l) => `${byId[l.id].model} ${l.size}`).join(", ") : "제품 상담"}${usageBrief()}`;
+  }
+
+  // ---------- 창 열고 닫기 ----------
+  let lastFocus = null;
+  function show(id) {
+    lastFocus = document.activeElement;
+    $("scrim").hidden = false;
+    const el = $(id);
+    el.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (id === "drawer") { el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); }
+    el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });          // 화면 읽기·키보드 사용자를 위해 창 안으로 포커스 이동
+  }
+  function close() {
+    const wasOpen = !$("modal").hidden || !$("drawer").hidden;
+    $("scrim").hidden = $("modal").hidden = $("drawer").hidden = true;
+    document.body.style.overflow = "";
+    if (wasOpen && lastFocus && document.contains(lastFocus)) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+    lastFocus = null;
+  }
+  // Tab 키가 열린 창 밖으로 나가지 않게 한다
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const box = !$("modal").hidden ? $("modal") : !$("drawer").hidden ? $("drawer") : null;
+    if (!box) return;
+    const items = [...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter((n) => n.offsetParent !== null && !n.hidden);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  let toastTimer;
+  function toast(text) {
+    $("toast").textContent = text;
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("toast").hidden = true; }, 1800);
+  }
+
+  document.addEventListener("click", (e) => {
+    const open = e.target.closest("[data-open]");
+    if (open) openModal(open.dataset.open);
+    const chip = e.target.closest("[data-cat]");
+    if (chip) { state.cat = chip.dataset.cat; renderChips(); renderGrid(); }
+    if (e.target.closest("[data-close]") || e.target.id === "scrim") close();
+    const d = e.target.closest("[data-line]");
+    if (d) { const l = cart[+d.dataset.line]; l.qty = Math.max(1, l.qty + +d.dataset.d); saveCart(); }
+    const del = e.target.closest("[data-del]");
+    if (del) { cart.splice(+del.dataset.del, 1); saveCart(); }
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.name === "consent" || (e.target.id && e.target.id.endsWith("Consent"))) {
+      const box = e.target.closest(".consent-card");
+      if (box && e.target.checked) { box.classList.remove("miss"); if (e.target.name === "consent") setMsg(""); }
+    }
+    if (e.target.dataset.preset !== undefined && e.target.value) {
+      cart[+e.target.dataset.preset].qty = parseInt(e.target.value, 10) || 1;
+      saveCart();
+      return;
+    }
+    if (e.target.dataset.qty !== undefined) {
+      cart[+e.target.dataset.qty].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+      saveCart();
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); if (state.q) { state.cat = "all"; renderChips(); } renderGrid(); });
+  $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") $("products").scrollIntoView(); });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
+  $("cartBtn").addEventListener("click", () => show("drawer"));
+  $("orderForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (!validate(f)) return;
+    const text = orderText(f);
+    // 자동 발송(EmailJS): 고객 PC에 메일 프로그램이 없어도 대표 메일함으로 바로 도착한다. 실패하면 아래 메일 프로그램 방식으로 넘어간다.
+    const sendBtn = f.querySelector('button[type="submit"]');
+    if (window.TSShare && window.emailjs && !sendBtn.disabled) {
+      const label = sendBtn.textContent;
+      sendBtn.disabled = true; sendBtn.textContent = "전송 중...";
+      try {
+        const r = await window.TSShare.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함", photos.slice());
+        setMsg(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다."
+          : r === "nophoto" ? "견적 요청은 접수되었지만 사진은 전송되지 못했습니다. 카카오톡이나 회신 메일로 사진을 보내 주세요."
+          : r === "unsure" ? "견적 요청이 접수되었습니다. 사진 도착은 확인되지 않아 카카오톡으로도 보내 주시면 확실합니다."
+          : "견적 요청이 접수되었습니다." + (photos.length ? ` 사진 ${photos.length}장도 함께 전달되었습니다.` : "") + " 확인 후 입력하신 연락처로 회신드리겠습니다.", true);
+        sendBtn.textContent = "접수 완료";
+        setTimeout(() => { sendBtn.disabled = false; sendBtn.textContent = label; }, 15000);
+        return;
+      } catch (err) {
+        console.error("견적 자동 발송 실패:", err);
+        sendBtn.disabled = false; sendBtn.textContent = label;
+        setMsg("자동 전송에 실패해 메일 프로그램을 엽니다. 열리지 않으면 카카오톡 또는 전화(" + C.phone + ")로 보내 주세요.");
+      }
+    }
+    const subject = "견적 요청 - " + f.company.value.trim();
+    let url = mail(subject, text);
+    let long = false;
+    if (url.length > 1900) {          // 메일 프로그램은 너무 긴 주소를 잘라 버리므로 본문은 붙여넣기로 안내한다
+      long = true;
+      url = mail(subject, "견적함 내용이 길어 복사해 두었습니다. 이 칸에 붙여넣기(Ctrl+V) 해 주세요." + "\n회사명: " + f.company.value.trim() + "\n담당자: " + f.person.value.trim() + "\n연락처: " + f.phone.value.trim() + "\n사업자등록번호: " + f.bizno.value.trim() + "\n이메일: " + f.email.value.trim() + "\n납품지: " + f.address.value.trim() + "\n");
+    }
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (err) { /* 복사 못 해도 메일은 연다 */ }
+    let left = false;
+    const mark = () => { left = true; };
+    window.addEventListener("blur", mark, { once: true });
+    document.addEventListener("visibilitychange", mark, { once: true });
+    location.href = url;
     $("formMsg").textContent = long
       ? "메일이 열리면 본문에 붙여넣기(Ctrl+V) 후 '보내기'를 눌러 주세요. 요청 내용은 복사해 두었습니다."
       : "메일 프로그램이 열리면 '보내기'를 눌러 주세요.";
@@ -173,7 +477,6 @@
     }
   });
 
-
   // 카카오톡 채널 채팅으로 견적 요청: 내용을 복사하고 채팅창을 연다(채팅 입력창에 붙여넣기)
   if (C.kakao) {
     $("kakaoBtn").hidden = false;
@@ -198,7 +501,6 @@
     });
   }
 
-
   // 메일 프로그램이 없는 고객을 위한 다른 방법
   (() => {
     const p = document.createElement("p");
@@ -207,7 +509,6 @@
     $("orderForm").appendChild(p);
   })();
   if (S.priceDate && $("priceDate")) $("priceDate").textContent = S.priceDate;
-
 
   // ---------- 처음 화면 ----------
   $("heroCall").href = "tel:" + C.phone.replace(/-/g, "");
