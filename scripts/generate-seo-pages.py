@@ -453,7 +453,7 @@ TRUST = [
     ),
 ]
 
-# 적용 사례 — 매거진 그리드(A안 · 4×2) 갤러리 (2026-12-19 사용자 선택으로 D안에서 변경).
+# 적용 사례 — 매거진 그리드(A안 · 4×4, 16건) 갤러리 (2026-12-19 D안→A안 변경, 2026-12-20 8건→16건 확장).
 # 문구는 case_studies.json의 공개 사례를 업체·개인 정보 없이 정리한 것.
 # 이미지는 images/cases/*.jpg — AI 생성 연출 예시 이미지(실제 고객사 납품 사진 아님).
 CASES_MAG_HTML = r'''    <div class="mag-grid">
@@ -479,34 +479,14 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
         </div>
       </article>
 
-      <!-- 02 화장품 -->
-      <article class="mag-card">
-        <a class="mag-thumb" href="/products/e30cl/" aria-label="화장품 Case 접착 — LOCTITE EA E-30CL 상세 보기">
-          <img src="images/cases/cosmetic.jpg" alt="투명 아크릴·진주빛 화장품 케이스가 검사 트레이에 정렬된 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-          <span class="mag-badge"><i></i>화장품·소비재</span>
-        </a>
-        <div class="mag-body">
-          <div class="mag-meta"><span class="mag-num">02</span></div>
-          <h4>화장품 Case 접착</h4>
-          <div class="mag-chips">
-            <span class="mag-chip mat"><i>피착재</i>PVA · Nylon</span>
-            <span class="mag-chip prod">EA E-30CL</span>
-          </div>
-          <p class="mag-key">투명·저점도 스펙 부합, 경화제 비스페놀 극미량(1kg당 1g 미만) 안전 확인</p>
-          <div class="mag-links">
-            <a class="mag-more" href="/products/e30cl/" aria-label="화장품 Case 접착 관련 제품 — LOCTITE EA E-30CL 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 03 Housing + Motor -->
+      <!-- 02 Housing + Motor -->
       <article class="mag-card">
         <a class="mag-thumb" href="/products/e60hp/" aria-label="Housing(AL) + Motor(Steel) 체결 — LOCTITE EA E-60HP 상세 보기">
           <img src="images/cases/motor-housing.jpg" alt="알루미늄 모터 하우징과 스틸 샤프트 결합 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
           <span class="mag-badge"><i></i>에너지·모터</span>
         </a>
         <div class="mag-body">
-          <div class="mag-meta"><span class="mag-num">03</span></div>
+          <div class="mag-meta"><span class="mag-num">02</span></div>
           <h4>Housing(AL) + Motor(Steel) 체결</h4>
           <div class="mag-chips">
             <span class="mag-chip mat"><i>피착재</i>AL · Steel</span>
@@ -521,14 +501,14 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
         </div>
       </article>
 
-      <!-- 04 규소강판 코어 -->
+      <!-- 03 규소강판 코어 -->
       <article class="mag-card">
         <a class="mag-thumb" href="/products/e30cl/" aria-label="규소강판 코어 적층 — LOCTITE EA E-30CL 상세 보기">
           <img src="images/cases/stator-core.jpg" alt="적층된 원형 규소강판 스태이터 코어 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
           <span class="mag-badge"><i></i>에너지·모터</span>
         </a>
         <div class="mag-body">
-          <div class="mag-meta"><span class="mag-num">04</span></div>
+          <div class="mag-meta"><span class="mag-num">03</span></div>
           <h4>규소강판 코어 적층 (원형 스태이터용)</h4>
           <div class="mag-chips">
             <span class="mag-chip mat"><i>피착재</i>규소강판</span>
@@ -539,6 +519,26 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
           <div class="mag-links">
             <a class="mag-more" href="/products/e30cl/" aria-label="LOCTITE EA E-30CL 상세 보기">EA E-30CL <span aria-hidden="true">→</span></a>
             <a class="mag-more" href="/products/e60hp/" aria-label="LOCTITE EA E-60HP 상세 보기">EA E-60HP <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 리니어 모터 체결부 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/480/" aria-label="리니어 모터 체결부 — LOCTITE 480 상세 보기">
+          <img src="images/cases/linear-motor.jpg" alt="리니어 모터 스테이지의 POM 블록과 SUS 레일 체결부 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>에너지·모터</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">04</span></div>
+          <h4>리니어 모터 체결부</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>POM · SUS</span>
+            <span class="mag-chip prod">LOCTITE 480</span>
+          </div>
+          <p class="mag-key">흑색 강인화 순간접착제로 진동 대응 + 도포 여부 육안 확인</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/480/" aria-label="리니어 모터 체결부 관련 제품 — LOCTITE 480 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
@@ -585,14 +585,58 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
         </div>
       </article>
 
-      <!-- 07 관절경 튜빙세트 -->
+      <!-- 07 스포츠 고글 렌즈 접착 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/3311/" aria-label="스포츠 고글 렌즈 접착 (PC + PC) — LOCTITE AA 3311 상세 보기">
+          <img src="images/cases/sports-goggles.jpg" alt="UV 램프 아래 투명 PC 스포츠 고글 렌즈와 프레임 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>전자·광학</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">07</span></div>
+          <h4>스포츠 고글 렌즈 접착 (PC + PC)</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>PC · PC</span>
+            <span class="mag-chip prod">AA 3311</span>
+            <span class="mag-chip prod">AA 3321</span>
+          </div>
+          <p class="mag-key">PC 렌즈끼리 투명 UV 접착 — 샘플 평가에서 AA 3311 적합 판정</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/3311/" aria-label="LOCTITE AA 3311 상세 보기">AA 3311 <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/3321/" aria-label="LOCTITE AA 3321 상세 보기">AA 3321 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 RF 데이터케이블 커넥터 실링 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e30cl/" aria-label="RF 데이터케이블 커넥터 실링 — LOCTITE EA E-30CL 상세 보기">
+          <img src="images/cases/rf-connector.jpg" alt="금도금 RF 동축 커넥터와 2액형 에폭시 노즐 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>전자·광학</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">08</span></div>
+          <h4>RF 데이터케이블 커넥터 실링</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>RF 케이블 커넥터</span>
+            <span class="mag-chip prod">EA E-30CL</span>
+            <span class="mag-chip prod">EA E-60HP</span>
+          </div>
+          <p class="mag-key">투명 2액형 에폭시로 커넥터부 실링 — 색상·강도 옵션은 EA E-60HP</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e30cl/" aria-label="LOCTITE EA E-30CL 상세 보기">EA E-30CL <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/e60hp/" aria-label="LOCTITE EA E-60HP 상세 보기">EA E-60HP <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 09 관절경 튜빙세트 -->
       <article class="mag-card">
         <a class="mag-thumb" href="/products/402/" aria-label="관절경 수술용 튜빙세트 고정 — LOCTITE 402 상세 보기">
           <img src="images/cases/medical-tubing.jpg" alt="투명 의료용 PVC 튜빙과 커넥터 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
           <span class="mag-badge"><i></i>의료</span>
         </a>
         <div class="mag-body">
-          <div class="mag-meta"><span class="mag-num">07</span></div>
+          <div class="mag-meta"><span class="mag-num">09</span></div>
           <h4>관절경 수술용 튜빙세트 고정</h4>
           <div class="mag-chips">
             <span class="mag-chip mat"><i>피착재</i>PVC+PC · PVC+ABS</span>
@@ -605,14 +649,34 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
         </div>
       </article>
 
-      <!-- 08 로봇 구동모듈 -->
+      <!-- 10 의료로봇 조인트 나사 고정 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/402/" aria-label="의료로봇 조인트 나사 고정 — LOCTITE 402 상세 보기">
+          <img src="images/cases/medical-robot.jpg" alt="의료용 로봇 암 조인트의 금속 나사 체결부 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>의료</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">10</span></div>
+          <h4>의료로봇 조인트 나사 고정</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>금속 나사 체결부</span>
+            <span class="mag-chip prod">LOCTITE 402</span>
+          </div>
+          <p class="mag-key">ISO 10993 의료용 — 빠른 경화와 고열 멸균 내열</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/402/" aria-label="의료로봇 조인트 나사 고정 관련 제품 — LOCTITE 402 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 로봇 구동모듈 -->
       <article class="mag-card">
         <a class="mag-thumb" href="/products/480/" aria-label="로봇 구동모듈 조립 — LOCTITE 480 상세 보기">
           <img src="images/cases/robot-module.jpg" alt="플랜지 링과 원형 자석 배열이 보이는 로봇 구동모듈 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
           <span class="mag-badge"><i></i>로봇·기계</span>
         </a>
         <div class="mag-body">
-          <div class="mag-meta"><span class="mag-num">08</span></div>
+          <div class="mag-meta"><span class="mag-num">11</span></div>
           <h4>로봇 구동모듈 조립 (마그넷·플랜지·세정)</h4>
           <div class="mag-chips">
             <span class="mag-chip mat"><i>피착재</i>Magnet · 플랜지</span>
@@ -626,6 +690,112 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
             <a class="mag-more" href="/products/si5920/" aria-label="LOCTITE SI 5920 상세 보기">SI 5920 <span aria-hidden="true">→</span></a>
             <a class="mag-more" href="/products/518/" aria-label="LOCTITE 518 상세 보기">518 <span aria-hidden="true">→</span></a>
             <a class="mag-more" href="/products/sf7649/" aria-label="LOCTITE SF 7649 상세 보기">SF 7649 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 로봇 모터·하우징 원통 본딩 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/638/" aria-label="로봇 모터·하우징 원통 본딩 (크로메이트 표면) — LOCTITE 638 상세 보기">
+          <img src="images/cases/robot-housing.jpg" alt="로봇 모터 로터와 크로메이트 처리 금속 하우징을 조립 직전 정렬한 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>로봇·기계</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">12</span><span class="mag-status">일부 진행중</span></div>
+          <h4>로봇 모터·하우징 원통 본딩 (크로메이트 표면)</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>금속 모터 · 크로메이트</span>
+            <span class="mag-chip prod">LOCTITE 638</span>
+            <span class="mag-chip prod">SF 7649</span>
+          </div>
+          <p class="mag-key">크로메이트(아연계) 표면은 혐기성 경화가 약해질 수 있어 SF 7649 활성제로 보완</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/638/" aria-label="LOCTITE 638 상세 보기">LOCTITE 638 <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/sf7649/" aria-label="LOCTITE SF 7649 상세 보기">SF 7649 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 필름히터 커넥터 저압 몰딩 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/pa678/" aria-label="필름히터 커넥터 저압 몰딩 — TECHNOMELT PA 678 상세 보기">
+          <img src="images/cases/film-heater.jpg" alt="필름히터 커넥터와 검은 저압 몰딩 커넥터 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>자동차·전장</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">13</span><span class="mag-status">일부 진행중</span></div>
+          <h4>필름히터 커넥터 저압 몰딩</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>필름히터 커넥터</span>
+            <span class="mag-chip prod">TECHNOMELT PA 678</span>
+          </div>
+          <p class="mag-key">기존 핫멜트 신뢰성 미달 → 자동차 전장용 PA 678로 저압 몰딩(-40~120℃)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/pa678/" aria-label="필름히터 커넥터 저압 몰딩 관련 제품 — TECHNOMELT PA 678 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 가스센서 케이스 접착 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/406/" aria-label="가스센서 케이스 접착 (PP + PTFE) — LOCTITE 406 상세 보기">
+          <img src="images/cases/gas-sensor.jpg" alt="전기화학식 가스센서 모듈과 PP·PTFE 케이스 부품 분해 배치 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>전자·광학</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">14</span><span class="mag-status">일부 진행중</span></div>
+          <h4>가스센서 케이스 접착 (PP + PTFE)</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>PP · PTFE</span>
+            <span class="mag-chip prod">LOCTITE 406</span>
+            <span class="mag-chip prod">SF 770</span>
+          </div>
+          <p class="mag-key">PP·PTFE는 SF 770 프라이머 전처리 후 406 순간접착제로 접합</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/406/" aria-label="LOCTITE 406 상세 보기">LOCTITE 406 <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/sf770/" aria-label="LOCTITE SF 770 상세 보기">SF 770 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 화장품 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e30cl/" aria-label="화장품 Case 접착 — LOCTITE EA E-30CL 상세 보기">
+          <img src="images/cases/cosmetic.jpg" alt="투명 아크릴·진주빛 화장품 케이스가 검사 트레이에 정렬된 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>화장품·소비재</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">15</span></div>
+          <h4>화장품 Case 접착</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>PVA · Nylon</span>
+            <span class="mag-chip prod">EA E-30CL</span>
+          </div>
+          <p class="mag-key">투명·저점도 스펙 부합, 경화제 비스페놀 극미량(1kg당 1g 미만) 안전 확인</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e30cl/" aria-label="화장품 Case 접착 관련 제품 — LOCTITE EA E-30CL 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 로봇 구동모터 마그넷 접착 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e30cl/" aria-label="로봇 구동모터 마그넷 접착 (AL + Magnet) — LOCTITE EA E-30CL 상세 보기">
+          <img src="images/cases/magnet-rotor.jpg" alt="로봇 구동모터 로터에 원형 마그넷을 배열한 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>로봇·기계</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">16</span></div>
+          <h4>로봇 구동모터 마그넷 접착 (AL + Magnet)</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>AL · Magnet</span>
+            <span class="mag-chip prod">EA E-30CL</span>
+            <span class="mag-chip prod">AA 326</span>
+          </div>
+          <p class="mag-key">2-Step 테스트에서 마그넷 탈락 — 경화 속도 낮춘 EA E-30CL·AA 326으로 재추천</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e30cl/" aria-label="LOCTITE EA E-30CL 상세 보기">EA E-30CL <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/326/" aria-label="LOCTITE AA 326 상세 보기">AA 326 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>

@@ -1,5 +1,5 @@
 {
-  "_updatedAt": "2026-09-15T00:00:00.000Z",
+  "_updatedAt": "2026-12-19T22:04:54.000Z",
   "cases": [
     {
       "id": "case-01",
@@ -167,8 +167,7 @@
       "recommended": [
         "Loctite 480"
       ],
-      "reason": "검정색 순간접착제로 도포 육안검사 가능. Rubber filler로 충격/진동에 강함(적용사례: 청소기 모터 마그넷 접착). 저점도로 미세 나사산/좁은 접착면에 적합.",
-      "related_followup": "이후 별도 건으로 비파괴 X-Ray 검사 시 비중 차이로 식별 가능한 유색 Loctite 425 구매 문의가 있었으나 결론 미확인(진행중)."
+      "reason": "검정색 순간접착제로 도포 육안검사 가능. Rubber filler로 충격/진동에 강함(적용사례: 청소기 모터 마그넷 접착). 저점도로 미세 나사산/좁은 접착면에 적합."
     },
     {
       "id": "case-11",
@@ -398,6 +397,128 @@
       ],
       "reason": "Glass-Glass Lens bonding에 사용되는 UV 경화형 아크릴 접착제 2종을 제시. 가산 연구소에서 Sample test 진행 예정(9월 28~30일 요청).",
       "status": "Sample test 일정 협의중"
+    },
+    {
+      "id": "case-22",
+      "application": "스포츠 고글 렌즈 접착 (PC + PC)",
+      "substrates": [
+        "PC",
+        "PC"
+      ],
+      "requirements": [
+        "Clear(투명)",
+        "UV 경화",
+        "내충격성",
+        "강한 접착력"
+      ],
+      "recommended": [
+        "LOCTITE AA 3311",
+        "LOCTITE AA 3321"
+      ],
+      "reason": "투명 UV 경화형 렌즈 접착제 2종을 점도 차이로 비교 추천. 샘플 평가에서 AA 3311이 AA 3321보다 적합(3321은 누액·과도한 광원에서 물결 무늬 관찰). AA 3311은 PC끼리 접착해도 응력 균열을 줄이도록 만든 제품."
+    },
+    {
+      "id": "case-23",
+      "application": "로봇 모터·하우징 원통 본딩 (크로메이트 표면)",
+      "substrates": [
+        "금속 모터",
+        "크로메이트 처리 하우징"
+      ],
+      "requirements": [
+        "모터와 하우징 본딩부 고정(하우징 도포 후 모터 조립)",
+        "크로메이트 처리면에서의 접착력·경화성"
+      ],
+      "recommended": [
+        "LOCTITE 638",
+        "LOCTITE SF 7649"
+      ],
+      "reason": "638은 축·베어링 등 원통 끼워맞춤용 고강도 혐기성 고정제. 크로메이트 피막은 아연계(비활성 금속)라 Fe 이온이 적어 경화 지연·접착력 저하가 우려되므로 SF 7649 활성제를 먼저 도포해 보완.",
+      "status": "일부 진행중"
+    },
+    {
+      "id": "case-24",
+      "application": "RF 데이터케이블 커넥터 실링",
+      "substrates": [
+        "RF 케이블 커넥터"
+      ],
+      "requirements": [
+        "Clear(투명)",
+        "2액형 에폭시",
+        "커넥터부를 실링할 수 있는 점도"
+      ],
+      "recommended": [
+        "LOCTITE EA E-30CL",
+        "LOCTITE EA E-60HP (대안)"
+      ],
+      "reason": "투명·저점도 2액형 에폭시 E-30CL은 실링과 전기 절연이 함께 필요한 곳에 적합. 색상 변경이나 더 높은 접착력이 필요하면 반투명 흰색 2:1 E-60HP도 제안."
+    },
+    {
+      "id": "case-25",
+      "application": "가스센서 케이스 접착 (PP + PTFE)",
+      "substrates": [
+        "PP",
+        "PTFE"
+      ],
+      "requirements": [
+        "난접착 소재인 PP와 PTFE 접합"
+      ],
+      "recommended": [
+        "LOCTITE 406",
+        "LOCTITE SF 770"
+      ],
+      "reason": "PP·PTFE는 접착제가 잘 붙지 않는 대표 소재. SF 770 프라이머로 표면을 처리한 뒤 플라스틱·고무용 저점도 순간접착제 406으로 접합.",
+      "status": "일부 진행중"
+    },
+    {
+      "id": "case-26",
+      "application": "필름히터 커넥터 저압 몰딩",
+      "substrates": [
+        "필름히터 커넥터"
+      ],
+      "requirements": [
+        "커넥터 성형(저압 몰딩)",
+        "기존 핫멜트 신뢰성 시험 미달 → 대체",
+        "자동차 전장용, 내열 -40~120℃(단기 160℃ 2시간)"
+      ],
+      "recommended": [
+        "TECHNOMELT PA 678"
+      ],
+      "reason": "PA 678은 자동차 전장에 많이 쓰이는 저압 몰딩용 폴리아미드 핫멜트. 저압 사출로 부품 손상 없이 커넥터를 감싸고 넓은 내열 범위로 신뢰성 시험에 대응.",
+      "status": "일부 진행중"
+    },
+    {
+      "id": "case-27",
+      "application": "의료로봇 조인트 나사 고정",
+      "substrates": [
+        "금속"
+      ],
+      "requirements": [
+        "나사 고정",
+        "빠른 경화(작업성)",
+        "고열 멸균 공정 내열",
+        "ISO 10993"
+      ],
+      "recommended": [
+        "LOCTITE 402"
+      ],
+      "reason": "402는 ISO 10993 의료기기 인증을 가진 내열 속경화 순간접착제. 빠른 경화로 조립 작업성이 좋고 135℃ 내열로 오토클레이브 등 고열 멸균 공정에도 견딤."
+    },
+    {
+      "id": "case-28",
+      "application": "로봇 구동모터 마그넷 접착 (AL + Magnet)",
+      "substrates": [
+        "AL",
+        "Magnet"
+      ],
+      "requirements": [
+        "AL·Magnet 접착",
+        "2-Step 속경화 테스트에서 마그넷 탈락 → 경화 여유가 있는 접착제(2액형 또는 1액형)"
+      ],
+      "recommended": [
+        "LOCTITE EA E-30CL",
+        "LOCTITE AA 326"
+      ],
+      "reason": "기존 2-Step 제품은 경화가 너무 빨라 마그넷이 자리를 잡기 전에 굳을 수 있어 탈락 우려. 투명 2액형 에폭시 E-30CL, 금속-자석 접착용 구조용 아크릴 326(활성제 병용, 초기 경화 5~10분)으로 재제안."
     }
   ]
 }
