@@ -6,6 +6,8 @@
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const won = (n) => n.toLocaleString("ko-KR") + "원";
   const byId = Object.fromEntries(S.products.map((p) => [p.id, p]));
+  // GA4 이용 이벤트(선택) — 제품명·요청 유형처럼 개인을 식별하지 않는 값만 보낸다. gtag가 없으면 조용히 넘어간다.
+  const track = (name, params) => { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) { /* 무시 */ } };
   const CART_KEY = "ts_shop_cart";
   const state = { cat: "all", q: "", sort: "rec" };
   let cart = loadCart();
@@ -153,6 +155,7 @@
     memo.classList.add("flash");
     setTimeout(() => { try { memo.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ } }, 60);
     toast(`${p.model} 자료 요청을 요청사항에 넣었습니다`);
+    track("doc_request_click", { item_name: p.model });
   }
 
   function openModal(id) {
@@ -518,6 +521,7 @@
           : r === "nophoto" ? what + " 접수되었지만 사진은 전송되지 못했습니다. 카카오톡이나 회신 메일로 사진을 보내 주세요."
           : r === "unsure" ? what + " 접수되었습니다. 사진 도착은 확인되지 않아 카카오톡으로도 보내 주시면 확실합니다."
           : what + " 접수되었습니다." + (photos.length ? ` 사진 ${photos.length}장도 함께 전달되었습니다.` : "") + " 확인 후 입력하신 연락처로 회신드리겠습니다.", true);
+        track("quote_request_submit", { request_type: isDocOnly() ? "doc" : "quote", item_count: cart.length });
         sendBtn.textContent = "접수 완료";
         setTimeout(() => { sendBtn.disabled = false; sendBtn.textContent = label; }, 15000);
         return;
