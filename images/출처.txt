@@ -1,4 +1,4 @@
-﻿헨켈 공식 이미지 서버(dm.henkel-dam.com)에서 2026-12-05 저장(추천 도구 제품 16종 이미지는 2026-12-19 추가). 태산솔루션은 헨켈·록타이트 취급 대리점.
+﻿헨켈 공식 이미지 서버(dm.henkel-dam.com)에서 2026-12-05 저장(추천 도구 제품 16종 이미지는 2026-12-19 추가). ea9412.jpg 1종은 예외로, 헨켈 공식 서버가 아닌 미국 유통상 EIS Inc. 제품 페이지 사진을 600×600 JPEG로 축소해 2026-12-19 등록 — 헨켈 공식 팩샷 확보 시 교체 권장. 태산솔루션은 헨켈·록타이트 취급 대리점.
 파일	크기(byte)	원본 주소
 401.jpg	15469	https://dm.henkel-dam.com/is/image/henkel/Loctite_401_40140_135429_CA20g?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
 402.jpg	17774	https://dm.henkel-dam.com/is/image/henkel/packshot_LOCTITE_402_instant_adhesive_NA_20g_2714628?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
@@ -48,3 +48,4 @@ fp4531.jpg	19864	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-
 ea9309na.jpg	27689	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-ea-9309na-aero-03-2020?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
 us2350.jpg	35599	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-stycast-us-2350-95911-09-2019?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
 eo1058.jpg	24362	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-stycast-eo-1058-68676-09-2019?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+ea9412.jpg	33411	https://media.eis-inc.com/transform/product-large/dcc63e08-e370-40fa-b670-d84771e26853/LOC83107_0 (출처 페이지: https://www.eis-inc.com/product/epoxy-adhesive-loc83107 · EIS Inc. 미국 유통 페이지 · 헨켈 공식 팩샷 아님 · 1200×1200 원본을 600×600 JPEG로 축소 · 추후 헨켈 공식 팩샷 확보 시 교체 권장)
