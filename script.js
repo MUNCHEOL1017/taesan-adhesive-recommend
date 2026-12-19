@@ -101,6 +101,26 @@
     const memo = $("orderForm") && $("orderForm").elements.memo;
     return (memo ? memo.value : "").split("\n").map((s) => s.trim()).filter((s) => s.startsWith("[자료 요청]"));
   };
+  // 자료만 요청(담은 제품 없음 + 요청사항에 [자료 요청])인지 판별한다.
+  // 이때는 사업자등록번호·납품지를 묻지 않고 회사명(또는 담당자명)과 연락처(또는 이메일)만 받는다.
+  // 제품을 담은 견적 요청(cart.length > 0)은 기존처럼 6개 항목이 모두 필수다.
+  function isDocOnly() {
+    return cart.length === 0 && docRequestLines().length > 0;
+  }
+  // 자료 요청 모드 안내 — 플레이스홀더와 버튼 글씨를 바꿔 "무엇이 필수인지" 눈에 띄게 한다.
+  const DOC_PH = { company: "회사명 (또는 담당자명)", person: "담당자명 (또는 회사명)", phone: "연락처 (또는 이메일)", email: "이메일 (또는 연락처)", bizno: "사업자등록번호 (선택 · 세금계산서용)", address: "납품지(주소) (선택)" };
+  const NORMAL_PH = { company: "회사명 *", person: "담당자 *", phone: "연락처 *", email: "이메일 *", bizno: "사업자등록번호 * (세금계산서용)", address: "납품지(주소) *" };
+  function updateDocMode() {
+    const f = $("orderForm");
+    if (!f) return;
+    const doc = isDocOnly();
+    f.classList.toggle("doc-only", doc);
+    const note = $("docModeNote");
+    if (note) note.hidden = !doc;
+    Object.keys(DOC_PH).forEach((n) => { if (f.elements[n]) f.elements[n].placeholder = doc ? DOC_PH[n] : NORMAL_PH[n]; });
+    const btn = f.querySelector('button[type="submit"]');
+    if (btn && !btn.disabled) btn.textContent = doc ? "자료 요청 보내기" : "견적 요청 보내기";
+  }
 
   function docsHtml(p) {
     return `<div class="docs"><button type="button" class="doc-btn request" data-doc-req="${esc(p.id)}">TDS·SDS 자료 요청</button><a class="doc-all" href="#docs" data-docs-jump="${esc(p.id)}">기술자료실에서 보기</a></div>`;
@@ -127,6 +147,7 @@
     if (!cur.split("\n").some((s) => s.trim() === line)) memo.value = cur ? cur + "\n" + line : line;
     if (!$("modal").hidden) close();
     show("drawer");
+    updateDocMode();
     memo.classList.remove("flash");
     void memo.offsetWidth;
     memo.classList.add("flash");
@@ -204,6 +225,7 @@
   function saveCart() {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     renderCart();
+    updateDocMode();
   }
 
   const sizeOf = (l) => byId[l.id].sizes.find((s) => s.label === l.size);
@@ -229,19 +251,21 @@
   }
 
   function orderText(f) {
+    const docOnly = isDocOnly();
+    const v = (n) => f[n].value.trim();
     const lines = cart.map((l, i) => {
       const p = byId[l.id], pr = sizeOf(l).price;
       return `${i + 1}. ${p.brand} ${p.model} (${l.size})${p.overseas ? " [해외배송]" : ""} - 구매 예정 수량 ${l.qty}개${pr ? ` @ ${won(pr)}` : ""}`;
     });
     const t = totals();
     return [
-      "[견적 요청]",
-      `회사명: ${f.company.value.trim()}`,
-      `담당자: ${f.person.value.trim()}`,
-      `연락처: ${f.phone.value.trim()}`,
-      `사업자등록번호: ${f.bizno.value.trim()}`,
-      `이메일: ${f.email.value.trim()}`,
-      `납품지: ${f.address.value.trim()}`,
+      docOnly ? "[자료 요청]" : "[견적 요청]",
+      v("company") ? `회사명: ${v("company")}` : "",
+      v("person") ? `담당자: ${v("person")}` : "",
+      v("phone") ? `연락처: ${v("phone")}` : "",
+      v("bizno") ? `사업자등록번호: ${v("bizno")}` : "",
+      v("email") ? `이메일: ${v("email")}` : "",
+      v("address") ? `납품지: ${v("address")}` : "",
       "",
       "[요청 제품]",
       lines.length ? lines.join("\n") : (docRequestLines().length ? "(기술자료 요청 — 요청사항 참조)" : "(제품 상담 요청)"),
@@ -255,13 +279,25 @@
   }
 
   function validate(f) {
+    const docOnly = isDocOnly();          // 담은 제품 없음 + 요청사항에 [자료 요청] → 자료 요청 전용
+    const v = (n) => f[n].value.trim();
+    const mark = (n, bad) => { f[n].classList.toggle("invalid", !!bad); return !!bad; };
     let empty = false;
-    ["company", "person", "phone", "bizno", "email", "address"].forEach((n) => {
-      const bad = !f[n].value.trim();
-      f[n].classList.toggle("invalid", bad);
-      if (bad) empty = true;
-    });
-    const biz = f.bizno.value.trim(), mailAddr = f.email.value.trim();
+    if (docOnly) {
+      // 자료 요청: 회사명(또는 담당자명) 1개, 연락처(또는 이메일) 1개만 필수. 사업자등록번호·납품지는 선택(비워도 됨)
+      const noName = !v("company") && !v("person");
+      const noContact = !v("phone") && !v("email");
+      if (mark("company", noName)) empty = true;
+      if (mark("person", noName)) empty = true;
+      if (mark("phone", noContact)) empty = true;
+      if (mark("email", noContact)) empty = true;
+      mark("bizno", false); mark("address", false);
+    } else {
+      ["company", "person", "phone", "bizno", "email", "address"].forEach((n) => {
+        if (mark(n, !v(n))) empty = true;
+      });
+    }
+    const biz = v("bizno"), mailAddr = v("email");
     const badBiz = biz !== "" && biz.replace(/\D/g, "").length !== 10;
     const badMail = mailAddr !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailAddr);
     const noConsent = !f.consent.checked;
@@ -269,11 +305,15 @@
     if (badBiz) f.bizno.classList.add("invalid");
     if (badMail) f.email.classList.add("invalid");
     markUsage(noUse);
-    setMsg(empty ? "회사명·담당자·연락처·사업자등록번호·이메일·납품지를 모두 입력해 주세요."
+    const docNoName = docOnly && !v("company") && !v("person");
+    const docNoContact = docOnly && !v("phone") && !v("email");
+    setMsg(docNoName ? "회사명 또는 담당자명 중 하나를 입력해 주세요."
+      : docNoContact ? "연락처 또는 이메일 중 하나를 입력해 주세요."
+      : empty ? "회사명·담당자·연락처·사업자등록번호·이메일·납품지를 모두 입력해 주세요."
       : badBiz ? "사업자등록번호는 숫자 10자리입니다(예: 123-45-67890)."
       : badMail ? "이메일 주소를 확인해 주세요(예: name@company.com)."
       : noUse ? "「어디에 쓰시나요?」에서 붙이는 소재 2가지와 붙이는 부위를 입력해 주세요(소재를 모르면 '잘 모르겠음'을 고르고, 부위는 한 줄로 적어 주세요)."
-      : noConsent ? "위 노란 칸의 「개인정보 수집·이용 동의」를 체크해 주세요." : "");
+      : noConsent ? "위 노란 칸의 「개인정보 수집·이용 및 국외 이전 동의」를 체크해 주세요." : "");
     $("consentBox").classList.toggle("miss", false);
     if (noUse && !empty && !badBiz && !badMail) { try { $("usageBox").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ } }
     else if (noConsent && !empty && !badBiz && !badMail && window.TSShare) window.TSShare.needConsent($("consentBox"));
@@ -460,6 +500,7 @@
   $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
   if ($("docsQ")) $("docsQ").addEventListener("input", renderDocs);
   $("cartBtn").addEventListener("click", () => show("drawer"));
+  $("orderForm").elements.memo.addEventListener("input", updateDocMode);   // [자료 요청] 문구가 생기거나 지워지면 필수 항목 안내를 바꾼다
   $("orderForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
@@ -472,10 +513,11 @@
       sendBtn.disabled = true; sendBtn.textContent = "전송 중...";
       try {
         const r = await window.TSShare.sendRequest(buyerFromForm(), text, summaryOf(), "쇼핑몰 견적함", photos.slice());
+        const what = isDocOnly() ? "자료 요청이" : "견적 요청이";
         setMsg(r === "dup" ? "이미 접수된 요청입니다. 확인 후 연락드리겠습니다."
-          : r === "nophoto" ? "견적 요청은 접수되었지만 사진은 전송되지 못했습니다. 카카오톡이나 회신 메일로 사진을 보내 주세요."
-          : r === "unsure" ? "견적 요청이 접수되었습니다. 사진 도착은 확인되지 않아 카카오톡으로도 보내 주시면 확실합니다."
-          : "견적 요청이 접수되었습니다." + (photos.length ? ` 사진 ${photos.length}장도 함께 전달되었습니다.` : "") + " 확인 후 입력하신 연락처로 회신드리겠습니다.", true);
+          : r === "nophoto" ? what + " 접수되었지만 사진은 전송되지 못했습니다. 카카오톡이나 회신 메일로 사진을 보내 주세요."
+          : r === "unsure" ? what + " 접수되었습니다. 사진 도착은 확인되지 않아 카카오톡으로도 보내 주시면 확실합니다."
+          : what + " 접수되었습니다." + (photos.length ? ` 사진 ${photos.length}장도 함께 전달되었습니다.` : "") + " 확인 후 입력하신 연락처로 회신드리겠습니다.", true);
         sendBtn.textContent = "접수 완료";
         setTimeout(() => { sendBtn.disabled = false; sendBtn.textContent = label; }, 15000);
         return;
@@ -485,7 +527,7 @@
         setMsg("자동 전송에 실패해 메일 프로그램을 엽니다. 열리지 않으면 카카오톡 또는 전화(" + C.phone + ")로 보내 주세요.");
       }
     }
-    const subject = "견적 요청 - " + f.company.value.trim();
+    const subject = (isDocOnly() ? "자료 요청 - " : "견적 요청 - ") + (f.company.value.trim() || f.person.value.trim());
     let url = mail(subject, text);
     let long = false;
     if (url.length > 1900) {          // 메일 프로그램은 너무 긴 주소를 잘라 버리므로 본문은 붙여넣기로 안내한다
@@ -567,10 +609,13 @@
   // ---------- 처음 화면 ----------
   $("heroCall").href = "tel:" + C.phone.replace(/-/g, "");
   $("heroCall").textContent = "전화 상담 " + C.phone;
-  $("askAdvice").href = mail("제품 추천 요청", "붙이는 재질:\n사용 온도:\n필요한 강도:\n회사명:\n담당자:\n연락처:\n");
+  // 홈 → 맞춤 제품 추천 도구(/recommend/) 연결: #askAdvice는 index.html의 href(/recommend/#recommender)를 그대로 두고,
+  // 메일 추천 요청은 #mailAdvice 링크로 분리한다(추천 도구는 홈에서 고아 페이지였음).
+  $("mailAdvice").href = mail("제품 추천 요청", "붙이는 재질:\n사용 온도:\n필요한 강도:\n회사명:\n담당자:\n연락처:\n");
   $("bizInfo").innerHTML = `<strong>${esc(C.name)}</strong><br>대표 ${esc(C.ceo)} · 사업자등록번호 ${esc(C.bizNo)}${C.mailOrderNo ? " · 통신판매업 신고 " + esc(C.mailOrderNo) : ""}<br>${esc(C.address)}<br>전화 ${esc(C.phone)} · 이메일 ${esc(C.email)}`;
   renderChips();
   renderGrid();
   renderCart();
   renderDocs();
+  updateDocMode();
 })();

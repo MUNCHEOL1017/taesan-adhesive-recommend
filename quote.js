@@ -101,7 +101,7 @@
     try { box.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ }
     const i = box.querySelector("input"); if (i) i.focus({ preventScroll: true });
   }
-  const consentHtml = (id) => `<label class="consent-card" id="${id}-box"><input type="checkbox" id="${id}"><span><b class="t">개인정보 수집·이용 동의 (필수) — 체크해 주세요</b>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지, 붙이는 소재·부위${photoEnabled() ? ", 첨부 사진" : ""}) 수집·이용에 동의합니다. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 동의하지 않으면 견적 요청이 어렵습니다. 개인 고객은 전화·카카오톡으로 문의해 주세요. <a href="privacy.html" target="_blank" rel="noopener">자세히 보기</a></span></label>`;
+  const consentHtml = (id) => `<label class="consent-card" id="${id}-box"><input type="checkbox" id="${id}"><span><b class="t">개인정보 수집·이용 및 국외 이전 동의 (필수) — 체크해 주세요</b>견적·상담을 위한 개인정보(회사명, 담당자명, 연락처, 이메일, 사업자등록번호, 납품지, 붙이는 소재·부위${photoEnabled() ? ", 첨부 사진" : ""})를 수집·이용하며, 입력하신 내용이 이메일 전송 서비스(EmailJS·Google, 미국)로 전송되어 회사로 전달되는 것에 동의합니다(국외 이전). 목적: 견적·납품·세금계산서 발행 및 문의·자료 요청 회신. 보유: 상담 종료 후 1년(계약·세금 자료는 법령 보존기간). 동의하지 않으면 견적 요청이 어렵습니다. 개인 고객은 전화·카카오톡으로 문의해 주세요. <a href="privacy.html" target="_blank" rel="noopener">자세히 보기</a></span></label>`;
   window.TSShare = { copyNow, openKakao, sendRequest, guide, needConsent, consentHtml, photoEnabled };
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const won = (n) => n.toLocaleString("ko-KR") + "원";
@@ -279,7 +279,7 @@
   async function act(kind) {
     if (kind === "close") return close();
     if (kind === "print") { window.print(); return; }
-    if (!el.querySelector("#qsConsent").checked) { needConsent(el.querySelector("#qsConsent-box")); return note("개인정보 수집·이용에 동의(체크)한 뒤 요청을 보내 주세요."); }
+    if (!el.querySelector("#qsConsent").checked) { needConsent(el.querySelector("#qsConsent-box")); return note("개인정보 수집·이용 및 국외 이전에 동의(체크)한 뒤 요청을 보내 주세요."); }
     const b = buyerNow();
     if (!need(b)) return note("요청을 보내려면 빨간 칸을 바르게 입력해 주세요.");
     const text = requestText(b);

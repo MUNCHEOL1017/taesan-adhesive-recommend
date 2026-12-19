@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 
-// index.html을 텍스트로 읽어서 url/tdsUrl/sdsUrl/rohsUrl 값을 전부 뽑아냅니다.
+// index.html을 텍스트로 읽어서 제품 페이지 url 값을 전부 뽑아냅니다.
+// (직행 PDF 주소 tdsUrl·sdsUrl·rohsUrl 77개는 2026-12-19 "자료 요청" 버튼으로 전환하며 제거되어 점검 대상에서 뺐습니다)
 // (JS를 실제로 실행하지 않고 정규식으로만 추출 — 간단하고 안전합니다)
 const htmlPath = new URL('../recommend/index.html', import.meta.url);
 const html = fs.readFileSync(htmlPath, 'utf-8');
 
-const keys = ['url', 'tdsUrl', 'sdsUrl', 'rohsUrl'];
+const keys = ['url'];
 const found = new Map(); // url -> [labels]
 
 for (const key of keys) {
