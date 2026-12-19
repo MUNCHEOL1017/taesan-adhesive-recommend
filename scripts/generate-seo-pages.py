@@ -9,7 +9,7 @@ case_studies.json만 읽어서, GitHub Pages가 그대로 서빙할 정적 파�
 하는 일
   1. products/{id}/index.html  — 76개 제품 상세 페이지 (Product + BreadcrumbList JSON-LD)
   2. index.html                — ① 전체 제품 목록(<details>) 각 항목에 /products/{id}/ 링크
-                                 ② #cases 적용 사례·거래 안내 섹션(다크 벤토 갤러리)
+                                 ② #cases 적용 사례·거래 안내 섹션(매거진 그리드 갤러리 · A안)
                                  ③ ItemList JSON-LD 의 각 제품 url 을 상세 페이지로
                                  ④ RSS <link rel="alternate">
   3. sitemap.xml               — 78개 URL ( / + /recommend/ + 76 제품 )
@@ -453,165 +453,179 @@ TRUST = [
     ),
 ]
 
-# 적용 사례 — 다크 인더스트리얼 벤토(D안) 갤러리 (2026-12-19 사용자 선택).
+# 적용 사례 — 매거진 그리드(A안 · 4×2) 갤러리 (2026-12-19 사용자 선택으로 D안에서 변경).
 # 문구는 case_studies.json의 공개 사례를 업체·개인 정보 없이 정리한 것.
 # 이미지는 images/cases/*.jpg — AI 생성 연출 예시 이미지(실제 고객사 납품 사진 아님).
-CASES_BENTO_HTML = r'''    <div class="bento">
+CASES_MAG_HTML = r'''    <div class="mag-grid">
 
-      <!-- ESS · 7×2 hero -->
-      <article class="tile t-ess">
-        <img src="images/cases/ess.jpg" alt="ESS 알루미늄 하우징과 냉각 플레이트 연출 이미지" width="1000" height="625" loading="lazy" decoding="async">
-        <div class="tile-top">
-          <span class="pill flag">대표 사례</span>
-          <span class="pill ind"><i></i>에너지·모터</span>
-          <span class="pill status">일부 진행중</span>
-        </div>
-        <a class="tile-hit" href="/products/e60hp/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
+      <!-- 01 ESS -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e60hp/" aria-label="ESS(에너지저장장치) 하우징·가스켓 — LOCTITE EA E-60HP 상세 보기">
+          <img src="images/cases/ess.jpg" alt="ESS 알루미늄 하우징과 냉각 플레이트 연출 이미지" width="1000" height="625" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>에너지·모터</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">01</span><span class="mag-status">일부 진행중</span></div>
           <h4>ESS(에너지저장장치) 하우징·가스켓</h4>
-          <p class="sub">태양광·풍력·변전소 — 구조용 확정, 가스켓 장기신뢰성 테스트</p>
-          <dl class="facts">
-            <dt>피착재</dt><dd>AL</dd>
-            <dt>요구 조건</dt><dd>-20~100도 내온성 · 가스켓 1종 + 구조용 1종</dd>
-          </dl>
-          <div class="chips">
-            <span class="chip prod">EA E-60HP / HIC 518·515·574</span>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>AL</span>
+            <span class="mag-chip prod">EA E-60HP</span>
+            <span class="mag-chip prod">HIC 518·515·574</span>
           </div>
-          <p class="reason">구조용은 E-60HP 확정 진행, 가스켓은 냉매 장기신뢰성 테스트 중</p>
-          <div class="tile-links">
-            <a class="more" href="/products/e60hp/" aria-label="ESS 하우징·가스켓 관련 제품 — LOCTITE EA E-60HP 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          <p class="mag-key">구조용은 E-60HP 확정 진행(-20~100℃ 내온성), 가스켓은 냉매 장기신뢰성 테스트 중</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e60hp/" aria-label="ESS 하우징·가스켓 관련 제품 — LOCTITE EA E-60HP 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
 
-      <!-- vision lens · 5×1 -->
-      <article class="tile t-vision t-mid">
-        <img src="images/cases/vision-lens.jpg" alt="UV 광원 아래 놓인 3D 비전센서 렌즈 모듈 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-        <div class="tile-top"><span class="pill ind"><i></i>전자·광학</span></div>
-        <a class="tile-hit" href="/products/3311/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
-          <h4>3D 비전센서 Lens Bonding</h4>
-          <p>UV 365nm 경화형 렌즈 전용(UV 조사 설비 필요)</p>
-          <div class="chips">
-            <span class="chip mat">Glass · PC</span>
-            <span class="chip prod">AA 3311 / AA 3321</span>
-          </div>
-          <div class="tile-links">
-            <a class="more" href="/products/3311/" aria-label="LOCTITE AA 3311 상세 보기">AA 3311 <span aria-hidden="true">→</span></a>
-            <a class="more" href="/products/3321/" aria-label="LOCTITE AA 3321 상세 보기">AA 3321 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- motor housing · 5×1 -->
-      <article class="tile t-motor t-mid">
-        <img src="images/cases/motor-housing.jpg" alt="알루미늄 모터 하우징과 스틸 샤프트 결합 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-        <div class="tile-top"><span class="pill ind"><i></i>에너지·모터</span></div>
-        <a class="tile-hit" href="/products/e60hp/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
-          <h4>Housing(AL) + Motor(Steel) 체결</h4>
-          <p>2Step 활성제 방식과 2액형 에폭시 2가지 옵션 제공</p>
-          <div class="chips">
-            <span class="chip mat">AL · Steel</span>
-            <span class="chip prod">384+7387 / EA E-60HP</span>
-          </div>
-          <div class="tile-links">
-            <a class="more" href="/products/e60hp/" aria-label="LOCTITE EA E-60HP 상세 보기">EA E-60HP <span aria-hidden="true">→</span></a>
-            <a class="more" href="/products/sf7387/" aria-label="LOCTITE SF 7387 상세 보기">SF 7387 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- cosmetic · 4×1 -->
-      <article class="tile t-cosmetic t-compact">
-        <img src="images/cases/cosmetic.jpg" alt="투명 아크릴·진주빛 화장품 케이스가 검사 트레이에 정렬된 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-        <div class="tile-top"><span class="pill ind"><i></i>화장품·소비재</span></div>
-        <a class="tile-hit" href="/products/e30cl/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
+      <!-- 02 화장품 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e30cl/" aria-label="화장품 Case 접착 — LOCTITE EA E-30CL 상세 보기">
+          <img src="images/cases/cosmetic.jpg" alt="투명 아크릴·진주빛 화장품 케이스가 검사 트레이에 정렬된 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>화장품·소비재</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">02</span></div>
           <h4>화장품 Case 접착</h4>
-          <p>투명·저점도 스펙 부합, 비스페놀 극미량(1kg당 1g 미만) 안전 확인</p>
-          <div class="chips">
-            <span class="chip mat">PVA · Nylon</span>
-            <span class="chip prod">EA E-30CL</span>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>PVA · Nylon</span>
+            <span class="mag-chip prod">EA E-30CL</span>
           </div>
-          <div class="tile-links">
-            <a class="more" href="/products/e30cl/" aria-label="화장품 Case 접착 관련 제품 — LOCTITE EA E-30CL 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- robot · 4×1 -->
-      <article class="tile t-robot t-compact">
-        <img src="images/cases/robot-module.jpg" alt="플랜지 링과 원형 자석 배열이 보이는 로봇 구동모듈 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-        <div class="tile-top"><span class="pill ind"><i></i>로봇·기계</span></div>
-        <a class="tile-hit" href="/products/480/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
-          <h4>로봇 구동모듈 조립</h4>
-          <p>고내충격 마그넷 접착 + 가스켓 + BTX Free 세정제 패키지</p>
-          <div class="chips">
-            <span class="chip mat">Magnet · 플랜지</span>
-            <span class="chip prod">480+CPG · SI 5920/518 · SF 7265</span>
-          </div>
-          <div class="tile-links">
-            <a class="more" href="/products/480/" aria-label="LOCTITE 480 상세 보기">480 <span aria-hidden="true">→</span></a>
-            <a class="more" href="/products/si5920/" aria-label="LOCTITE SI 5920 상세 보기">SI 5920 <span aria-hidden="true">→</span></a>
-            <a class="more" href="/products/518/" aria-label="LOCTITE 518 상세 보기">518 <span aria-hidden="true">→</span></a>
-            <a class="more" href="/products/sf7649/" aria-label="LOCTITE SF 7649 상세 보기">SF 7649 <span aria-hidden="true">→</span></a>
+          <p class="mag-key">투명·저점도 스펙 부합, 경화제 비스페놀 극미량(1kg당 1g 미만) 안전 확인</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e30cl/" aria-label="화장품 Case 접착 관련 제품 — LOCTITE EA E-30CL 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
 
-      <!-- medical · 4×1 -->
-      <article class="tile t-medical t-compact">
-        <img src="images/cases/medical-tubing.jpg" alt="투명 의료용 PVC 튜빙과 커넥터 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-        <div class="tile-top"><span class="pill ind"><i></i>의료</span></div>
-        <a class="tile-hit" href="/products/402/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
-          <h4>관절경 수술용 튜빙세트 고정</h4>
-          <p>의료기기 ISO 10993 적합, 국내 조달 가능(수입 불필요)</p>
-          <div class="chips">
-            <span class="chip mat">PVC+PC · PVC+ABS</span>
-            <span class="chip prod">LOCTITE 402</span>
+      <!-- 03 Housing + Motor -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e60hp/" aria-label="Housing(AL) + Motor(Steel) 체결 — LOCTITE EA E-60HP 상세 보기">
+          <img src="images/cases/motor-housing.jpg" alt="알루미늄 모터 하우징과 스틸 샤프트 결합 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>에너지·모터</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">03</span></div>
+          <h4>Housing(AL) + Motor(Steel) 체결</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>AL · Steel</span>
+            <span class="mag-chip prod">384+7387</span>
+            <span class="mag-chip prod">EA E-60HP</span>
           </div>
-          <div class="tile-links">
-            <a class="more" href="/products/402/" aria-label="관절경 수술용 튜빙세트 고정 관련 제품 — LOCTITE 402 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- remote button · 5×1 -->
-      <article class="tile t-remote t-mid">
-        <img src="images/cases/remote-button.jpg" alt="투명 PC 버튼과 매트한 컨트롤러 하우징 부품 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-        <div class="tile-top"><span class="pill ind"><i></i>전자·광학</span></div>
-        <a class="tile-hit" href="/products/e30cl/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
-          <h4>리모컨 투명 버튼 본딩 (외관부)</h4>
-          <p>순간접착제 백화 우려로 2액형 투명 에폭시 대체 추천(초기 3h/완전 24h)</p>
-          <div class="chips">
-            <span class="chip mat">PC · TPU</span>
-            <span class="chip prod">EA E-30CL</span>
-          </div>
-          <div class="tile-links">
-            <a class="more" href="/products/e30cl/" aria-label="리모컨 투명 버튼 본딩 관련 제품 — LOCTITE EA E-30CL 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          <p class="mag-key">2Step 활성제 방식과 2액형 에폭시 2가지 옵션 제공</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e60hp/" aria-label="LOCTITE EA E-60HP 상세 보기">EA E-60HP <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/sf7387/" aria-label="LOCTITE SF 7387 상세 보기">SF 7387 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
 
-      <!-- stator core · 7×1 -->
-      <article class="tile t-stator t-mid">
-        <img src="images/cases/stator-core.jpg" alt="적층된 원형 규소강판 스태이터 코어 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
-        <div class="tile-top"><span class="pill ind"><i></i>에너지·모터</span></div>
-        <a class="tile-hit" href="/products/e30cl/" tabindex="-1" aria-hidden="true"></a>
-        <div class="tile-in">
+      <!-- 04 규소강판 코어 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e30cl/" aria-label="규소강판 코어 적층 — LOCTITE EA E-30CL 상세 보기">
+          <img src="images/cases/stator-core.jpg" alt="적층된 원형 규소강판 스태이터 코어 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>에너지·모터</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">04</span></div>
           <h4>규소강판 코어 적층 (원형 스태이터용)</h4>
-          <p>저점도로 적층 작업 용이, 기존 E-60HP와 동일 건·노즐 규격 호환</p>
-          <div class="chips">
-            <span class="chip mat">규소강판</span>
-            <span class="chip prod">EA E-30CL · EA E-60HP</span>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>규소강판</span>
+            <span class="mag-chip prod">EA E-30CL</span>
+            <span class="mag-chip prod">EA E-60HP</span>
           </div>
-          <div class="tile-links">
-            <a class="more" href="/products/e30cl/" aria-label="LOCTITE EA E-30CL 상세 보기">EA E-30CL <span aria-hidden="true">→</span></a>
-            <a class="more" href="/products/e60hp/" aria-label="LOCTITE EA E-60HP 상세 보기">EA E-60HP <span aria-hidden="true">→</span></a>
+          <p class="mag-key">저점도로 적층 작업 용이, 기존 E-60HP와 동일 건·노즐 규격 호환</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e30cl/" aria-label="LOCTITE EA E-30CL 상세 보기">EA E-30CL <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/e60hp/" aria-label="LOCTITE EA E-60HP 상세 보기">EA E-60HP <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 리모컨 투명 버튼 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/e30cl/" aria-label="리모컨 투명 버튼 본딩 — LOCTITE EA E-30CL 상세 보기">
+          <img src="images/cases/remote-button.jpg" alt="투명 PC 버튼과 매트한 컨트롤러 하우징 부품 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>전자·광학</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">05</span></div>
+          <h4>리모컨 투명 버튼 본딩 (외관부)</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>PC · TPU</span>
+            <span class="mag-chip prod">EA E-30CL</span>
+          </div>
+          <p class="mag-key">순간접착제 백화 우려로 2액형 투명 에폭시 대체 추천(초기 3h/완전 24h)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/e30cl/" aria-label="리모컨 투명 버튼 본딩 관련 제품 — LOCTITE EA E-30CL 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 3D 비전센서 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/3311/" aria-label="3D 비전센서 Lens Bonding — LOCTITE AA 3311 상세 보기">
+          <img src="images/cases/vision-lens.jpg" alt="UV 광원 아래 놓인 3D 비전센서 렌즈 모듈 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>전자·광학</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">06</span></div>
+          <h4>3D 비전센서 Lens Bonding</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>Glass · PC</span>
+            <span class="mag-chip prod">AA 3311</span>
+            <span class="mag-chip prod">AA 3321</span>
+          </div>
+          <p class="mag-key">UV 365nm 경화형 렌즈 전용(UV 조사 설비 필요)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/3311/" aria-label="LOCTITE AA 3311 상세 보기">AA 3311 <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/3321/" aria-label="LOCTITE AA 3321 상세 보기">AA 3321 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 관절경 튜빙세트 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/402/" aria-label="관절경 수술용 튜빙세트 고정 — LOCTITE 402 상세 보기">
+          <img src="images/cases/medical-tubing.jpg" alt="투명 의료용 PVC 튜빙과 커넥터 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>의료</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">07</span></div>
+          <h4>관절경 수술용 튜빙세트 고정</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>PVC+PC · PVC+ABS</span>
+            <span class="mag-chip prod">LOCTITE 402</span>
+          </div>
+          <p class="mag-key">의료기기 ISO 10993 적합, 국내 조달 가능(수입 불필요)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/402/" aria-label="관절경 수술용 튜빙세트 고정 관련 제품 — LOCTITE 402 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 로봇 구동모듈 -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/480/" aria-label="로봇 구동모듈 조립 — LOCTITE 480 상세 보기">
+          <img src="images/cases/robot-module.jpg" alt="플랜지 링과 원형 자석 배열이 보이는 로봇 구동모듈 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>로봇·기계</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">08</span></div>
+          <h4>로봇 구동모듈 조립 (마그넷·플랜지·세정)</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>Magnet · 플랜지</span>
+            <span class="mag-chip prod">480+CPG</span>
+            <span class="mag-chip prod">SI 5920/518</span>
+            <span class="mag-chip prod">SF 7265</span>
+          </div>
+          <p class="mag-key">고내충격 마그넷 접착 + 가스켓 + BTX Free 세정제 패키지</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/480/" aria-label="LOCTITE 480 상세 보기">480 <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/si5920/" aria-label="LOCTITE SI 5920 상세 보기">SI 5920 <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/518/" aria-label="LOCTITE 518 상세 보기">518 <span aria-hidden="true">→</span></a>
+            <a class="mag-more" href="/products/sf7649/" aria-label="LOCTITE SF 7649 상세 보기">SF 7649 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
@@ -629,7 +643,7 @@ def cases_section():
         for k, t, p in TRUST
     )
     # 카탈로그에 없는 제품 링크가 생기지 않도록 검증
-    for pid in re.findall(r'href="/products/([^/"]+)/"', CASES_BENTO_HTML):
+    for pid in re.findall(r'href="/products/([^/\"]+)/"', CASES_MAG_HTML):
         assert pid in BY_ID, pid
     return f'''<!--CASES-START-->
 <section class="wrap cases-room" id="cases" aria-labelledby="casesTitle">
@@ -648,8 +662,8 @@ def cases_section():
       {trust_html}
     </ul>
     <h3 class="cases-sub">적용 사례</h3>
-{CASES_BENTO_HTML}
-    <p class="bento-caption">* 현장 이해를 돕기 위한 연출 예시 이미지이며, 실제 고객사 납품 사진이 아닙니다.</p>
+{CASES_MAG_HTML}
+    <p class="mag-caption">* 현장 이해를 돕기 위한 연출 예시 이미지이며, 실제 고객사 납품 사진이 아닙니다.</p>
     <p class="cases-more">비슷한 조건의 접착제가 궁금하시면 <a href="/recommend/">맞춤 제품 추천</a>에서 피착재와 사용 환경을 골라 보세요. 품번·제품명으로 <a href="/#docs">기술자료(TDS·SDS)</a>를 찾을 수도 있습니다.</p>
   </section>
   <!--CASES-END-->'''
@@ -693,14 +707,14 @@ def update_index():
     assert n == 1, "PRODUCT-LIST markers not found"
     s = s2
 
-    # 2) #cases 섹션 — #docs 섹션 뒤, #faq 앞
+    # 2) #cases 섹션 — #docs 섹션 앞(기술자료실 위), #faq 앞
     cases_block = cases_section()
     if "<!--CASES-START-->" in s:
         s, n = re.subn(r"<!--CASES-START-->.*?<!--CASES-END-->", lambda m: cases_block, s, flags=re.S)
         assert n == 1
     else:
-        marker = '  <section class="wrap faq-room" id="faq"'
-        assert marker in s, "faq section marker not found"
+        marker = '  <section class="wrap docs-room" id="docs"'
+        assert marker in s, "docs section marker not found"
         s = s.replace(marker, cases_block + "\n\n" + marker, 1)
 
     # 3) RSS alternate link (canonical 바로 뒤)
