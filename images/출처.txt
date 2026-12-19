@@ -1,4 +1,4 @@
-﻿헨켈 공식 이미지 서버(dm.henkel-dam.com)에서 2026-12-05 저장. 태산솔루션은 헨켈·록타이트 취급 대리점.
+﻿헨켈 공식 이미지 서버(dm.henkel-dam.com)에서 2026-12-05 저장(추천 도구 제품 16종 이미지는 2026-12-19 추가). 태산솔루션은 헨켈·록타이트 취급 대리점.
 파일	크기(byte)	원본 주소
 401.jpg	15469	https://dm.henkel-dam.com/is/image/henkel/Loctite_401_40140_135429_CA20g?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
 402.jpg	17774	https://dm.henkel-dam.com/is/image/henkel/packshot_LOCTITE_402_instant_adhesive_NA_20g_2714628?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
@@ -32,3 +32,19 @@ sf7387.jpg	22441	https://dm.henkel-dam.com/is/image/henkel/LOCTITE_SF_7387_21088
 sf7452.jpg	23314	https://dm.henkel-dam.com/is/image/henkel/Loctite_SF_7452_2765219_accel_52ml?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
 gun.jpg	13349	https://dm.henkel-dam.com/is/image/henkel/267452-50ml-DualCartridgeApplicator-96001?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
 nozzle.jpg	4143	https://dm.henkel-dam.com/is/image/henkel/LOCTITE_50ml_Static_Mixer_720230?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+270.jpg	20966	https://dm.henkel-dam.com/is/image/henkel/LOCTITE-270-threadlocker-50ml-848060-IND-front?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+3090.jpg	23080	https://dm.henkel-dam.com/is/image/henkel/packshot_INDV_Loctite_3090_1379599_11g_10_2019?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+3924.jpg	22334	https://dm.henkel-dam.com/is/image/henkel/Loctite_AA_3924_36489_434106_LC_1L?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+si5900.jpg	14976	https://dm.henkel-dam.com/is/image/henkel/LOCTITE_SI_5900_40478_743912_instant_gasket_90ml?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+si5920.jpg	42936	https://dm.henkel-dam.com/is/image/henkel/Loctite_5920_37466_491984_rtv_copper_gasket_80ml-1?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+si598.jpg	21843	https://dm.henkel-dam.com/is/image/henkel/Loctite_598_37519_495075_gasket_maker_vrm_9oz?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+ea9394.jpg	29344	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-ea-9394-aero-03-2020?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+aa330.jpg	20612	https://dm.henkel-dam.com/is/image/henkel/LOCTITE_AA_330_1690727_adhesive_25ml_kit_NA?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+ea3430.jpg	36961	https://dm.henkel-dam.com/is/image/henkel/loctite_ea_3430_242865_twin_syringe_24ml_front?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+ea9430.jpg	36867	https://dm.henkel-dam.com/is/image/henkel/Loctite_EA_9430_83114_398461_adhesive_2lb_kit?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+ea9492.jpg	22658	https://dm.henkel-dam.com/is/image/henkel/Loctite_EA_9492_2052297_adhesive_400ml_EMEA?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+ea9483.jpg	22881	https://dm.henkel-dam.com/is/image/henkel/loctite_ea_9483_2056392_dual_cartridge_50_ml_front?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+fp4531.jpg	19864	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-eccobond-fp4531-68809-05-2019?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+ea9309na.jpg	27689	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-ea-9309na-aero-03-2020?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+us2350.jpg	35599	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-stycast-us-2350-95911-09-2019?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
+eo1058.jpg	24362	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-stycast-eo-1058-68676-09-2019?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
