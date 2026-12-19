@@ -94,10 +94,42 @@
       </div>`;
   }
 
+  // ---------- 기술자료(TDS·SDS) ----------
+  const SDS_SEARCH = "https://mysds.henkel.com/index.html#/appSelection";
+  const tdxSearch = (p) => "https://tdx.henkel.com/com/en.html?searchTerm=" + encodeURIComponent(`${p.brand.split(" ")[0]} ${p.model}`);
+
+  function docsHtml(p) {
+    const d = p.docs || {};
+    const tds = d.tds
+      ? `<a class="doc-btn tds" href="${esc(d.tds)}" target="_blank" rel="noopener">TDS (PDF) 보기</a>`
+      : `<a href="${tdxSearch(p)}" target="_blank" rel="noopener">TDS 찾기</a>`;
+    const sds = d.sds
+      ? `<a class="doc-btn sds" href="${esc(d.sds)}" target="_blank" rel="noopener">국문 SDS (PDF) 보기</a>`
+      : `<a href="${SDS_SEARCH}" target="_blank" rel="noopener">SDS(MSDS) 찾기</a>`;
+    return `<div class="docs">${tds}${sds}<a class="doc-all" href="#docs" data-docs-jump="${esc(p.id)}">기술자료실에서 보기</a></div>`;
+  }
+
+  function renderDocs() {
+    const box = $("docsList");
+    if (!box) return;
+    const q = ($("docsQ") && $("docsQ").value || "").trim();
+    const list = S.products.filter((p) => p.cat !== "tool" && (p.docs || {}).tds && matches(p, q));
+    if ($("docsCount")) $("docsCount").textContent = list.length + "종";
+    box.innerHTML = list.map((p) => {
+      const d = p.docs || {};
+      const sds = d.sds
+        ? `<a class="doc-btn sds" href="${esc(d.sds)}" target="_blank" rel="noopener">국문 SDS <small>PDF</small></a>`
+        : `<a class="doc-btn search" href="${SDS_SEARCH}" target="_blank" rel="noopener">국문 SDS <small>검색</small></a>`;
+      return `<div class="doc-row">
+        <div class="doc-name"><span class="brand">${esc(p.brand)}</span><strong>${esc(p.model)}</strong><span class="title">${esc(p.title)}</span></div>
+        <div class="doc-links"><a class="doc-btn tds" href="${esc(d.tds)}" target="_blank" rel="noopener">TDS <small>PDF</small></a>${sds}</div>
+      </div>`;
+    }).join("") || '<p class="docs-empty">찾는 품번의 기술자료가 없습니다. 번호를 지우고 전체 목록을 보시거나 견적 폼으로 요청해 주세요.</p>';
+  }
+
   function openModal(id) {
     const p = byId[id];
     let size = p.sizes[0];
-    const q = encodeURIComponent(`${p.brand.split(" ")[0]} ${p.model}`);
     const hasDocs = p.cat !== "tool";
     $("modal").innerHTML = `
       <div class="xbar"><button class="x" type="button" data-close aria-label="닫기">×</button></div>
@@ -112,7 +144,7 @@
         <div class="qrow"><span class="qlabel">구매 예정 수량</span><div class="qty"><button type="button" data-step="-1" aria-label="줄이기">−</button><input id="mQty" type="number" min="1" value="1" aria-label="구매 예정 수량"><button type="button" data-step="1" aria-label="늘리기">+</button></div>${presetSelect('id="mPreset"')}</div>
         <button class="btn primary" type="button" id="mAdd">견적함에 담기</button>
         <button class="btn ghost quick-quote" type="button" id="mQuote">이 제품 견적서 바로 보기</button>
-        ${hasDocs ? `<div class="docs"><a href="https://tdx.henkel.com/com/en.html?searchTerm=${q}" target="_blank" rel="noopener">TDS 찾기</a><a href="https://mysds.henkel.com/index.html#/appSelection" target="_blank" rel="noopener">SDS(MSDS) 찾기</a></div>` : ""}
+        ${hasDocs ? docsHtml(p) : ""}
       </div>
       ${detailHtml(p)}`;
     $("modal").setAttribute("aria-label", `${p.brand} ${p.model} 상세`);
@@ -132,6 +164,16 @@
       if (step) $("mQty").value = Math.max(1, (parseInt($("mQty").value, 10) || 1) + +step.dataset.step);
       if (e.target.id === "mQuote" && window.TSQuote) {
         window.TSQuote.open([{ id: p.id, size: size.label, qty: Math.max(1, parseInt($("mQty").value, 10) || 1) }], buyerFromForm());
+      }
+      const docsJump = e.target.closest("[data-docs-jump]");
+      if (docsJump) {
+        e.preventDefault();
+        const target = byId[docsJump.dataset.docsJump];
+        if (target && $("docsQ")) { $("docsQ").value = target.model; renderDocs(); }
+        close();
+        const sec = $("docs");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        return;
       }
       if (e.target.id === "mAdd") {
         addToCart(p.id, size.label, Math.max(1, parseInt($("mQty").value, 10) || 1));
@@ -405,6 +447,7 @@
   $("q").addEventListener("input", (e) => { state.q = e.target.value.trim(); if (state.q) { state.cat = "all"; renderChips(); } renderGrid(); });
   $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") $("products").scrollIntoView(); });
   $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderGrid(); });
+  if ($("docsQ")) $("docsQ").addEventListener("input", renderDocs);
   $("cartBtn").addEventListener("click", () => show("drawer"));
   $("orderForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -518,4 +561,5 @@
   renderChips();
   renderGrid();
   renderCart();
+  renderDocs();
 })();

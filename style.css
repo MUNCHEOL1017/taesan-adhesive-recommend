@@ -213,3 +213,39 @@ footer strong { color: #fff; font-size: 15px; }
 .about h2 { font-size: 17px; margin: 0 0 8px; color: var(--ink, #1a1a1a); }
 .about p { margin: 0 0 6px; }
 .about a { color: inherit; font-weight: 700; }
+
+/* ===== 기술자료실 (TDS·SDS) — 2026-12-19 추가 ===== */
+.docs-room { margin: 34px auto 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+.docs-room .eyebrow.dark { color: var(--accent); letter-spacing: 1px; font-size: 12px; }
+.docs-room h2 { font-size: 24px; margin: 2px 0 6px; }
+.docs-lead { color: var(--sub); font-size: 14px; max-width: 720px; }
+.docs-head { display: flex; gap: 18px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.docs-search { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; max-width: 430px; }
+.docs-search input { flex: 1; height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); outline: none; min-width: 0; }
+.docs-search input:focus { border-color: var(--navy); background: #fff; }
+.docs-search span { font-size: 13px; color: var(--sub); white-space: nowrap; }
+.docs-list { margin-top: 16px; display: grid; gap: 8px; max-height: 430px; overflow: auto; padding-right: 4px; }
+.doc-row { display: flex; align-items: center; gap: 12px; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--bg); flex-wrap: wrap; }
+.doc-name { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.doc-name strong { font-size: 17px; }
+.doc-name .title { font-size: 12px; }
+.doc-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.doc-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--navy); color: var(--navy); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.doc-btn small { font-weight: 500; font-size: 11px; opacity: .75; }
+.doc-btn.tds { background: var(--navy); color: #fff; }
+.doc-btn:hover { filter: brightness(.95); }
+.docs-note { margin-top: 14px; font-size: 12px; color: var(--sub); line-height: 1.6; }
+.docs-note a { text-decoration: underline; color: var(--navy); }
+.docs-empty { padding: 20px 4px; color: var(--sub); font-size: 14px; }
+.docs { flex-wrap: wrap; align-items: center; }
+.docs .doc-btn { text-decoration: none; font-size: 12px; padding: 5px 11px; }
+.docs .doc-all { font-size: 12px; text-decoration: underline; align-self: center; }
+[data-design="dark"] .docs-room { background: #191d24; }
+[data-design="dark"] .doc-row { background: #101216; }
+[data-design="dark"] .doc-btn { background: #101216; color: #ffc400; border-color: #ffc400; }
+[data-design="dark"] .doc-btn.tds { background: #ffc400; color: #111; }
+@media (max-width: 760px) {
+  .docs-room { margin-left: 20px; margin-right: 20px; padding: 20px 16px; }
+  .doc-row { align-items: flex-start; flex-direction: column; }
+  .doc-btn { min-height: 40px; padding: 8px 12px; }
+}
