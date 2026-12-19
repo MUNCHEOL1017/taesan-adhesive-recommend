@@ -249,3 +249,14 @@ footer strong { color: #fff; font-size: 15px; }
   .doc-row { align-items: flex-start; flex-direction: column; }
   .doc-btn { min-height: 40px; padding: 8px 12px; }
 }
+
+/* ===== 기술자료 요청 버튼(TDS·SDS 자료 요청) — 2026-12-19 요청형 전환 ===== */
+button.doc-btn { font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.doc-btn.request { background: var(--navy); color: #fff; border-color: var(--navy); }
+.doc-btn.request:hover { filter: brightness(.92); }
+[data-design="dark"] .doc-btn.request { background: #ffc400; color: #111; border-color: #ffc400; }
+.doc-links .doc-btn.request { padding: 8px 14px; }
+.docs .doc-btn.request { text-decoration: none; }
+#orderForm textarea.flash { animation: memoFlash 1.8s ease; }
+@keyframes memoFlash { 0%, 100% { background: #fff; } 15%, 55% { background: #fff3a0; box-shadow: inset 0 0 0 3px #f5b400; } }
+.toast { max-width: calc(100vw - 32px); white-space: normal; text-align: center; }

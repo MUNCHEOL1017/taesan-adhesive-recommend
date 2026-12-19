@@ -94,43 +94,50 @@
       </div>`;
   }
 
-  // ---------- 기술자료(TDS·SDS) ----------
-  const SDS_SEARCH = "https://mysds.henkel.com/index.html#/appSelection";
-  const tdxSearch = (p) => "https://tdx.henkel.com/com/en.html?searchTerm=" + encodeURIComponent(`${p.brand.split(" ")[0]} ${p.model}`);
+  // ---------- 기술자료(TDS·SDS) 요청 ----------
+  // 직행 PDF 주소는 두지 않는다. 버튼을 누르면 견적 요청 폼(#drawer)을 열고, 요청 제품을 요청사항 칸에 넣는다.
+  const docLine = (p) => `[자료 요청] ${p.brand} ${p.model} — TDS / 국문 SDS 이메일 발송 요청`;
+  const docRequestLines = () => {
+    const memo = $("orderForm") && $("orderForm").elements.memo;
+    return (memo ? memo.value : "").split("\n").map((s) => s.trim()).filter((s) => s.startsWith("[자료 요청]"));
+  };
 
   function docsHtml(p) {
-    const d = p.docs || {};
-    const tds = d.tds
-      ? `<a class="doc-btn tds" href="${esc(d.tds)}" target="_blank" rel="noopener">TDS (PDF) 보기</a>`
-      : `<a href="${tdxSearch(p)}" target="_blank" rel="noopener">TDS 찾기</a>`;
-    const sds = d.sds
-      ? `<a class="doc-btn sds" href="${esc(d.sds)}" target="_blank" rel="noopener">국문 SDS (PDF) 보기</a>`
-      : `<a href="${SDS_SEARCH}" target="_blank" rel="noopener">SDS(MSDS) 찾기</a>`;
-    return `<div class="docs">${tds}${sds}<a class="doc-all" href="#docs" data-docs-jump="${esc(p.id)}">기술자료실에서 보기</a></div>`;
+    return `<div class="docs"><button type="button" class="doc-btn request" data-doc-req="${esc(p.id)}">TDS·SDS 자료 요청</button><a class="doc-all" href="#docs" data-docs-jump="${esc(p.id)}">기술자료실에서 보기</a></div>`;
   }
 
   function renderDocs() {
     const box = $("docsList");
     if (!box) return;
     const q = ($("docsQ") && $("docsQ").value || "").trim();
-    const list = S.products.filter((p) => p.cat !== "tool" && (p.docs || {}).tds && matches(p, q));
+    const list = S.products.filter((p) => p.hasDocs && matches(p, q));
     if ($("docsCount")) $("docsCount").textContent = list.length + "종";
-    box.innerHTML = list.map((p) => {
-      const d = p.docs || {};
-      const sds = d.sds
-        ? `<a class="doc-btn sds" href="${esc(d.sds)}" target="_blank" rel="noopener">국문 SDS <small>PDF</small></a>`
-        : `<a class="doc-btn search" href="${SDS_SEARCH}" target="_blank" rel="noopener">국문 SDS <small>검색</small></a>`;
-      return `<div class="doc-row">
+    box.innerHTML = list.map((p) => `<div class="doc-row">
         <div class="doc-name"><span class="brand">${esc(p.brand)}</span><strong>${esc(p.model)}</strong><span class="title">${esc(p.title)}</span></div>
-        <div class="doc-links"><a class="doc-btn tds" href="${esc(d.tds)}" target="_blank" rel="noopener">TDS <small>PDF</small></a>${sds}</div>
-      </div>`;
-    }).join("") || '<p class="docs-empty">찾는 품번의 기술자료가 없습니다. 번호를 지우고 전체 목록을 보시거나 견적 폼으로 요청해 주세요.</p>';
+        <div class="doc-links"><button type="button" class="doc-btn request" data-doc-req="${esc(p.id)}">TDS·SDS 자료 요청</button></div>
+      </div>`).join("") || '<p class="docs-empty">찾는 품번의 기술자료가 없습니다. 번호를 지우고 전체 목록을 보시거나 견적 폼으로 요청해 주세요.</p>';
+  }
+
+  // 자료 요청: 견적함(견적 요청 폼)을 열고 요청 제품을 요청사항 칸에 넣는다. 견적함에 제품을 담지는 않으므로 담아 둔 견적은 그대로다.
+  function requestDocs(p) {
+    const f = $("orderForm");
+    const memo = f.elements.memo;
+    const line = docLine(p);
+    const cur = memo.value.replace(/\s+$/, "");
+    if (!cur.split("\n").some((s) => s.trim() === line)) memo.value = cur ? cur + "\n" + line : line;
+    if (!$("modal").hidden) close();
+    show("drawer");
+    memo.classList.remove("flash");
+    void memo.offsetWidth;
+    memo.classList.add("flash");
+    setTimeout(() => { try { memo.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ } }, 60);
+    toast(`${p.model} 자료 요청을 요청사항에 넣었습니다`);
   }
 
   function openModal(id) {
     const p = byId[id];
     let size = p.sizes[0];
-    const hasDocs = p.cat !== "tool";
+    const hasDocs = !!p.hasDocs;
     $("modal").innerHTML = `
       <div class="xbar"><button class="x" type="button" data-close aria-label="닫기">×</button></div>
       <div class="thumb">${art(p)}</div>
@@ -237,7 +244,7 @@
       `납품지: ${f.address.value.trim()}`,
       "",
       "[요청 제품]",
-      lines.length ? lines.join("\n") : "(제품 상담 요청)",
+      lines.length ? lines.join("\n") : (docRequestLines().length ? "(기술자료 요청 — 요청사항 참조)" : "(제품 상담 요청)"),
       t.sum ? `표시가 합계: ${won(t.sum)} (VAT 별도)` : "",
       f.plan && f.plan.value ? `구매 주기: ${f.plan.value}` : "",
       ...(usageText() ? ["", usageText()] : []),
@@ -376,6 +383,8 @@
   }
   // 견적 요청 메일의 제목·요약(홈페이지 요청 알림이 '견적 요청 N종'을 알아본다)
   function summaryOf() {
+    const reqs = docRequestLines();
+    if (!cart.length && reqs.length) return `기술자료 요청 ${reqs.length}건 - ${reqs.map((s) => s.replace(/^\[자료 요청\]\s*/, "").replace(/\s*—.*$/, "")).join(", ")}`.slice(0, 200);
     return `견적 요청 ${cart.length}종 - ${cart.length ? cart.map((l) => `${byId[l.id].model} ${l.size}`).join(", ") : "제품 상담"}${usageBrief()}`;
   }
 
@@ -427,6 +436,8 @@
     if (d) { const l = cart[+d.dataset.line]; l.qty = Math.max(1, l.qty + +d.dataset.d); saveCart(); }
     const del = e.target.closest("[data-del]");
     if (del) { cart.splice(+del.dataset.del, 1); saveCart(); }
+    const docReq = e.target.closest("[data-doc-req]");
+    if (docReq && byId[docReq.dataset.docReq]) { e.preventDefault(); requestDocs(byId[docReq.dataset.docReq]); }
   });
   document.addEventListener("change", (e) => {
     if (e.target.name === "consent" || (e.target.id && e.target.id.endsWith("Consent"))) {
