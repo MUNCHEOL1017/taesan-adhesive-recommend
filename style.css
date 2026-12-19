@@ -309,8 +309,6 @@ button.doc-btn { font: inherit; font-size: 12px; font-weight: 700; cursor: point
 .cases-lead { margin-top: 12px; max-width: 700px; color: var(--sub); font-size: 14px; line-height: 1.72; }
 .cases-head { display: flex; gap: 20px 28px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
 .cases-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.cases-legend { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #92400e; background: #fff7e6; border: 1px solid #fde3b0; padding: 9px 13px; border-radius: 999px; white-space: nowrap; }
-.cases-legend i { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; }
 .cases-cta { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 42px; padding: 0 18px; border-radius: 10px; background: #0f172a; color: #fff; font-weight: 800; font-size: 13.5px; white-space: nowrap; box-shadow: 0 6px 16px rgba(15,23,42,.14); transition: background .18s ease, transform .18s ease; }
 .cases-cta:hover { background: #1d4ed8; transform: translateY(-1px); }
 .trust-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
@@ -364,7 +362,6 @@ button.doc-btn { font: inherit; font-size: 12px; font-weight: 700; cursor: point
 [data-design="dark"] .cases-room h2 em { color: #ffc400; }
 [data-design="dark"] .cases-cta { background: #ffc400; color: #111; box-shadow: none; }
 [data-design="dark"] .cases-cta:hover { background: #e0ac00; }
-[data-design="dark"] .cases-legend { color: #ffc400; background: rgba(255,196,0,.10); border-color: rgba(255,196,0,.35); }
 [data-design="dark"] .trust-card { background: #101216; border-color: var(--line); }
 [data-design="dark"] .trust-card h3 { color: var(--ink); }
 [data-design="dark"] .trust-card p { color: var(--sub); }
