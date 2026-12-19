@@ -141,7 +141,7 @@
   }
 
   // 자료 요청: 견적함(견적 요청 폼)을 열고 요청 제품을 요청사항 칸에 넣는다. 견적함에 제품을 담지는 않으므로 담아 둔 견적은 그대로다.
-  function requestDocs(p) {
+  function requestDocs(p, opts) {
     const f = $("orderForm");
     const memo = f.elements.memo;
     const line = docLine(p);
@@ -155,7 +155,7 @@
     memo.classList.add("flash");
     setTimeout(() => { try { memo.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* 무시 */ } }, 60);
     toast(`${p.model} 자료 요청을 요청사항에 넣었습니다`);
-    track("doc_request_click", { item_name: p.model });
+    if (!opts || !opts.silent) track("doc_request_click", { item_name: p.model });
   }
 
   function openModal(id) {
@@ -176,6 +176,7 @@
         <button class="btn primary" type="button" id="mAdd">견적함에 담기</button>
         <button class="btn ghost quick-quote" type="button" id="mQuote">이 제품 견적서 바로 보기</button>
         ${hasDocs ? docsHtml(p) : ""}
+        <a class="detail-link" href="/products/${esc(p.id)}/">상세 페이지 보기 →</a>
       </div>
       ${detailHtml(p)}`;
     $("modal").setAttribute("aria-label", `${p.brand} ${p.model} 상세`);
@@ -622,4 +623,31 @@
   renderCart();
   renderDocs();
   updateDocMode();
+
+  // ---------- 주소의 조건으로 바로 열기 ----------
+  // ?p=제품id(모달 열기) · ?cat=분류(분류 선택) · ?doc=모델(기술자료 요청 — 상세 페이지의 CTA가 이 주소로 연결)
+  (() => {
+    let params;
+    try { params = new URLSearchParams(location.search); } catch (err) { return; }
+    const cat = params.get("cat");
+    if (cat && S.categories.some((c) => c.id === cat)) {
+      state.cat = cat; state.q = ""; renderChips(); renderGrid();
+    }
+    const pid = params.get("p");
+    if (pid && byId[pid]) {
+      if (state.cat !== "all") { state.cat = "all"; renderChips(); renderGrid(); }
+      openModal(pid);
+    }
+    const doc = params.get("doc");
+    if (doc) {
+      const key = norm(doc);
+      const target = S.products.find((x) => x.id === doc || norm(x.model) === key);
+      if (target) {
+        if ($("docsQ")) { $("docsQ").value = target.model; renderDocs(); }
+        const sec = $("docs");
+        if (sec) sec.scrollIntoView();
+        if (target.hasDocs) requestDocs(target, { silent: true });
+      }
+    }
+  })();
 })();

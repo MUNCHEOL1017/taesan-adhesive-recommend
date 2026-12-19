@@ -1,0 +1,748 @@
+#!/usr/bin/env python3
+"""generate-seo-pages.py — 정적 제품 상세 페이지 76개 · 사례 섹션 · 사이트맵 · RSS 생성.
+
+사이트가 쓰는 데이터(products.js / details.js / features.js / box.js)와
+case_studies.json만 읽어서, GitHub Pages가 그대로 서빙할 정적 파일을 만든다.
+
+  python3 scripts/generate-seo-pages.py
+
+하는 일
+  1. products/{id}/index.html  — 76개 제품 상세 페이지 (Product + BreadcrumbList JSON-LD)
+  2. index.html                — ① 전체 제품 목록(<details>) 각 항목에 /products/{id}/ 링크
+                                 ② #cases 익명 적용 사례·거래 안내 섹션
+                                 ③ ItemList JSON-LD 의 각 제품 url 을 상세 페이지로
+                                 ④ RSS <link rel="alternate">
+  3. sitemap.xml               — 78개 URL ( / + /recommend/ + 76 제품 )
+  4. rss.xml                   — 78개 항목 RSS 2.0
+  5. robots.txt                — Yeti 명시 + Sitemap
+
+가격·재고·평점·납기 같은 데이터에 없는 값이나 확인되지 않은 대리점 표기는 절대 만들지 않는다.
+"""
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape as xml_escape
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPT_DIR)
+from js_data import load_site_data  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
+BASE = "https://taesansolution.co.kr"
+TODAY = "2026-12-19"
+GA4_ID = "G-TZK7ZNYJS6"
+NAVER_WA = "36fb39fe10af4e"
+
+esc = html.escape
+
+
+def e(v):
+    return esc(str(v), quote=True)
+
+
+def jld(obj):
+    """JSON-LD 를 <script> 안에 안전하게 넣는다."""
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+# ---------------------------------------------------------------------------
+# 데이터
+# ---------------------------------------------------------------------------
+data = load_site_data(ROOT)
+SHOP = data["SHOP"]
+PRODUCTS = SHOP["products"]
+CATS = {c["id"]: c for c in SHOP["categories"]}
+DETAILS = data["DETAILS"]
+BOX = data["BOX"]
+FEATURES = data["FEATURES"]
+BY_ID = {p["id"]: p for p in PRODUCTS}
+
+with open(os.path.join(ROOT, "case_studies.json"), encoding="utf-8") as f:
+    CASE_DATA = {c["id"]: c for c in json.load(f)["cases"]}
+
+assert len(PRODUCTS) == 76, len(PRODUCTS)
+assert len(BY_ID) == 76
+
+
+def feat(p):
+    return FEATURES.get(p["id"], {"cert": [], "key": p.get("tags", [])})
+
+
+def display_name(p):
+    """화면·타이틀에 쓰는 제품 전체 이름."""
+    if p["cat"] == "tool":
+        return f'{p["model"]} ({p["title"]})'
+    return f'{p["brand"]} {p["model"]} {p["title"]}'
+
+
+def short_name(p):
+    """모델 표기 (예: LOCTITE 401)."""
+    if p["cat"] == "tool":
+        return p["model"]
+    return f'{p["brand"]} {p["model"]}'
+
+
+def sizes_text(p):
+    return " · ".join(s["label"] for s in p["sizes"])
+
+
+def page_url(p):
+    return f'{BASE}/products/{p["id"]}/'
+
+
+def img_abs(p):
+    return f'{BASE}/{p["img"]}' if p.get("img") else None
+
+
+def truncate(s, n):
+    s = s.strip()
+    if len(s) <= n:
+        return s
+    return s[: n - 1].rstrip(" ,·.") + "…"
+
+
+def meta_description(p):
+    d = DETAILS[p["id"]]
+    intro = truncate(d["intro"], 78)
+    parts = [f'{display_name(p)}. {intro}']
+    if p.get("hasDocs"):
+        parts.append(f'용량 {sizes_text(p)}. TDS·국문 SDS 자료 요청과 견적 상담은 (주)태산솔루션.')
+    else:
+        parts.append(f'용량 {sizes_text(p)}. 견적 상담은 (주)태산솔루션.')
+    out = " ".join(parts)
+    if len(out) > 158:
+        out = out[:156].rstrip() + "…"
+    return out
+
+
+def page_title(p):
+    if p.get("hasDocs"):
+        return f'{display_name(p)} 규격·용도·TDS/SDS·견적 | (주)태산솔루션'
+    return f'{display_name(p)} 규격·용도·견적 | (주)태산솔루션'
+
+
+# ---------------------------------------------------------------------------
+# 제품 상세 페이지
+# ---------------------------------------------------------------------------
+def ga4_snippet(indent="  "):
+    lines = [
+        "<!-- Google tag (gtag.js) -->",
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>',
+        "<script>",
+        "  window.dataLayer = window.dataLayer || [];",
+        "  function gtag(){dataLayer.push(arguments);}",
+        "  gtag('js', new Date());",
+        f"  gtag('config', '{GA4_ID}');",
+        "</script>",
+    ]
+    return "\n".join(indent + l for l in lines)
+
+
+def naver_snippet(indent="  "):
+    lines = [
+        "<!-- Naver Analytics (wcslog.js) -->",
+        '<script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>',
+        '<script type="text/javascript">',
+        "  if (!wcs_add) var wcs_add = {};",
+        f'  wcs_add["wa"] = "{NAVER_WA}";',
+        "  if (window.wcs) {",
+        "    wcs_do();",
+        "  }",
+        "</script>",
+    ]
+    return "\n".join(indent + l for l in lines)
+
+
+def related_products(p, n=4):
+    same = [q for q in PRODUCTS if q["cat"] == p["cat"] and q["id"] != p["id"]]
+    same.sort(key=lambda q: 0 if q.get("best") else 1)  # 안정 정렬: best 먼저, 나머지는 원래 순서
+    out = same[:n]
+    if len(out) < n:
+        # 도포 장비·부자재(2종)처럼 같은 분류가 부족하면 2액형 에폭시·구조용 제품으로 채운다.
+        fill = [q for q in PRODUCTS if q["cat"] not in (p["cat"],) and q["id"] != p["id"]]
+        fill = [q for q in fill if q["cat"] == "structural"] + [q for q in fill if q["cat"] != "structural"]
+        for q in fill:
+            if len(out) >= n:
+                break
+            if q not in out:
+                out.append(q)
+    return out, len(same) >= n
+
+
+def rel_card(q):
+    if q.get("img"):
+        thumb = f'<img src="/{e(q["img"])}" alt="{e(q["brand"] + " " + q["model"])}" width="600" height="600" loading="lazy">'
+    else:
+        thumb = '<span class="p-noimg">사진 준비 중</span>'
+    return f'''<a class="p-rel-card" href="/products/{e(q["id"])}/">
+        <div class="p-rel-thumb">{thumb}</div>
+        <div class="p-rel-body">
+          <span class="p-rel-brand">{e(q["brand"])}</span>
+          <strong>{e(q["title"])}</strong>
+          <span class="p-rel-model">{e(q["model"])} · {e(sizes_text(q))}</span>
+        </div>
+      </a>'''
+
+
+def product_page(p):
+    d = DETAILS[p["id"]]
+    f = feat(p)
+    cat = CATS[p["cat"]]
+    name = display_name(p)
+    url = page_url(p)
+    img = img_abs(p)
+    has_docs = bool(p.get("hasDocs"))
+
+    ld_product = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": name,
+        "sku": p["model"],
+        "category": cat["name"],
+        "description": d["intro"],
+        "url": url,
+    }
+    if p["cat"] != "tool":
+        ld_product["brand"] = {"@type": "Brand", "name": p["brand"]}
+    if img:
+        ld_product["image"] = img
+    if d.get("specs"):
+        ld_product["additionalProperty"] = [
+            {"@type": "PropertyValue", "name": k, "value": v} for k, v in d["specs"]
+        ]
+
+    ld_crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": cat["name"], "item": f'{BASE}/?cat={cat["id"]}'},
+            {"@type": "ListItem", "position": 3, "name": name, "item": url},
+        ],
+    }
+
+    if img:
+        og_image = (
+            f'  <meta property="og:image" content="{e(img)}">\n'
+            '  <meta property="og:image:width" content="600">\n'
+            '  <meta property="og:image:height" content="600">\n'
+        )
+    else:
+        og_image = (
+            f'  <meta property="og:image" content="{BASE}/og.png">\n'
+            '  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="630">\n'
+        )
+
+    # 사진 / 준비 중
+    if p.get("img"):
+        photo = f'<img src="/{e(p["img"])}" alt="{e(p["brand"] + " " + p["model"] + " " + p["title"])}" width="600" height="600">'
+    else:
+        photo = '<div class="p-noimg-box"><span>사진 준비 중</span><small>제품 이미지는 준비되는 대로 업데이트됩니다.</small></div>'
+
+    badges = []
+    if p.get("overseas"):
+        badges.append('<i class="tag sea">해외배송</i>')
+    for c in f.get("cert", []):
+        badges.append(f'<i class="tag cert">{e(c)}</i>')
+    for k in f.get("key", []):
+        badges.append(f'<i class="tag">{e(k)}</i>')
+
+    # CTA
+    ctas = []
+    if has_docs:
+        ctas.append(
+            f'<a class="p-btn primary" id="docRequestCta" href="/?doc={e(p["model"])}#docs" data-model="{e(p["model"])}">TDS·SDS 자료 요청</a>'
+        )
+    ctas.append(f'<a class="p-btn ghost" id="quoteCta" href="/?p={e(p["id"])}#products">견적 요청</a>')
+    ctas.append('<a class="p-btn ghost" href="/recommend/">맞춤 제품 추천</a>')
+
+    if has_docs:
+        cta_note = (
+            "요청하시면 헨켈 공식 기술자료(TDS, 영문)와 국문 물질안전보건자료(SDS)를 확인해 "
+            "요청하신 이메일로 발송해 드립니다. 2액형 제품은 주제·경화제 SDS가 따로 있을 수 있고, "
+            "RoHS 자료도 같은 요청으로 문의해 주시면 확인해 안내드립니다. 문서 파일은 복사·재배포하지 않습니다."
+        )
+    else:
+        cta_note = (
+            "이 제품은 기술자료 발송 대상 목록에 없습니다. 견적 요청 시 용도·수량을 함께 적어 주시면 "
+            "규격과 공급 조건을 확인해 안내드립니다."
+        )
+
+    features_html = "".join(f"<li>{e(x)}</li>" for x in d.get("features", []))
+    uses_html = "".join(f"<li>{e(x)}</li>" for x in d.get("uses", []))
+    specs_html = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in d.get("specs", []))
+    how_html = "".join(f"<li>{e(x)}</li>" for x in d.get("how", []))
+
+    box_of = BOX.get(p["id"], {})
+    pack_rows = []
+    for k in d.get("packs", []):
+        label, form = k[0], k[1]
+        qty = box_of.get(label)
+        pack_rows.append(
+            f'<tr><th>{e(label)}</th><td>{e(form)}</td><td>{e(str(qty) + "개") if qty else "문의"}</td></tr>'
+        )
+    packs_html = "".join(pack_rows)
+
+    rels, all_same = related_products(p)
+    rel_html = "\n      ".join(rel_card(q) for q in rels)
+    rel_heading = "같은 분류의 다른 제품" if all_same else "함께 보면 좋은 제품"
+
+    doc_click_script = ""
+    if has_docs:
+        doc_click_script = f'''
+  <script>
+    (function () {{
+      var a = document.getElementById("docRequestCta");
+      if (!a || !a.addEventListener) return;
+      a.addEventListener("click", function () {{
+        try {{
+          if (typeof window.gtag === "function") {{
+            window.gtag("event", "doc_request_click", {{ item_name: "{p["model"]}", source: "product_page" }});
+          }}
+        }} catch (err) {{ /* 무시 */ }}
+      }});
+    }})();
+  </script>'''
+
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(page_title(p))}</title>
+  <meta name="description" content="{e(meta_description(p))}">
+  <meta name="theme-color" content="#142850">
+  <link rel="canonical" href="{e(url)}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="product">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="태산솔루션">
+  <meta property="og:title" content="{e(display_name(p))} | (주)태산솔루션">
+  <meta property="og:description" content="{e(meta_description(p))}">
+  <meta property="og:url" content="{e(url)}">
+{og_image}  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{e(display_name(p))} | (주)태산솔루션">
+  <meta name="twitter:description" content="{e(meta_description(p))}">
+  <link rel="stylesheet" href="/products/products.css?v=20261219a">
+  <script type="application/ld+json">{jld(ld_product)}</script>
+  <script type="application/ld+json">{jld(ld_crumb)}</script>
+{ga4_snippet()}
+</head>
+<body>
+  <header class="p-top">
+    <div class="p-wrap p-top-row">
+      <a class="p-logo" href="/"><span class="p-logo-mark">TS</span><span>태산솔루션<small>산업용 접착제</small></span></a>
+      <nav class="p-nav" aria-label="주요 메뉴">
+        <a href="/#products">전체 제품</a>
+        <a href="/#docs">기술자료실</a>
+        <a href="/recommend/">맞춤 제품 추천</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="p-wrap p-main">
+    <nav class="p-crumb" aria-label="현재 위치">
+      <a href="/">홈</a><span aria-hidden="true">›</span>
+      <a href="/?cat={e(cat["id"])}#products">{e(cat["name"])}</a><span aria-hidden="true">›</span>
+      <strong>{e(name)}</strong>
+    </nav>
+
+    <article class="p-hero">
+      <div class="p-photo">{photo}</div>
+      <div class="p-info">
+        <p class="p-brand">{e(cat["name"])}</p>
+        <h1>{e(short_name(p))} <span>{e(p["title"])}</span></h1>
+        <p class="p-lede">{e(d["intro"].split(".")[0].strip() + ".")}</p>
+        <div class="p-badges">{"".join(badges)}</div>
+        <dl class="p-meta">
+          <div><dt>분류</dt><dd>{e(cat["name"])}</dd></div>
+          <div><dt>제품 번호</dt><dd>{e(p["model"])}</dd></div>
+          <div><dt>용량·포장</dt><dd>{e(sizes_text(p))}</dd></div>
+        </dl>
+        <div class="p-cta">
+          {"".join(ctas)}
+        </div>
+        <p class="p-note">{e(cta_note)}</p>
+      </div>
+    </article>
+
+    <div class="p-grid">
+      <section class="p-card">
+        <h2>제품 설명</h2>
+        <p>{e(d["intro"])}</p>
+        <ul class="p-list">{features_html}</ul>
+      </section>
+      <section class="p-card">
+        <h2>사용 예시</h2>
+        <ol class="p-uses">{uses_html}</ol>
+      </section>
+      <section class="p-card">
+        <h2>기술 사양</h2>
+        <table class="p-table"><tbody>{specs_html}</tbody></table>
+        <p class="p-note">대표값이며 규격 보증값이 아닙니다. 적용 전 TDS 확인과 시험 접착을 권장합니다.</p>
+      </section>
+      <section class="p-card">
+        <h2>용량·패키징</h2>
+        <table class="p-table p-pack"><thead><tr><th>용량</th><th>포장 형태</th><th>1박스 수량</th></tr></thead><tbody>{packs_html}</tbody></table>
+        <p class="p-note">국내 공급 단위와 납기는 견적 시 확인해 드립니다. 10개 미만 주문은 배송비가 별도입니다.</p>
+      </section>
+      <section class="p-card p-wide">
+        <h2>사용 방법</h2>
+        <ol class="p-steps">{how_html}</ol>
+      </section>
+    </div>
+
+    <section class="p-related" aria-labelledby="relTitle">
+      <h2 id="relTitle">{e(rel_heading)}</h2>
+      <div class="p-rel-grid">
+      {rel_html}
+      </div>
+    </section>
+
+    <section class="p-help">
+      <div>
+        <h2>어떤 제품이 맞을지 모르겠다면</h2>
+        <p>붙이는 재질과 사용 환경을 고르면 30초면 맞는 제품을 추천해 드립니다. 결과에서 바로 견적·자료 요청까지 이어집니다.</p>
+      </div>
+      <div class="p-help-actions">
+        <a class="p-btn primary" href="/recommend/">맞춤 제품 추천받기 →</a>
+        <a class="p-btn ghost" href="/#docs">기술자료실 보기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p-footer">
+    <div class="p-wrap">
+      <p><strong>주식회사 태산솔루션</strong> · 대표 박문철 · 사업자등록번호 510-87-01114</p>
+      <p>대전광역시 서구 도안북로 88(도안동) 목원대학교 창업진흥센터 O1관 312호</p>
+      <p>전화 010-9485-9738 · 팩스 042-367-0042 · 운영시간 평일 09:00 ~ 18:00 · taesanrec333@naver.com</p>
+      <p class="p-fine"><b>사업자 거래처 대상 공급 · 세금계산서 발행.</b> 산업용 화학제품은 용도에 따라 구매 제한이 있을 수 있으며, 사용 전 TDS·SDS(MSDS)를 확인하고 용도에 맞는지 시험해 주세요. 의료기기·식품·음용수·인체 접촉 용도의 적합성은 보증하지 않습니다. 단가와 납기는 견적 시 안내드리며 재고·시세에 따라 달라질 수 있습니다. 제품 사진: Henkel. 사진의 용량·포장은 실제 납품품과 다를 수 있습니다.<br>LOCTITE와 TECHNOMELT는 Henkel의 상표입니다.</p>
+      <p class="p-fine"><a href="/privacy.html">개인정보처리방침</a> · <a href="/">홈으로</a> · <a href="/#cases">적용 사례</a></p>
+    </div>
+  </footer>
+{doc_click_script}
+{naver_snippet()}
+</body>
+</html>
+'''
+
+
+# ---------------------------------------------------------------------------
+# 홈 #cases 섹션
+# ---------------------------------------------------------------------------
+TRUST = [
+    (
+        "세금계산서",
+        "전자세금계산서·거래명세서 발행",
+        "사업자 거래처를 대상으로 공급하며 세금계산서를 발행합니다. 견적함에 사업자등록번호를 적어 요청하시면 확인 후 발행 절차를 안내드립니다. 거래명세서는 요청사항에 함께 적어 주세요.",
+    ),
+    (
+        "기술자료",
+        "TDS·국문 SDS·RoHS 자료 요청",
+        "품번·제품명으로 요청하시면 헨켈 공식 기술자료(TDS, 영문)와 국문 물질안전보건자료(SDS)를 확인해 요청하신 이메일로 발송해 드립니다. 2액형 제품은 주제·경화제 SDS가 따로 있을 수 있고, RoHS 자료도 같은 요청으로 문의해 주시면 확인해 안내드립니다.",
+    ),
+    (
+        "정기·대량 납품",
+        "정기·대량 납품 견적 상담",
+        "소량 주문부터 대량·정기 납품까지 견적함으로 문의해 주시면 품목·용량·수량을 확인한 뒤 조건을 안내드립니다. 구매 주기(월 정기·분기 정기·연간 계약 검토)를 선택해 요청하실 수 있으며, 10개 미만 주문은 배송비가 별도입니다.",
+    ),
+]
+
+# 익명 적용 사례 — case_studies.json 원문 그대로, 업체·개인 정보 없음.
+# links: 사이트 카탈로그에 있어 상세 페이지로 연결할 수 있는 제품 id
+PUBLIC_CASES = [
+    {"id": "case-02", "links": ["e60hp"]},
+    {"id": "case-04", "links": ["e30cl"]},
+    {"id": "case-05", "links": ["e60hp"]},
+    {"id": "case-08", "links": ["e30cl", "e60hp"]},
+    {"id": "case-11", "links": ["e30cl"]},
+    {"id": "case-15", "links": ["aa3311", "aa3321"]},
+    {"id": "case-16", "links": ["402"]},
+    {"id": "case-20", "links": ["480", "si5920", "518", "sf7649"]},
+]
+
+
+def case_card(spec):
+    c = CASE_DATA[spec["id"]]
+    subs = " · ".join(c.get("substrates", [])) or "-"
+    req = " · ".join(c.get("requirements", [])) or "-"
+    rec = " / ".join(c.get("recommended", [])) or "-"
+    status = c.get("status")
+    links = "".join(
+        f'<a href="/products/{e(pid)}/">{e(display_name(BY_ID[pid]))}</a>' for pid in spec["links"] if pid in BY_ID
+    )
+    status_html = f'\n          <span class="case-status">{e(status)}</span>' if status else ""
+    links_html = f'<p class="case-links">관련 제품: {links}</p>' if links else ""
+    return f'''<article class="case-card">
+          <p class="case-kicker">익명 적용 사례</p>
+          <h3>{e(c["application"])}</h3>{status_html}
+          <dl class="case-facts">
+            <div><dt>피착재</dt><dd>{e(subs)}</dd></div>
+            <div><dt>요구 조건</dt><dd>{e(req)}</dd></div>
+            <div><dt>검토 제품</dt><dd>{e(rec)}</dd></div>
+          </dl>
+          <p class="case-reason">{e(c["reason"])}</p>
+          {links_html}
+        </article>'''
+
+
+def cases_section():
+    trust_html = "\n      ".join(
+        f'''<li class="trust-card">
+        <span class="trust-kicker">{e(k)}</span>
+        <h3>{e(t)}</h3>
+        <p>{e(p)}</p>
+      </li>'''
+        for k, t, p in TRUST
+    )
+    cards_html = "\n        ".join(case_card(spec) for spec in PUBLIC_CASES)
+    return f'''<!--CASES-START-->
+<section class="wrap cases-room" id="cases" aria-labelledby="casesTitle">
+    <div class="cases-head">
+      <div>
+        <p class="eyebrow dark">CASES &amp; TRUST</p>
+        <h2 id="casesTitle">익명 적용 사례와 거래 안내</h2>
+        <p class="cases-lead">상담에서 다룬 실제 접착 조건을 업체·개인 정보 없이 익명으로 정리했습니다. 같은 재질과 조건이라도 도포 방식·표면 상태에 따라 결과가 달라질 수 있으니, 적용 전 TDS 확인과 시험 접착을 권장합니다.</p>
+      </div>
+      <a class="cases-cta" href="/recommend/">내 조건으로 맞춤 제품 추천 →</a>
+    </div>
+    <ul class="trust-grid">
+      {trust_html}
+    </ul>
+    <h3 class="cases-sub">익명 적용 사례</h3>
+    <div class="case-grid">
+        {cards_html}
+    </div>
+    <p class="cases-more">비슷한 조건의 접착제가 궁금하시면 <a href="/recommend/">맞춤 제품 추천</a>에서 피착재와 사용 환경을 골라 보세요. 품번·제품명으로 <a href="/#docs">기술자료(TDS·SDS)</a>를 찾을 수도 있습니다.</p>
+  </section>
+  <!--CASES-END-->'''
+
+
+# ---------------------------------------------------------------------------
+# 홈 index.html 갱신
+# ---------------------------------------------------------------------------
+def product_list_block():
+    out = ["<!--PRODUCT-LIST-START-->",
+           '<section class="wrap seo-list"><details><summary>전체 제품 목록 한눈에 보기</summary>',
+           '<p class="fine">단가·재고·납기는 견적 시 안내드립니다.</p>']
+    for cat in SHOP["categories"]:
+        items = [p for p in PRODUCTS if p["cat"] == cat["id"]]
+        if not items:
+            continue
+        out.append(f'<h3>{e(cat["name"])}</h3><ul>')
+        for p in items:
+            out.append(
+                f'<li><a href="/products/{e(p["id"])}/"><strong>{e(p["brand"])} {e(p["model"])}</strong> {e(p["title"])}</a> - {e(sizes_text(p))}</li>'
+            )
+        out.append("</ul>")
+    out.append("</details></section>")
+    out.append("<!--PRODUCT-LIST-END-->")
+    return "\n".join(out)
+
+
+def update_index():
+    path = os.path.join(ROOT, "index.html")
+    with open(path, encoding="utf-8") as f:
+        s = f.read()
+    original = s
+
+    # 1) 전체 제품 목록 (<details>) — 각 항목에 /products/{id}/ 링크
+    s2, n = re.subn(
+        r"<!--PRODUCT-LIST-START-->.*?<!--PRODUCT-LIST-END-->",
+        lambda m: product_list_block(),
+        s,
+        flags=re.S,
+    )
+    assert n == 1, "PRODUCT-LIST markers not found"
+    s = s2
+
+    # 2) #cases 섹션 — #docs 섹션 뒤, #faq 앞
+    cases_block = cases_section()
+    if "<!--CASES-START-->" in s:
+        s, n = re.subn(r"<!--CASES-START-->.*?<!--CASES-END-->", lambda m: cases_block, s, flags=re.S)
+        assert n == 1
+    else:
+        marker = '  <section class="wrap faq-room" id="faq"'
+        assert marker in s, "faq section marker not found"
+        s = s.replace(marker, cases_block + "\n\n" + marker, 1)
+
+    # 3) RSS alternate link (canonical 바로 뒤)
+    if 'rel="alternate" type="application/rss+xml"' not in s:
+        canonical = '<link rel="canonical" href="https://taesansolution.co.kr/">'
+        assert canonical in s
+        s = s.replace(
+            canonical,
+            canonical
+            + '\n  <link rel="alternate" type="application/rss+xml" title="태산솔루션 RSS" href="https://taesansolution.co.kr/rss.xml">',
+            1,
+        )
+
+    # 4) ItemList JSON-LD 의 각 제품 url 을 상세 페이지로 갱신
+    def fix_itemlist(m):
+        raw = m.group(1)
+        if '"ItemList"' not in raw:
+            return m.group(0)
+        obj = json.loads(raw)
+        items = obj.get("itemListElement", [])
+        assert len(items) == 76, len(items)
+        by_sku = {}
+        for p in PRODUCTS:
+            by_sku.setdefault((p["brand"], p["model"]), p)
+            by_sku.setdefault((None, p["model"]), p)
+        for it in items:
+            prod = it["item"]
+            p = by_sku.get((prod.get("brand", {}).get("name"), prod.get("sku"))) or by_sku.get((None, prod.get("sku")))
+            if p is None:
+                # sku 가 모델명과 다른 경우(예: '에폭시 건') — 이름으로 찾는다
+                for cand in PRODUCTS:
+                    if prod.get("name", "").startswith(display_name(cand)) or cand["title"] in prod.get("name", ""):
+                        p = cand
+                        break
+            assert p is not None, prod
+            prod["url"] = page_url(p)
+        return '<script type="application/ld+json">' + jld(obj) + "</script>"
+
+    s, n = re.subn(
+        r'<script type="application/ld\+json">(\{.*?\})</script>',
+        fix_itemlist,
+        s,
+        flags=re.S,
+    )
+    assert n >= 1
+
+    if s != original:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(s)
+    return s != original
+
+
+# ---------------------------------------------------------------------------
+# sitemap.xml · rss.xml · robots.txt
+# ---------------------------------------------------------------------------
+def write_sitemap():
+    rows = []
+    rows.append(
+        f'  <url><loc>{BASE}/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>'
+    )
+    rows.append(
+        f'  <url><loc>{BASE}/recommend/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'
+    )
+    for p in PRODUCTS:
+        rows.append(
+            f'  <url><loc>{page_url(p)}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>'
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(rows)
+        + "\n</urlset>\n"
+    )
+    ET.fromstring(xml)
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+    return xml.count("<url>")
+
+
+def rfc822_kst(y, m, d, hh=9, mm=0):
+    dt = datetime.datetime(y, m, d, hh, mm, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
+    days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    return f"{days[dt.weekday()]}, {dt.day:02d} {months[dt.month-1]} {dt.year} {dt.hour:02d}:{dt.minute:02d}:00 +0900"
+
+
+def write_rss():
+    pub = rfc822_kst(2026, 12, 19)
+    items = []
+    items.append({
+        "title": "대전 헨켈 대리점 태산솔루션 | 록타이트 산업용 접착제",
+        "link": f"{BASE}/",
+        "description": "대전 헨켈·록타이트 취급 태산솔루션. LOCTITE·TECHNOMELT 산업용 접착제 견적·납품, TDS·국문 SDS 자료 요청, 맞춤 제품 추천.",
+    })
+    items.append({
+        "title": "헨켈·록타이트 산업용 접착제 맞춤 제품 추천 | 태산솔루션",
+        "link": f"{BASE}/recommend/",
+        "description": "피착재와 사용 환경을 고르면 맞는 헨켈·록타이트 산업용 접착제를 추천해 드립니다. 추천 결과에서 바로 견적·자료 요청까지 이어집니다.",
+    })
+    for p in PRODUCTS:
+        items.append({
+            "title": page_title(p),
+            "link": page_url(p),
+            "description": meta_description(p),
+        })
+    out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "<channel>",
+        "  <title>태산솔루션 | 록타이트·테크노멀트 산업용 접착제</title>",
+        f"  <link>{BASE}/</link>",
+        "  <description>대전 헨켈·록타이트 취급 태산솔루션의 LOCTITE·TECHNOMELT 산업용 접착제 제품 안내, TDS·SDS 자료 요청, 맞춤 제품 추천.</description>",
+        "  <language>ko</language>",
+        f'  <atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml"/>',
+        f"  <lastBuildDate>{pub}</lastBuildDate>",
+    ]
+    for it in items:
+        out.append("  <item>")
+        out.append(f"    <title>{xml_escape(it['title'])}</title>")
+        out.append(f"    <link>{xml_escape(it['link'])}</link>")
+        out.append(f'    <guid isPermaLink="true">{xml_escape(it["link"])}</guid>')
+        out.append(f"    <description>{xml_escape(it['description'])}</description>")
+        out.append(f"    <pubDate>{pub}</pubDate>")
+        out.append("  </item>")
+    out += ["</channel>", "</rss>", ""]
+    xml = "\n".join(out)
+    root = ET.fromstring(xml)
+    assert root.tag == "rss" and root.attrib.get("version") == "2.0"
+    assert len(root.findall("./channel/item")) == 78
+    with open(os.path.join(ROOT, "rss.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+    return len(items)
+
+
+def write_robots():
+    txt = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        "# Naver Search crawler (Yeti)\n"
+        "User-agent: Yeti\n"
+        "Allow: /\n"
+        "\n"
+        "Sitemap: https://taesansolution.co.kr/sitemap.xml\n"
+        "\n"
+        "# RSS feed: https://taesansolution.co.kr/rss.xml\n"
+    )
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(txt)
+    return txt
+
+
+# ---------------------------------------------------------------------------
+# 실행
+# ---------------------------------------------------------------------------
+def main():
+    prod_root = os.path.join(ROOT, "products")
+    os.makedirs(prod_root, exist_ok=True)
+    for p in PRODUCTS:
+        d = os.path.join(prod_root, p["id"])
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(product_page(p))
+
+    changed = update_index()
+    n_sitemap = write_sitemap()
+    n_rss = write_rss()
+    write_robots()
+
+    print(f"product pages: {len(PRODUCTS)}")
+    print(f"index.html updated: {changed}")
+    print(f"sitemap urls: {n_sitemap}")
+    print(f"rss items: {n_rss}")
+
+
+if __name__ == "__main__":
+    main()

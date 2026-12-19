@@ -13,3 +13,5 @@ private.js
 link-check-report.json
 serve.ps1
 scripts/*.py
+!scripts/generate-seo-pages.py
+!scripts/js_data.py

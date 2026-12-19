@@ -649,6 +649,9 @@
 <div class="scroll-top" id="scroll-top" title="맨 위로">↑</div>
 
 <script>
+  // GA4 이용 이벤트(선택) — 제품명·요청 유형처럼 개인을 식별하지 않는 값만 보낸다. gtag가 없으면 조용히 넘어간다.
+  const track = (name, params) => { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) { /* 무시 */ } };
+
   if (window.Kakao && !Kakao.isInitialized()) {
     Kakao.init('f06d89572940a8dab82ffae6b04c5dbd');
   }
@@ -1030,6 +1033,7 @@
   // 피착재 선택 추천과 타사 제품 검색 추천 중, 화면에 실제로 마지막에 표시된 결과를 이메일/카톡 전송에 사용하기 위한 상태.
   let materialRecoState = { label: null, updatedAt: 0 };
   let competitorRecoState = { label: null, updatedAt: 0 };
+  let lastRecoTracked = null;   // 같은 소재 조합으로 recommend_submit 이벤트를 중복 전송하지 않기 위한 키
 
   function getActiveRecoLabel() {
     if (!materialRecoState.label && !competitorRecoState.label) return '-';
@@ -1080,6 +1084,7 @@
     document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
     detail.focus();
     syncInquiryMode();
+    track('doc_request_click', { item_name: productName, source: 'recommend' });
   });
 
   // 네이버 최저가 데이터 연동은 가격 비공개 정책으로 중지했습니다. 검색 링크만 제공합니다.
@@ -1181,6 +1186,21 @@
     }
 
     box.style.display = 'block';
+
+    // 추천이 실행된 순간 1회 집계 — 선택한 소재 조합·작업 환경 개수만 보내고 자유 입력·개인정보는 보내지 않는다.
+    const pairKey = getRecoKey(m1, m2);
+    if (lastRecoTracked !== pairKey) {
+      lastRecoTracked = pairKey;
+      const envList = getSelectedEnvs();
+      track('recommend_submit', {
+        substrate_count: [m1, m2].filter(Boolean).length,
+        env_count: envList.length,
+        has_temp: envList.includes('high_temp') || envList.includes('low_temp'),
+        has_vibration: envList.includes('vibration'),
+        category: reco.category,
+        source: 'recommend'
+      });
+    }
   }
 
   document.getElementById('material1').addEventListener('change', updateReco);
@@ -1372,6 +1392,7 @@
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, d)
       .then(() => {
         document.getElementById('submit-msg').classList.add('show');
+        track('quote_request_submit', { request_type: isDocRequest(d.detail) ? 'doc' : 'recommend', source: 'recommend' });
       })
       .catch((err) => {
         console.error('EmailJS 자동 발송 실패:', err);

@@ -297,3 +297,49 @@ button.doc-btn { font: inherit; font-size: 12px; font-weight: 700; cursor: point
   .faq-list summary { padding: 12px 13px; font-size: 14px; }
   .faq-list details p { padding: 0 13px 14px 47px; font-size: 13.5px; }
 }
+
+/* ===== 익명 적용 사례·거래 안내(#cases) — 2026-12-19 추가 ===== */
+.cases-room { margin: 30px auto 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+.cases-room .eyebrow.dark { color: var(--accent); letter-spacing: 1px; font-size: 12px; }
+.cases-room h2 { font-size: 24px; margin: 2px 0 6px; }
+.cases-lead { color: var(--sub); font-size: 14px; max-width: 760px; }
+.cases-head { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.cases-cta { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 18px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.cases-cta:hover { background: var(--accent-dark); }
+.trust-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.trust-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--bg); }
+.trust-kicker { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; color: var(--accent); margin-bottom: 4px; }
+.trust-card h3 { font-size: 15.5px; margin-bottom: 6px; }
+.trust-card p { font-size: 13px; color: var(--sub); line-height: 1.65; }
+.cases-sub { font-size: 17px; margin: 22px 0 10px; }
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.case-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.case-kicker { font-size: 11px; font-weight: 800; color: var(--sub); letter-spacing: .4px; }
+.case-card h3 { font-size: 15.5px; line-height: 1.4; }
+.case-status { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; color: #7a5b00; background: #fdf3d9; border: 1px solid #f0d98c; border-radius: 999px; padding: 2px 9px; }
+.case-facts { display: grid; gap: 3px; font-size: 13px; }
+.case-facts div { display: flex; gap: 8px; }
+.case-facts dt { flex: 0 0 56px; color: var(--sub); font-size: 12px; font-weight: 700; padding-top: 1px; }
+.case-facts dd { margin: 0; flex: 1; min-width: 0; }
+.case-reason { font-size: 13px; color: var(--sub); line-height: 1.7; }
+.case-links { font-size: 12.5px; color: var(--sub); }
+.case-links a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; margin-right: 6px; word-break: break-all; }
+.cases-more { margin-top: 14px; font-size: 13px; color: var(--sub); }
+.cases-more a { color: var(--navy); font-weight: 700; text-decoration: underline; }
+[data-design="dark"] .cases-room { background: #191d24; }
+[data-design="dark"] .trust-card, [data-design="dark"] .case-card { background: #101216; }
+[data-design="dark"] .case-status { background: #3d2a12; color: #ffc078; border-color: #5a3d16; }
+[data-design="dark"] .cases-more a, [data-design="dark"] .case-links a { color: var(--accent); }
+@media (max-width: 760px) {
+  .cases-room { margin-left: 20px; margin-right: 20px; padding: 20px 16px; }
+  .cases-room h2 { font-size: 21px; }
+  .trust-grid, .case-grid { grid-template-columns: 1fr; }
+  .cases-cta { width: 100%; }
+}
+
+/* ===== 제품 상세 페이지 링크 · 전체 제품 목록 링크 — 2026-12-19 추가 ===== */
+.detail-link { align-self: flex-start; font-size: 13px; font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+[data-design="dark"] .detail-link { color: var(--accent); }
+.seo-list li a { color: inherit; }
+.seo-list li a:hover { color: var(--navy); text-decoration: underline; }
+[data-design="dark"] .seo-list li a:hover { color: var(--accent); }

@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+# Naver Search crawler (Yeti)
+User-agent: Yeti
+Allow: /
+
 Sitemap: https://taesansolution.co.kr/sitemap.xml
+
+# RSS feed: https://taesansolution.co.kr/rss.xml
