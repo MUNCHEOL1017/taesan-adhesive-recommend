@@ -272,3 +272,28 @@ button.doc-btn { font: inherit; font-size: 12px; font-weight: 700; cursor: point
   .help-actions { width: 100%; }
   .help-actions .btn { flex: 1 1 auto; }
 }
+
+/* ===== 자주 묻는 질문(FAQ) — 2026-12-19 추가 ===== */
+.faq-room { margin: 30px auto 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+.faq-room .eyebrow.dark { color: var(--accent); letter-spacing: 1px; font-size: 12px; }
+.faq-room h2 { font-size: 24px; margin: 2px 0 6px; }
+.faq-lead { color: var(--sub); font-size: 14px; }
+.faq-list { margin-top: 14px; display: grid; gap: 8px; }
+.faq-list details { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.faq-list details[open] { background: #fff; border-color: #c5ccdc; }
+.faq-list summary { display: flex; align-items: center; gap: 10px; padding: 13px 16px; min-height: 48px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.45; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::before { content: "Q"; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 6px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.faq-list summary::after { content: "+"; margin-left: auto; flex: 0 0 auto; color: var(--sub); font-size: 20px; font-weight: 400; line-height: 1; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { padding: 0 16px 16px 50px; color: var(--sub); font-size: 14px; line-height: 1.75; }
+.faq-list details p a { color: var(--navy); font-weight: 700; text-decoration: underline; word-break: break-all; }
+[data-design="dark"] .faq-room { background: #191d24; }
+[data-design="dark"] .faq-list details { background: #101216; }
+[data-design="dark"] .faq-list details[open] { background: #191d24; }
+@media (max-width: 760px) {
+  .faq-room { margin-left: 20px; margin-right: 20px; padding: 20px 16px; }
+  .faq-room h2 { font-size: 21px; }
+  .faq-list summary { padding: 12px 13px; font-size: 14px; }
+  .faq-list details p { padding: 0 13px 14px 47px; font-size: 13.5px; }
+}
