@@ -453,8 +453,9 @@ TRUST = [
     ),
 ]
 
-# 적용 사례 — 매거진 그리드(A안 · 4×5 + 2건, 22건) 갤러리 (2026-12-19 D안→A안 변경, 2026-12-20 8건→16건 확장, 2026-12-20 핫멜트 3건 추가, 2026-12-20 핫멜트 3건 추가 발굴).
+# 적용 사례 — 매거진 그리드(A안 · 4×6, 24건) 갤러리 (2026-12-19 D안→A안 변경, 2026-12-20 8건→16건 확장, 2026-12-20 핫멜트 3건 추가, 2026-12-20 핫멜트 3건 추가 발굴, 2026-12-20 4×6 완성 2건 추가).
 # 17~22는 핫멜트(TECHNOMELT) 사례 — 17은 상담 기록 기반, 18~22는 헨켈 공식 TDS의 대표 적용 예시(카드에 '대표 적용 예시' 표기).
+# 23~24는 나사고정·배관 실링(LOCTITE 243·577) 사례 — 헨켈 공식 TDS의 대표 적용 예시(카드에 '대표 적용 예시' 표기).
 # 문구는 case_studies.json의 공개 사례를 업체·개인 정보 없이 정리한 것.
 # 이미지는 images/cases/*.jpg — AI 생성 연출 예시 이미지(실제 고객사 납품 사진 아님).
 CASES_MAG_HTML = r'''    <div class="mag-grid">
@@ -917,6 +918,46 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
           <p class="mag-key">헨켈 TDS 대표 적용 — 트레이 성형·접이식 지함, 인쇄·라커 표면 접착, FDA 간접 식품 접촉 규정 적합</p>
           <div class="mag-links">
             <a class="mag-more" href="/products/supra100/" aria-label="포장 트레이 성형·접이식 지함 접착 관련 제품 — TECHNOMELT SUPRA 100 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 23 펌프·감속기 체결부 나사고정 (LOCTITE 243) -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/243/" aria-label="펌프·감속기 체결부 나사고정 — LOCTITE 243 상세 보기">
+          <img src="images/cases/threadlocker-flange.jpg" alt="플랜지 볼트 나사부에 파란 나사고정제를 도포하는 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>산업·설비</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">23</span><span class="mag-status">대표 적용 예시</span></div>
+          <h4>펌프·감속기 체결부 나사고정</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>철 · 스테인리스 · 도금면</span>
+            <span class="mag-chip prod">LOCTITE 243</span>
+          </div>
+          <p class="mag-key">헨켈 TDS 대표 적용 — 진동·충격에 의한 볼트 풀림·누설 방지, 스테인리스·도금면도 프라이머 없이 경화, 일반 공구로 분해(-55~180℃)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/243/" aria-label="펌프·감속기 체결부 나사고정 관련 제품 — LOCTITE 243 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 24 금속 배관 나사 이음부 실링·고정 (LOCTITE 577) -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/577/" aria-label="금속 배관 나사 이음부 실링·고정 — LOCTITE 577 상세 보기">
+          <img src="images/cases/pipe-sealant-threads.jpg" alt="스테인리스 배관 나사부에 노란 배관 실런트를 도포하는 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>배관·플랜트</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">24</span><span class="mag-status">대표 적용 예시</span></div>
+          <h4>금속 배관 나사 이음부 실링·고정</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>스테인리스 · 황동 · 도금면</span>
+            <span class="mag-chip prod">LOCTITE 577</span>
+          </div>
+          <p class="mag-key">헨켈 TDS 대표 적용 — 금속 배관 나사부 누설·풀림 동시 방지, 스테인리스 활성제 없이 경화, 저압 즉시 실링(-55~150℃)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/577/" aria-label="금속 배관 나사 이음부 실링·고정 관련 제품 — LOCTITE 577 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
