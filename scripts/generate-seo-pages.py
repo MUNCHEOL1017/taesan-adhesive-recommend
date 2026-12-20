@@ -453,8 +453,8 @@ TRUST = [
     ),
 ]
 
-# 적용 사례 — 매거진 그리드(A안 · 4×4 + 3건, 19건) 갤러리 (2026-12-19 D안→A안 변경, 2026-12-20 8건→16건 확장, 2026-12-20 핫멜트 3건 추가).
-# 17~19는 핫멜트(TECHNOMELT) 사례 — 17은 상담 기록 기반, 18~19는 헨켈 공식 TDS의 대표 적용 예시(카드에 '대표 적용 예시' 표기).
+# 적용 사례 — 매거진 그리드(A안 · 4×5 + 2건, 22건) 갤러리 (2026-12-19 D안→A안 변경, 2026-12-20 8건→16건 확장, 2026-12-20 핫멜트 3건 추가, 2026-12-20 핫멜트 3건 추가 발굴).
+# 17~22는 핫멜트(TECHNOMELT) 사례 — 17은 상담 기록 기반, 18~22는 헨켈 공식 TDS의 대표 적용 예시(카드에 '대표 적용 예시' 표기).
 # 문구는 case_studies.json의 공개 사례를 업체·개인 정보 없이 정리한 것.
 # 이미지는 images/cases/*.jpg — AI 생성 연출 예시 이미지(실제 고객사 납품 사진 아님).
 CASES_MAG_HTML = r'''    <div class="mag-grid">
@@ -857,6 +857,66 @@ CASES_MAG_HTML = r'''    <div class="mag-grid">
           <p class="mag-key">헨켈 TDS 대표 적용 — 빠른 굳음·짧은 오픈 타임으로 고속 라인·냉동 포장 대응</p>
           <div class="mag-links">
             <a class="mag-more" href="/products/supra100/" aria-label="고속 카톤 실링·냉동 포장 관련 제품 — TECHNOMELT SUPRA 100 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 20 케이블 인출부 스트레인 릴리프 몰딩 (PA 657) -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/pa657/" aria-label="케이블 인출부 스트레인 릴리프 몰딩 — TECHNOMELT PA 657 상세 보기">
+          <img src="images/cases/cable-strain-relief.jpg" alt="멀티코어 케이블 인출부를 검은 폴리아미드로 몰딩한 스트레인 릴리프 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>핫멜트·몰딩</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">20</span><span class="mag-status">대표 적용 예시</span></div>
+          <h4>케이블 인출부 스트레인 릴리프 몰딩</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>케이블 · 와이어 하네스</span>
+            <span class="mag-chip prod">TECHNOMELT PA 657</span>
+          </div>
+          <p class="mag-key">헨켈 TDS 대표 적용 — 케이블 인출부에 직접 몰딩해 굽힘·당김을 분산(-40~100℃, 저온 유연 -50℃)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/pa657/" aria-label="케이블 인출부 스트레인 릴리프 몰딩 관련 제품 — TECHNOMELT PA 657 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 21 PCB 전자 모듈 포팅 (PA 646) -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/pa646/" aria-label="PCB 전자 모듈 포팅 (방습·절연) — TECHNOMELT PA 646 상세 보기">
+          <img src="images/cases/pcb-module-potting.jpg" alt="PCB 실장 부품을 검은 폴리아미드로 포팅해 감싼 전자 모듈 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>핫멜트·몰딩</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">21</span><span class="mag-status">대표 적용 예시</span></div>
+          <h4>PCB 전자 모듈 포팅 (방습·절연)</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>FR4 · 금속 · ABS/PC</span>
+            <span class="mag-chip prod">TECHNOMELT PA 646</span>
+          </div>
+          <p class="mag-key">헨켈 TDS 대표 적용 — 저점도로 PCB·전자 모듈을 감싸 방습·절연(절연강도 22 kV/mm, -40~130℃)</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/pa646/" aria-label="PCB 전자 모듈 포팅 관련 제품 — TECHNOMELT PA 646 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 22 포장 트레이 성형·접이식 지함 접착 (SUPRA 100) -->
+      <article class="mag-card">
+        <a class="mag-thumb" href="/products/supra100/" aria-label="포장 트레이 성형·접이식 지함 접착 — TECHNOMELT SUPRA 100 상세 보기">
+          <img src="images/cases/tray-forming.jpg" alt="접이식 종이 트레이 모서리 접착면에 핫멜트를 도포하는 연출 이미지" width="800" height="500" loading="lazy" decoding="async">
+          <span class="mag-badge"><i></i>포장·산업</span>
+        </a>
+        <div class="mag-body">
+          <div class="mag-meta"><span class="mag-num">22</span><span class="mag-status">대표 적용 예시</span></div>
+          <h4>포장 트레이 성형·접이식 지함 접착</h4>
+          <div class="mag-chips">
+            <span class="mag-chip mat"><i>피착재</i>인쇄·라커 지함 · 골판지</span>
+            <span class="mag-chip prod">TECHNOMELT SUPRA 100</span>
+          </div>
+          <p class="mag-key">헨켈 TDS 대표 적용 — 트레이 성형·접이식 지함, 인쇄·라커 표면 접착, FDA 간접 식품 접촉 규정 적합</p>
+          <div class="mag-links">
+            <a class="mag-more" href="/products/supra100/" aria-label="포장 트레이 성형·접이식 지함 접착 관련 제품 — TECHNOMELT SUPRA 100 상세 보기">관련 제품 보기 <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </article>
