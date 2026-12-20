@@ -50,8 +50,8 @@ us2350.jpg	35599	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-
 eo1058.jpg	24362	https://dm.henkel-dam.com/is/image/henkel/packshot-grp-loctite-stycast-eo-1058-68676-09-2019?wid=600&hei=600&fit=constrain,1&fmt=jpeg&qlt=85&bgc=ffffff
 ea9412.jpg	33411	https://media.eis-inc.com/transform/product-large/dcc63e08-e370-40fa-b670-d84771e26853/LOC83107_0 (출처 페이지: https://www.eis-inc.com/product/epoxy-adhesive-loc83107 · EIS Inc. 미국 유통 페이지 · 헨켈 공식 팩샷 아님 · 1200×1200 원본을 600×600 JPEG로 축소 · 추후 헨켈 공식 팩샷 확보 시 교체 권장)
 
-[적용 사례 카드 연출 이미지 — 2026-12-19 추가, 2026-12-20 8종 확장]
-cases/ess.jpg, cases/cosmetic.jpg, cases/motor-housing.jpg, cases/stator-core.jpg, cases/remote-button.jpg, cases/vision-lens.jpg, cases/medical-tubing.jpg, cases/robot-module.jpg (2026-12-19 제작) 및 cases/linear-motor.jpg, cases/sports-goggles.jpg, cases/robot-housing.jpg, cases/rf-connector.jpg, cases/gas-sensor.jpg, cases/film-heater.jpg, cases/medical-robot.jpg, cases/magnet-rotor.jpg (2026-12-20 제작) 총 16종은 실제 고객사 납품 사진이 아닌, 현장 이해를 돕기 위한 AI 생성 연출 예시 이미지입니다. 비슷한 장면을 AI로 그린 일러스트이며 특정 고객사·제품·현장 사진이 아닙니다. 홈페이지 적용 사례 카드용으로 16:10 크롭 후 축소 저장(ess.jpg 1000×625, 나머지 800×500, JPEG q85). 실제 고객사 납품 사진이 확보되면 교체를 권장합니다.
+[적용 사례 카드 연출 이미지 — 2026-12-19 추가, 2026-12-20 8종 확장, 2026-12-20 핫멜트 3종 추가]
+cases/ess.jpg, cases/cosmetic.jpg, cases/motor-housing.jpg, cases/stator-core.jpg, cases/remote-button.jpg, cases/vision-lens.jpg, cases/medical-tubing.jpg, cases/robot-module.jpg (2026-12-19 제작) 및 cases/linear-motor.jpg, cases/sports-goggles.jpg, cases/robot-housing.jpg, cases/rf-connector.jpg, cases/gas-sensor.jpg, cases/film-heater.jpg, cases/medical-robot.jpg, cases/magnet-rotor.jpg (2026-12-20 제작), cases/cable-connector-molding.jpg, cases/sensor-module-molding.jpg, cases/carton-sealing.jpg (2026-12-20 핫멜트 3종 제작) 총 19종은 실제 고객사 납품 사진이 아닌, 현장 이해를 돕기 위한 AI 생성 연출 예시 이미지입니다. 비슷한 장면을 AI로 그린 일러스트이며 특정 고객사·제품·현장 사진이 아닙니다. 홈페이지 적용 사례 카드용으로 16:10 크롭 후 축소 저장(ess.jpg 1000×625, 나머지 800×500, JPEG q85). 실제 고객사 납품 사진이 확보되면 교체를 권장합니다.
 cases/cosmetic.jpg	49757	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
 cases/ess.jpg	106461	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
 cases/medical-tubing.jpg	41966	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
@@ -68,3 +68,6 @@ cases/gas-sensor.jpg	37269	AI 생성 연출 예시 이미지 (실제 고객사 �
 cases/film-heater.jpg	41302	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
 cases/medical-robot.jpg	45329	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
 cases/magnet-rotor.jpg	52482	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
+cases/cable-connector-molding.jpg	30604	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
+cases/carton-sealing.jpg	39453	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
+cases/sensor-module-molding.jpg	30722	AI 생성 연출 예시 이미지 (실제 고객사 납품 사진 아님)
