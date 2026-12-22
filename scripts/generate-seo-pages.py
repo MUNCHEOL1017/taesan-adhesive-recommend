@@ -288,6 +288,8 @@ def product_page(p):
         )
     packs_html = "".join(pack_rows)
 
+    guide_callout = guide_callout_html(p)
+
     rels, all_same = related_products(p)
     rel_html = "\n      ".join(rel_card(q) for q in rels)
     rel_heading = "같은 분류의 다른 제품" if all_same else "함께 보면 좋은 제품"
@@ -328,7 +330,7 @@ def product_page(p):
 {og_image}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(display_name(p))} | (주)태산솔루션">
   <meta name="twitter:description" content="{e(meta_description(p))}">
-  <link rel="stylesheet" href="/products/products.css?v=20261219a">
+  <link rel="stylesheet" href="/products/products.css?v=20261222a">
   <script type="application/ld+json">{jld(ld_product)}</script>
   <script type="application/ld+json">{jld(ld_crumb)}</script>
 {ga4_snippet()}
@@ -384,7 +386,7 @@ def product_page(p):
       <section class="p-card">
         <h2>기술 사양</h2>
         <table class="p-table"><tbody>{specs_html}</tbody></table>
-        <p class="p-note">대표값이며 규격 보증값이 아닙니다. 적용 전 TDS 확인과 시험 접착을 권장합니다.</p>
+        <p class="p-note">대표값이며 규격 보증값이 아닙니다. 적용 전 TDS 확인과 시험 접착을 권장합니다.</p>{guide_callout}
       </section>
       <section class="p-card">
         <h2>용량·패키징</h2>
@@ -1001,6 +1003,157 @@ def cases_section():
 
 
 # ---------------------------------------------------------------------------
+# 홈 #guide 기술 가이드 섹션 (2026-12-22)
+#   - 플라스틱별 일반 순간접착제 접착 가능 가이드 (guide-plastic-adhesion.png)
+#   - 순간접착제 현장 사용 팁 & 안전 수칙 (guide-ca-safety-tips.png)
+#   이미지와 같은 내용을 실제 HTML 표·목록으로도 제공해 검색·화면읽기에 대응한다.
+# ---------------------------------------------------------------------------
+GUIDE_GOOD = [
+    ("ABS", "가전 외장재, 키보드 자판, 하우징"),
+    ("PS", "프라모델, 투명 용기, 케이스"),
+    ("PVC", "창호 프레임, 파이프, 성형품"),
+    ("PC", "조명 커버, 방수 케이스, 실드"),
+    ("SAN / AS", "투명 주방용품, 서랍재"),
+    ("PMMA (아크릴)", "아크릴 판, 가림막, 전시 케이스"),
+    ("PA (나일론)", "전기 커넥터, 케이블타이, 공구 외장"),
+]
+GUIDE_BAD = [
+    ("PP", "밀폐용기, 자동차 범퍼·내장재, 수납함"),
+    ("PE", "필름, 용기 뚜껑, 배관 파이프"),
+    ("PTFE (테프론)", "코팅재, 테이프, 고성능 가스켓"),
+    ("POM (아세탈)", "플라스틱 기어, 슬라이딩 부품"),
+    ("PET", "페트병, 필름 (접착력 매우 약함)"),
+]
+GUIDE_TIPS = [
+    ("01", "PP·PE 등 난접착물 접착",
+     "일반 순간접착제는 접착력이 크게 떨어집니다. <strong>전용 프라이머</strong>로 표면 처리 후 <strong>전용 접착제</strong>를 적용하세요."),
+    ("02", '면장갑·목장갑 착용 금지 <span class="tip-warn">(화상 위험)</span>',
+     "순간접착제가 섬유에 스며들면 급격히 경화하며 <strong>고열이 발생</strong>합니다. 작업 시 <strong>니트릴 장갑</strong> 또는 <strong>일회용 위생장갑</strong>을 사용하세요."),
+    ("03", '물티슈로 닦아내기 금지 <span class="tip-warn">(고열 발생)</span>',
+     "물티슈와 닿아도 발열 반응이 일어납니다. 피부나 공구에 묻은 경우 <strong>따뜻한 물에 불리거나 아세톤을 묻힌 천</strong>으로 조심스럽게 제거하세요."),
+    ("04", "경화촉진제 사용 주의",
+     "경화 시간을 줄이지만 과다 분사 시 <strong>백화 현상</strong>이나 <strong>접착 강도 저하</strong>가 생길 수 있어 소량·적정 거리 분사를 권장합니다."),
+]
+
+
+def _guide_table(rows):
+    return "".join(
+        f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in rows
+    )
+
+
+def guide_section():
+    good_rows = _guide_table(GUIDE_GOOD)
+    bad_rows = _guide_table(GUIDE_BAD)
+    tips_html = "\n".join(
+        f'''          <li>
+            <span class="tip-no">{e(no)}</span>
+            <div>
+              <h4>{title}</h4>
+              <p>{body}</p>
+            </div>
+          </li>'''
+        for no, title, body in GUIDE_TIPS
+    )
+    return f'''<!--GUIDE-START-->
+<section class="wrap guide-room" id="guide" aria-labelledby="guideTitle">
+    <div class="guide-head">
+      <div>
+        <p class="eyebrow dark">TECHNICAL GUIDE</p>
+        <h2 id="guideTitle">접착제 <em>기술 가이드</em></h2>
+        <p class="guide-lead">현장에서 자주 묻는 플라스틱 재질별 순간접착제 적용 가능 여부와 순간접착제 사용 팁·안전 수칙을 정리했습니다. 카드를 누르면 크게 볼 수 있고, 아래 표와 항목으로도 확인하실 수 있습니다.</p>
+      </div>
+      <div class="guide-actions">
+        <button type="button" class="guide-cta" data-guide-cta="primer">난접착물·프라이머 견적/기술자료 문의 →</button>
+      </div>
+    </div>
+
+    <article class="guide-block" id="guide-plastic" aria-labelledby="guidePlasticTitle">
+      <div class="guide-block-head">
+        <span class="guide-tag good">적용 가능 · 난접착 구분</span>
+        <h3 id="guidePlasticTitle">플라스틱별 일반 순간접착제 접착 가능 가이드</h3>
+        <p>일반 순간접착제(시아노아크릴레이트)가 잘 붙는 플라스틱과 전용 프라이머·접착제가 필요한 난접착 플라스틱을 구분했습니다.</p>
+      </div>
+      <div class="guide-cols">
+        <div class="guide-figure">
+          <button type="button" class="guide-thumb" data-guide-img="images/guide-plastic-adhesion.png" data-guide-cap="플라스틱별 일반 순간접착제 접착 가능 가이드" aria-label="플라스틱별 일반 순간접착제 접착 가능 가이드 이미지 크게 보기">
+            <img src="images/guide-plastic-adhesion.png" alt="플라스틱별 일반 순간접착제 접착 가능 가이드 — 잘 붙는 플라스틱 ABS, PS, PVC, PC, SAN/AS, PMMA(아크릴), PA(나일론)와 잘 안 붙는 난접착 플라스틱 PP, PE, PTFE(테프론), POM(아세탈), PET" width="1200" height="1000" loading="lazy" decoding="async">
+          </button>
+          <p class="guide-figcap"><span>이미지를 누르면 크게 볼 수 있습니다</span><span class="guide-zoom" aria-hidden="true">크게 보기 ⤢</span></p>
+        </div>
+        <div class="guide-text">
+          <h4 class="guide-sub good">잘 붙는 플라스틱 <small>일반 순간접착제 적용 가능</small></h4>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th scope="col">재질</th><th scope="col">대표 용도</th></tr></thead>
+              <tbody>{good_rows}</tbody>
+            </table>
+          </div>
+          <h4 class="guide-sub bad">잘 안 붙는 난접착 플라스틱 <small>전용 프라이머·접착제 필요</small></h4>
+          <div class="guide-table-wrap">
+            <table class="guide-table guide-table-bad">
+              <thead><tr><th scope="col">재질</th><th scope="col">대표 용도</th></tr></thead>
+              <tbody>{bad_rows}</tbody>
+            </table>
+          </div>
+          <p class="guide-note">※ 난접착 재질(PP·PE·PTFE·POM)은 전용 프라이머 병용이 필요합니다. 난접착 플라스틱용 프라이머는 <a href="/products/sf770/">LOCTITE SF 770</a> 제품 페이지에서 확인하실 수 있습니다. 일반적 재질 기준 참고용이며, 실제 양산 전 시편 테스트를 권장합니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="guide-block" id="guide-safety" aria-labelledby="guideSafetyTitle">
+      <div class="guide-block-head">
+        <span class="guide-tag warn">현장 안전 수칙</span>
+        <h3 id="guideSafetyTitle">순간접착제 현장 사용 팁 &amp; 안전 수칙</h3>
+        <p>B2B 현장 작업 기준으로 꼭 지켜야 할 네 가지입니다. 제품별 상세 취급·안전 정보는 해당 제품의 최신 SDS를 확인하세요.</p>
+      </div>
+      <div class="guide-cols guide-cols-rev">
+        <div class="guide-text">
+          <ol class="guide-tips">
+{tips_html}
+          </ol>
+        </div>
+        <div class="guide-figure">
+          <button type="button" class="guide-thumb" data-guide-img="images/guide-ca-safety-tips.png" data-guide-cap="순간접착제 현장 사용 팁 &amp; 안전 수칙" aria-label="순간접착제 현장 사용 팁 및 안전 수칙 이미지 크게 보기">
+            <img src="images/guide-ca-safety-tips.png" alt="순간접착제 현장 사용 팁 및 안전 수칙 — 01 PP·PE 등 난접착물 접착, 02 면장갑·목장갑 착용 금지(화상 위험), 03 물티슈로 닦아내기 금지(고열 발생), 04 경화촉진제 사용 주의" width="1200" height="1000" loading="lazy" decoding="async">
+          </button>
+          <p class="guide-figcap"><span>이미지를 누르면 크게 볼 수 있습니다</span><span class="guide-zoom" aria-hidden="true">크게 보기 ⤢</span></p>
+        </div>
+      </div>
+    </article>
+
+    <div class="guide-foot">
+      <p>붙이는 재질과 사용 환경을 알려 주시면 적용 가능한 제품과 프라이머를 확인해 안내드립니다. <a href="/recommend/">맞춤 제품 추천 →</a></p>
+      <button type="button" class="guide-cta" data-guide-cta="primer">난접착물·프라이머 견적/기술자료 문의</button>
+    </div>
+</section>
+<!--GUIDE-END-->'''
+
+
+def guide_callout_html(p):
+    # 제품 상세 페이지(순간접착제·난접착 프라이머)의 기술 사양 아래에 붙이는 기술 가이드 안내 상자
+    if p["cat"] == "instant":
+        title = "플라스틱 재질별 접착 가능 여부가 궁금하신가요?"
+        desc = "일반 순간접착제가 잘 붙는 플라스틱과 전용 프라이머·접착제가 필요한 난접착 플라스틱(PP·PE·PTFE·POM), 현장 안전 수칙을 기술 가이드에서 확인하세요."
+    elif p["id"] == "sf770":
+        title = "난접착 플라스틱에는 프라이머 병용이 필요합니다"
+        desc = "PP·PE 등 잘 붙지 않는 플라스틱은 전용 프라이머로 표면 처리한 뒤 순간접착제를 적용하세요. 재질별 접착 가능 여부와 현장 안전 수칙을 기술 가이드에서 확인하세요."
+    else:
+        return ""
+    return f'''
+        <div class="p-guide-box" aria-label="접착제 기술 가이드 안내">
+          <p class="p-guide-kicker">TECHNICAL GUIDE</p>
+          <strong>{e(title)}</strong>
+          <p>{e(desc)}</p>
+          <div class="p-guide-links">
+            <a href="/#guide-plastic">플라스틱별 접착 가이드 →</a>
+            <a href="/#guide-safety">순간접착제 안전 수칙 →</a>
+          </div>
+        </div>'''
+
+
+
+# ---------------------------------------------------------------------------
 # 홈 index.html 갱신
 # ---------------------------------------------------------------------------
 def product_list_block():
@@ -1047,6 +1200,18 @@ def update_index():
         marker = '  <section class="wrap docs-room" id="docs"'
         assert marker in s, "docs section marker not found"
         s = s.replace(marker, cases_block + "\n\n" + marker, 1)
+
+    # 2-1) #guide 기술 가이드 섹션 — #cases 뒤, #docs 앞
+    guide_block = guide_section()
+    for pid in re.findall(r'href="/products/([^/]+)/"', guide_block):
+        assert pid in BY_ID, pid
+    if "<!--GUIDE-START-->" in s:
+        s, n = re.subn(r"<!--GUIDE-START-->.*?<!--GUIDE-END-->", lambda m: guide_block, s, flags=re.S)
+        assert n == 1
+    else:
+        docs_marker = '  <section class="wrap docs-room" id="docs"'
+        assert docs_marker in s, "docs section marker not found"
+        s = s.replace(docs_marker, guide_block + "\n\n" + docs_marker, 1)
 
     # 3) RSS alternate link (canonical 바로 뒤)
     if 'rel="alternate" type="application/rss+xml"' not in s:

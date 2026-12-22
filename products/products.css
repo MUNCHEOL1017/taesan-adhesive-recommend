@@ -143,3 +143,17 @@ img { max-width: 100%; height: auto; }
   .p-crumb span { color: #5d6675; }
   .p-footer { background: #0a0b0e; }
 }
+
+/* 기술 가이드 크로스링크 상자 — 순간접착제·난접착 프라이머 상세의 기술 사양 아래 (2026-12-22) */
+.p-guide-box { margin-top: 14px; padding: 14px 15px 15px; border: 1px solid #d9e4f7; border-radius: 12px; background: linear-gradient(135deg, #f3f7ff 0%, #fff 78%); }
+.p-guide-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: #c92a2a; margin-bottom: 3px; }
+.p-guide-box strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.42; }
+.p-guide-box p:not(.p-guide-kicker) { margin-top: 4px; font-size: 12.5px; color: var(--sub); line-height: 1.62; }
+.p-guide-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; }
+.p-guide-links a { display: inline-flex; align-items: center; min-height: 32px; font-size: 12.5px; font-weight: 800; color: #14213d; text-decoration: underline; text-underline-offset: 2px; }
+.p-guide-links a:hover { color: #c92a2a; }
+@media (max-width: 520px) { .p-guide-links a { min-height: 40px; } }
+@media (prefers-color-scheme: dark) {
+  .p-guide-box { background: #101216; border-color: #34405a; }
+  .p-guide-links a { color: var(--navy); }
+}

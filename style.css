@@ -402,3 +402,108 @@ button.doc-btn { font: inherit; font-size: 12px; font-weight: 700; cursor: point
 .seo-list li a { color: inherit; }
 .seo-list li a:hover { color: var(--navy); text-decoration: underline; }
 [data-design="dark"] .seo-list li a:hover { color: var(--accent); }
+
+/* ===== 접착제 기술 가이드(#guide) · 데스크톱 사이드 퀵버튼 · 이미지 확대 — 2026-12-22 추가 ===== */
+.guide-room { position: relative; scroll-margin-top: 82px; margin: 30px auto 0; padding: 40px 32px 34px;
+  background: radial-gradient(900px 380px at 8% -8%, #eef3ff 0%, rgba(238,243,255,0) 62%), #fff;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.guide-room .eyebrow.dark { display: inline-flex; align-items: center; gap: 9px; color: #c92a2a; font-weight: 800; letter-spacing: .14em; font-size: 12px; margin-bottom: 12px; }
+.guide-room .eyebrow.dark::before { content: ""; width: 22px; height: 2px; background: #c92a2a; border-radius: 2px; }
+.guide-room h2 { color: var(--ink); font-size: 34px; font-weight: 800; letter-spacing: -.035em; line-height: 1.22; }
+.guide-room h2 em { font-style: normal; color: #c92a2a; }
+.guide-lead { margin-top: 12px; max-width: 760px; color: var(--sub); font-size: 14px; line-height: 1.72; }
+.guide-head { display: flex; gap: 20px 28px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.guide-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.guide-cta { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 10px; background: #0A162C; color: #fff; font-weight: 800; font-size: 14px; line-height: 1.3; cursor: pointer; text-align: center; box-shadow: 0 6px 16px rgba(10,22,44,.16); transition: background .18s ease, transform .18s ease; }
+.guide-cta:hover { background: #E03131; transform: translateY(-1px); }
+.guide-block { margin-top: 30px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 86px; }
+.guide-block-head { margin-bottom: 16px; }
+.guide-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; letter-spacing: .02em; }
+.guide-tag.good { background: #e8f6ef; color: #0b6b45; border: 1px solid #bfe4d1; }
+.guide-tag.warn { background: #fdecec; color: #9e1e1e; border: 1px solid #f5c9c9; }
+.guide-block h3 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.3; }
+.guide-block-head p { margin-top: 6px; color: var(--sub); font-size: 14px; line-height: 1.7; max-width: 780px; }
+.guide-cols { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.guide-cols-rev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+.guide-figure { min-width: 0; }
+.guide-thumb { position: relative; display: block; width: 100%; padding: 0; border: 1px solid #dbe3f0; border-radius: 16px; overflow: hidden; background: #0A162C; cursor: zoom-in; box-shadow: 0 14px 30px -18px rgba(10,22,44,.35); }
+.guide-thumb img { display: block; width: 100%; height: auto; }
+.guide-thumb:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 3px; }
+.guide-figcap { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--sub); line-height: 1.4; }
+.guide-zoom { display: inline-flex; align-items: center; gap: 4px; background: #0A162C; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.guide-text { min-width: 0; }
+.guide-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; font-weight: 800; margin: 2px 0 8px; padding-left: 12px; border-left: 4px solid #0b6b45; color: var(--ink); line-height: 1.3; }
+.guide-sub small { font-size: 11.5px; font-weight: 700; color: #0b6b45; background: #e8f6ef; border-radius: 999px; padding: 3px 9px; }
+.guide-sub.bad { border-left-color: #c92a2a; margin-top: 18px; }
+.guide-sub.bad small { color: #9e1e1e; background: #fdecec; }
+.guide-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.guide-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.guide-table th, .guide-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.guide-table thead th { background: #f4f7fc; color: var(--sub); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.guide-table tbody th { width: 34%; white-space: nowrap; color: var(--ink); font-weight: 800; }
+.guide-table tbody td { color: var(--sub); }
+.guide-table tr:last-child th, .guide-table tr:last-child td { border-bottom: 0; }
+.guide-table tbody tr:nth-child(even) { background: #fafbfd; }
+.guide-table-bad tbody th { color: #9e1e1e; }
+.guide-note { margin-top: 12px; font-size: 12.5px; color: var(--sub); line-height: 1.65; }
+.guide-note a { color: #0A162C; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.guide-tips { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.guide-tips li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fafbfd; }
+.tip-no { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: #0A162C; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
+.guide-tips li:nth-child(2) .tip-no, .guide-tips li:nth-child(3) .tip-no { background: #C92A2A; }
+.guide-tips h4 { font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.42; }
+.guide-tips h4 .tip-warn { color: #c92a2a; font-weight: 800; }
+.guide-tips p { margin-top: 4px; font-size: 13.5px; color: var(--sub); line-height: 1.68; }
+.guide-tips p strong { color: #9e1e1e; font-weight: 800; }
+.guide-foot { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; gap: 14px 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.guide-foot p { font-size: 13px; color: var(--sub); }
+.guide-foot p a { color: #0A162C; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+[data-design="dark"] .guide-room { background: radial-gradient(900px 380px at 8% -8%, rgba(255,196,0,.07) 0%, rgba(255,196,0,0) 62%), #191d24; border-color: var(--line); }
+[data-design="dark"] .guide-room .eyebrow.dark, [data-design="dark"] .guide-room h2 em { color: #ffc400; }
+[data-design="dark"] .guide-room .eyebrow.dark::before { background: #ffc400; }
+[data-design="dark"] .guide-cta { background: #ffc400; color: #111; box-shadow: none; }
+[data-design="dark"] .guide-cta:hover { background: #e0ac00; }
+[data-design="dark"] .guide-table-wrap, [data-design="dark"] .guide-table thead th, [data-design="dark"] .guide-tips li { background: #101216; }
+[data-design="dark"] .guide-table tbody tr:nth-child(even) { background: #15181e; }
+[data-design="dark"] .guide-note a, [data-design="dark"] .guide-foot p a { color: #ffc400; }
+[data-design="dark"] .guide-sub.good { color: var(--ink); }
+
+/* 데스크톱(1280px 이상)에서만 보이는 슬림 사이드 퀵버튼 — 본문(max 1160px) 옆 여백에만 놓인다 */
+.side-quick { display: none; }
+@media (min-width: 1280px) {
+  .side-quick { display: flex; position: fixed; right: 8px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 8px; z-index: 18; }
+  .side-quick a { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 42px; padding: 10px 0 11px; background: #fff; border: 1px solid #d7dfee; border-radius: 12px; box-shadow: 0 8px 20px -10px rgba(10,22,44,.28); color: #0A162C; text-align: center; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+  .side-quick a:hover { background: #0A162C; border-color: #0A162C; color: #fff; transform: translateX(-2px); }
+  .side-quick .sq-ico { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 6px; background: #eef3fb; color: #0A162C; font-size: 12px; font-weight: 800; line-height: 1; }
+  .side-quick a:hover .sq-ico { background: #E03131; color: #fff; }
+  .side-quick .sq-label { writing-mode: vertical-rl; text-orientation: upright; font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1.15; }
+  [data-design="dark"] .side-quick a { background: #191d24; border-color: var(--line); color: var(--ink); }
+  [data-design="dark"] .side-quick .sq-ico { background: #101216; color: #ffc400; }
+}
+
+/* 이미지 확대 보기(라이트박스) */
+.guide-lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(5,10,20,.92); display: flex; flex-direction: column; }
+.guide-lightbox-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: #fff; }
+.guide-lightbox-bar strong { font-size: 14px; font-weight: 700; min-width: 0; }
+.guide-lightbox-tools { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.guide-lightbox-tools a { color: #c9d6f2; font-size: 12.5px; text-decoration: underline; white-space: nowrap; }
+.guide-lightbox-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.guide-lightbox-stage { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 4px 12px 16px; -webkit-overflow-scrolling: touch; }
+.guide-lightbox-stage img { display: block; width: auto; height: auto; max-width: min(1200px, 96vw); border-radius: 12px; background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.guide-lightbox-hint { flex: 0 0 auto; margin: 0; padding: 0 16px 14px; color: #93a1bd; font-size: 12px; text-align: center; }
+
+@media (max-width: 860px) {
+  .guide-room { margin-left: 20px; margin-right: 20px; padding: 28px 16px 24px; }
+  .guide-room, .guide-block { scroll-margin-top: 164px; }
+  .guide-room h2 { font-size: 26px; }
+  .guide-actions { width: 100%; }
+  .guide-actions .guide-cta, .guide-foot .guide-cta { width: 100%; }
+  .guide-block h3 { font-size: 20px; }
+  .guide-cols, .guide-cols-rev { grid-template-columns: 1fr; gap: 20px; }
+  .guide-cols-rev .guide-figure { order: 2; }
+  .guide-cols-rev .guide-text { order: 1; }
+  .guide-lightbox-stage { justify-content: flex-start; }
+  .guide-lightbox-stage img { max-width: none; width: 860px; }
+  .guide-lightbox-tools a { font-size: 11.5px; }
+}
