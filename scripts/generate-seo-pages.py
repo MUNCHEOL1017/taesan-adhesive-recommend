@@ -34,6 +34,7 @@ from js_data import load_site_data  # noqa: E402
 ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 BASE = "https://taesansolution.co.kr"
 TODAY = "2026-12-19"
+HOME_UPDATED = "2026-12-23"  # 홈 SEO 메타(헨켈 공식대리점) 업데이트일
 GA4_ID = "G-TZK7ZNYJS6"
 NAVER_WA = "36fb39fe10af4e"
 
@@ -1269,7 +1270,7 @@ def update_index():
 def write_sitemap():
     rows = []
     rows.append(
-        f'  <url><loc>{BASE}/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>'
+        f'  <url><loc>{BASE}/</loc><lastmod>{HOME_UPDATED}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>'
     )
     rows.append(
         f'  <url><loc>{BASE}/recommend/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'
@@ -1301,9 +1302,9 @@ def write_rss():
     pub = rfc822_kst(2026, 12, 19)
     items = []
     items.append({
-        "title": "대전 헨켈 대리점 태산솔루션 | 록타이트 산업용 접착제",
+        "title": "헨켈 공식대리점 태산솔루션 | 대전·전국 록타이트 산업용 접착제",
         "link": f"{BASE}/",
-        "description": "대전 헨켈·록타이트 취급 태산솔루션. LOCTITE·TECHNOMELT 산업용 접착제 견적·납품, TDS·국문 SDS 자료 요청, 맞춤 제품 추천.",
+        "description": "헨켈 공식대리점 태산솔루션. 록타이트(LOCTITE)·테크노멀트(TECHNOMELT) 정품 산업용 접착제 견적·전국 납품. 대전 서구 도안동, 010-9485-9738.",
     })
     items.append({
         "title": "헨켈·록타이트 산업용 접착제 맞춤 제품 추천 | 태산솔루션",
@@ -1322,7 +1323,7 @@ def write_rss():
         "<channel>",
         "  <title>태산솔루션 | 록타이트·테크노멀트 산업용 접착제</title>",
         f"  <link>{BASE}/</link>",
-        "  <description>대전 헨켈·록타이트 취급 태산솔루션의 LOCTITE·TECHNOMELT 산업용 접착제 제품 안내, TDS·SDS 자료 요청, 맞춤 제품 추천.</description>",
+        "  <description>헨켈 공식대리점 태산솔루션의 LOCTITE·TECHNOMELT 정품 산업용 접착제 제품 안내, TDS·SDS 자료 요청, 맞춤 제품 추천.</description>",
         "  <language>ko</language>",
         f'  <atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml"/>',
         f"  <lastBuildDate>{pub}</lastBuildDate>",
