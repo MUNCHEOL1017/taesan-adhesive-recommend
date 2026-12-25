@@ -129,6 +129,12 @@ img { max-width: 100%; height: auto; }
   .p-nav a { padding: 0 9px; font-size: 12.5px; }
 }
 
+/* 기술 블로그 메뉴가 들어간 네 항목 상단 메뉴가 작은 폰에서도 한 줄에 들어가도록 (2026-12-25) */
+@media (max-width: 400px) {
+  .p-nav { gap: 3px; }
+  .p-nav a { padding: 0 7px; font-size: 12px; min-height: 34px; }
+}
+
 /* 다크 모드(운영체제 설정을 따름) */
 @media (prefers-color-scheme: dark) {
   :root { --ink: #eef0f3; --sub: #9aa3b2; --line: #2b313c; --bg: #101216; --card: #191d24; --navy: #ffc400; --accent: #ffc400; --accent-dark: #e0ac00; }

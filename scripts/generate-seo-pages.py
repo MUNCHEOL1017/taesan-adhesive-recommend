@@ -65,6 +65,14 @@ BY_ID = {p["id"]: p for p in PRODUCTS}
 with open(os.path.join(ROOT, "case_studies.json"), encoding="utf-8") as f:
     CASE_DATA = {c["id"]: c for c in json.load(f)["cases"]}
 
+# 기술 블로그(/blog/) 글 목록 — publish-blog-post.py 가 갱신한다 (날짜 내림차순)
+BLOG_MANIFEST = os.path.join(ROOT, "blog", "posts.json")
+if os.path.exists(BLOG_MANIFEST):
+    with open(BLOG_MANIFEST, encoding="utf-8") as f:
+        BLOG_POSTS = json.load(f)
+else:
+    BLOG_POSTS = []
+
 assert len(PRODUCTS) == 76, len(PRODUCTS)
 assert len(BY_ID) == 76
 
@@ -343,6 +351,7 @@ def product_page(p):
       <nav class="p-nav" aria-label="주요 메뉴">
         <a href="/#products">전체 제품</a>
         <a href="/#docs">기술자료실</a>
+        <a href="/blog/">기술 블로그</a>
         <a href="/recommend/">맞춤 제품 추천</a>
       </nav>
     </div>
@@ -425,7 +434,7 @@ def product_page(p):
       <p>대전광역시 서구 도안북로 88(도안동) 목원대학교 창업진흥센터 O1관 312호</p>
       <p>전화 010-9485-9738 · 팩스 042-367-0042 · 운영시간 평일 09:00 ~ 18:00 · taesanrec333@naver.com</p>
       <p class="p-fine"><b>사업자 거래처 대상 공급 · 세금계산서 발행.</b> 산업용 화학제품은 용도에 따라 구매 제한이 있을 수 있으며, 사용 전 TDS·SDS(MSDS)를 확인하고 용도에 맞는지 시험해 주세요. 의료기기·식품·음용수·인체 접촉 용도의 적합성은 보증하지 않습니다. 단가와 납기는 견적 시 안내드리며 재고·시세에 따라 달라질 수 있습니다. 제품 사진: Henkel. 사진의 용량·포장은 실제 납품품과 다를 수 있습니다.<br>LOCTITE와 TECHNOMELT는 Henkel의 상표입니다.</p>
-      <p class="p-fine"><a href="/privacy.html">개인정보처리방침</a> · <a href="/">홈으로</a> · <a href="/#cases">적용 사례</a></p>
+      <p class="p-fine"><a href="/privacy.html">개인정보처리방침</a> · <a href="/">홈으로</a> · <a href="/blog/">기술 블로그</a> · <a href="/#cases">적용 사례</a></p>
     </div>
   </footer>
 {doc_click_script}
@@ -1275,6 +1284,15 @@ def write_sitemap():
     rows.append(
         f'  <url><loc>{BASE}/recommend/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'
     )
+    if BLOG_POSTS:
+        blog_updated = BLOG_POSTS[0]["date"]
+        rows.append(
+            f'  <url><loc>{BASE}/blog/</loc><lastmod>{blog_updated}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>'
+        )
+        for post in BLOG_POSTS:
+            rows.append(
+                f'  <url><loc>{BASE}/blog/{post["dir"]}/</loc><lastmod>{post["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>'
+            )
     for p in PRODUCTS:
         rows.append(
             f'  <url><loc>{page_url(p)}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>'
@@ -1311,6 +1329,14 @@ def write_rss():
         "link": f"{BASE}/recommend/",
         "description": "피착재와 사용 환경을 고르면 맞는 헨켈·록타이트 산업용 접착제를 추천해 드립니다. 추천 결과에서 바로 견적·자료 요청까지 이어집니다.",
     })
+    for post in BLOG_POSTS:
+        y, mo, d = (int(x) for x in post["date"].split("-"))
+        items.append({
+            "title": post["title"],
+            "link": f"{BASE}/blog/{post['dir']}/",
+            "description": post.get("desc") or post.get("excerpt", ""),
+            "pubDate": rfc822_kst(y, mo, d),
+        })
     for p in PRODUCTS:
         items.append({
             "title": page_title(p),
@@ -1323,10 +1349,10 @@ def write_rss():
         "<channel>",
         "  <title>태산솔루션 | 록타이트·테크노멀트 산업용 접착제</title>",
         f"  <link>{BASE}/</link>",
-        "  <description>헨켈 공식대리점 태산솔루션의 LOCTITE·TECHNOMELT 정품 산업용 접착제 제품 안내, TDS·SDS 자료 요청, 맞춤 제품 추천.</description>",
+        "  <description>헨켈 공식대리점 태산솔루션의 LOCTITE·TECHNOMELT 정품 산업용 접착제 제품 안내, TDS·SDS 자료 요청, 맞춤 제품 추천, 기술 블로그.</description>",
         "  <language>ko</language>",
         f'  <atom:link href="{BASE}/rss.xml" rel="self" type="application/rss+xml"/>',
-        f"  <lastBuildDate>{pub}</lastBuildDate>",
+        f"  <lastBuildDate>{rfc822_kst(*[int(x) for x in BLOG_POSTS[0]['date'].split('-')]) if BLOG_POSTS else pub}</lastBuildDate>",
     ]
     for it in items:
         out.append("  <item>")
@@ -1334,13 +1360,13 @@ def write_rss():
         out.append(f"    <link>{xml_escape(it['link'])}</link>")
         out.append(f'    <guid isPermaLink="true">{xml_escape(it["link"])}</guid>')
         out.append(f"    <description>{xml_escape(it['description'])}</description>")
-        out.append(f"    <pubDate>{pub}</pubDate>")
+        out.append(f"    <pubDate>{it.get('pubDate', pub)}</pubDate>")
         out.append("  </item>")
     out += ["</channel>", "</rss>", ""]
     xml = "\n".join(out)
     root = ET.fromstring(xml)
     assert root.tag == "rss" and root.attrib.get("version") == "2.0"
-    assert len(root.findall("./channel/item")) == 78
+    assert len(root.findall("./channel/item")) == 78 + len(BLOG_POSTS)
     with open(os.path.join(ROOT, "rss.xml"), "w", encoding="utf-8") as f:
         f.write(xml)
     return len(items)
